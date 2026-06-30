@@ -1,0 +1,251 @@
+<template>
+    <template lwc:if={isProductPresent}>
+        <p class="msgTag"><lightning-icon icon-name="utility:warning" alternative-text="Warning!"
+                title="Warning"></lightning-icon>{newProductMessage}</p>
+    </template>
+    <template for:each={cpLineItemData} for:item="item" for:index="index">
+        <template lwc:if={item.isErrorMessage}>
+            <div class="row-errors slds-text-color_error" key={item.cpLineIndex}>
+                {item.ErrorMessage}
+            </div>
+        </template>
+        <template lwc:if={item.hasScopeError}>
+            <div class="row-errors slds-text-color_error" key={item.cpLineIndex}>
+                {label.LABEL_CRT_MANAGED_SERVICE_PRODUCT_MSG}
+            </div>
+        </template>
+        <div class="form-row" key={item.cpLineIndex}>
+            <lightning-layout>
+                <template lwc:if={item.isProductNameDisabled}>
+                    <lightning-layout-item size="3" class="slds-p-bottom_x-small">
+                        <span>
+                            <lightning-input type="text" label="Fee name" value={item.ProductName} disabled required>
+                            </lightning-input>
+                        </span>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:else>
+                    <lightning-layout-item size="3" class="slds-p-bottom_x-small">
+                        <lightning-combobox name={item.cpLineIndex} value={item.PBEId} options={serviceOptions}
+                            data-id={item.cpLineIndex} onchange={handleProductChange} class={item.errorClass}
+                            label="Fee name" required>
+                        </lightning-combobox>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:if={item.isFlat}>
+                    <lightning-layout-item size="1">
+                        <lightning-input type="number" min="0" max="100" step="0.01" data-id={item.cpLineIndex}
+                            label="Fee(%)" value={item.Percentage} onchange={handlePercentageChange}
+                            required></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:if={item.DisplayFeeTypeOptions}>
+                    <lightning-layout-item class="slds-p-top_medium">
+                        <lightning-radio-group options={item.ProductFeeTypeOptions} value={item.FeeType}
+                            onchange={handleSelectedRadio} data-id={item.cpLineIndex} type="radio"
+                            name={item.cpLineIndex} class="radio-combo-inline">
+                        </lightning-radio-group>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:if={item.showImage}>
+                    <template lwc:if={item.isFlat}>
+                        <lightning-layout-item padding="around-medium" class="imageTag">
+                            <img src={item.feeImage}></img>
+                        </lightning-layout-item>
+                    </template>
+                    <template lwc:if={item.isOther}>
+                        <lightning-layout-item padding="around-medium" class="imageTag">
+                            <img src={item.feeImage}></img>
+                        </lightning-layout-item>
+                    </template>
+                    <template lwc:if={item.isTiered}>
+                        <lightning-layout-item padding="around-medium" class="imageTag">
+                            <img src={item.feeImage}></img>
+                        </lightning-layout-item>
+                    </template>
+                    <template lwc:if={item.showProductScope}>
+                        <lightning-layout class="slds-p-top_small">
+                            <lightning-layout-item flexibility="grow">
+                                <div class={item.productScopeClass}>
+                                    <lightning-layout>
+                                        <template for:each={item.productScopeValues} for:item="scope">
+                                            <lightning-input 
+                                                key={scope.value}
+                                                type="checkbox"
+                                                label={scope.value}
+                                                value={scope.value}
+                                                data-id={item.cpLineIndex}
+                                                checked={scope.checked}
+                                                onchange={handleScopeChange}>
+                                            </lightning-input>
+                                        </template>
+                                    </lightning-layout>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </template>
+                </template>
+                <lightning-layout-item size="1" padding="around-medium" class="slds-text-align_center"
+                    alignment-bump="left">
+                    <template lwc:if={item.isProductNameDisabled}>
+                    <template lwc:if={item.showDeleteIcon}>
+                        <lightning-icon icon-name="action:delete" access-key={item.cpLineIndex} id={index}
+                            data-id={item.cpLineIndex} alternative-text="Remove Service" size="small" title="remove Service"
+                            onclick={removeService}>
+                        </lightning-icon>
+                    </template>
+                    </template>
+                    <template lwc:else>
+                        <lightning-icon icon-name="action:delete" access-key={item.cpLineIndex} id={index}
+                            data-id={item.cpLineIndex} alternative-text="Remove Service" size="small" title="remove Service"
+                            onclick={removeService}>
+                        </lightning-icon>
+                    </template>
+                </lightning-layout-item>
+            </lightning-layout>
+            <lightning-layout class="slds-p-bottom_x-small">
+                <template lwc:if={item.isTiered}>
+                    <lightning-layout-item flexibility="grow">
+                        <lightning-textarea data-id={item.cpLineIndex} label="Tiered fee details"
+                            value={item.TieredFeeDetails} onchange={handleTieredFeeChange} required>
+                        </lightning-textarea>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:if={item.isOther}>
+                    <lightning-layout-item flexibility="grow">
+                        <lightning-textarea data-id={item.cpLineIndex} label="Other fees description"
+                            value={item.OtherFeesDescription} onchange={handleOtherFeeChange} required>
+                        </lightning-textarea>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:if={item.isFlat}>
+                    <template lwc:if={item.IsNotStandard}>
+                        <lightning-layout-item flexibility="grow">
+                            <lightning-textarea data-id={item.cpLineIndex} label="Reason for Reducing the Fee"
+                                value={item.reasonForReducingFee} onchange={handleReasonForReducingFee} required>
+                            </lightning-textarea>
+                        </lightning-layout-item>
+                    </template>
+                </template>
+            </lightning-layout>
+            <template lwc:if={item.isFlat}>
+                <template lwc:if={item.IsNotStandard}>
+                    <div if:true={item.warningMessage}><!--SF1-21096-->
+                    <lightning-layout>
+                        <lightning-layout-item flexibility="grow">
+                            <c-crt-omni-alert icon="utility:warning" text={item.warningMessage} background="#f2c968"
+                                ></c-crt-omni-alert>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </template>
+    <template for:each={oppLineItemData} for:item="item" for:index="index">
+        <template if:true={item.isErrorMessage}>
+            <div class="row-errors slds-text-color_error" key={item.id}>
+                {item.ErrorMessage}
+            </div>
+        </template>
+        <div class="form-row" key={item.id}>
+            <lightning-layout>
+                <lightning-layout-item size="3" class="slds-p-bottom_x-small">
+                    <lightning-input type="text" label="Fee name" value={item.ProductName} disabled
+                        required></lightning-input>
+                </lightning-layout-item>
+                <template lwc:if={isDealSupportUser}>
+                    <lightning-layout-item>
+                        <lightning-input type="number" label="Units" value={item.Unit} data-id={item.id}
+                            onchange={handleUnitChange} required></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:else>
+                    <lightning-layout-item>
+                        <lightning-input type="number" label="Units" value={item.Unit} disabled
+                            required></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:if={isDealSupportUser}>
+                    <lightning-layout-item>
+                        <lightning-input type="number" label={item.AmountLabel} value={item.Amount} step="0.01"
+                            data-id={item.id} onchange={handleAmountChange} required></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:else>
+                    <lightning-layout-item>
+                        <lightning-input type="number" label={item.AmountLabel} value={item.Amount} step="0.01" disabled
+                            required></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <lightning-layout-item>
+                    <lightning-input type="number" label={item.TotalAmountLabel} value={item.TotalAmount} step="0.01"
+                        disabled required></lightning-input>
+                </lightning-layout-item>
+                <template lwc:if={item.showImage}>
+                    <lightning-layout-item padding="around-medium" class="imageTag">
+                        <img src={item.feeImage}></img>
+                    </lightning-layout-item>
+                </template>
+                <template lwc:if={isDealSupportUser}>
+                    <lightning-layout-item size="1" padding="around-medium" class="slds-text-align_center"
+                        alignment-bump="left">
+                        <lightning-icon icon-name="action:delete" access-key={item.id} id={index} data-id={item.id}
+                            alternative-text="Remove Service" size="small" title="remove Service"
+                            onclick={removeOppLine}>
+                        </lightning-icon>
+                    </lightning-layout-item>
+                </template>
+            </lightning-layout>
+            <template lwc:if={item.IsNotStandard}>
+                <lightning-layout class="slds-p-bottom_x-small">
+                    <lightning-layout-item flexibility="grow">
+                        <lightning-textarea label="Reason for Reducing the Amount" value={item.reasonForReducingAmount}
+                            data-id={item.id} onchange={handleReasonForReducingAmount} required>
+                        </lightning-textarea>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <lightning-layout>
+                    <lightning-layout-item flexibility="grow">
+                        <template lwc:if={item.IsNotStandard}>
+                            <div if:true={item.warningMessage}><!--SF1-21096-->
+                            <p class="warningTag">&nbsp;&nbsp;&nbsp;<lightning-icon icon-name="utility:warning"
+                                    alternative-text="Warning!" title="Warning"
+                                    size="x-small"></lightning-icon>{item.warningMessage}</p>
+                            </div>
+                        </template>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+        </div>
+    </template>
+    <lightning-layout horizontal-align="center">
+        <lightning-layout-item>
+            <lightning-button variant="brand-outline" onclick={addProduct} name="Add Fee" label="Add Fee">
+            </lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+    <lightning-layout horizontal-align="center" lwc:if={pmValue}>
+        <lightning-layout-item size="12" class="slds-m-vertical--small">
+            <div style="background-color: #e3f2fd; border-radius: 5px; padding: 15px;">
+                <p><lightning-icon icon-name="utility:info" size="x-small"></lightning-icon> For Private Market deals, please make sure to remove the Demand-Side Platform fee (DSP) line item using the "delete" button on the right side of it. The "DSP for Private Market" is the correct fee to use.</em></p>
+            </div>
+        </lightning-layout-item>
+    </lightning-layout>
+    <br>
+    <br>
+    <div class="slds-p-bottom_small">
+        <c-crt-omniscript-save-and-close onsaveclose={handleSaveClose}
+            is-child="true"></c-crt-omniscript-save-and-close>
+    </div>
+    <lightning-layout horizontal-align="end" class="nav-footer slds-gutters">
+        <lightning-layout-item padding="horizontal-small">
+            <lightning-button stretch onclick={onPreviousClick} name="Previous" label="Previous">
+            </lightning-button>
+        </lightning-layout-item>
+        <lightning-layout-item padding="horizontal-small">
+            <lightning-button variant="brand" stretch onclick={validateData} name="Finish" label="Next">
+            </lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+</template>

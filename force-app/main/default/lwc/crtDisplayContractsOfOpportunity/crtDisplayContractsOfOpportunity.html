@@ -1,0 +1,110 @@
+<template>
+    <section class="slds-related-list-container slds-box slds-theme_default">
+
+        
+        <!-- HEADER -->
+        <header class="slds-related-list__header slds-grid slds-grid_align-spread slds-p-bottom_x-small header-bg-color">
+            <div class="slds-media slds-media_center">
+                <div class="slds-media__figure">
+                    <lightning-icon
+                        icon-name="standard:contract"
+                        size="small"
+                        alternative-text="Contracts">
+                    </lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <template lwc:if={isViewAllPage}>
+                        <div class="slds-text-body_small" >
+                            <a onclick={navigateToOppList}
+                            class="slds-text-link_reset slds-text-color_default slds-text-link">
+                                Opportunities
+                            </a>
+                            <span class="slds-m-horizontal_x-small">&gt;</span>
+                            <a onclick={navigateToOppRecord}
+                            class="slds-text-link_reset slds-text-color_default slds-text-link">
+                                {opportunityName}
+                            </a>
+                        </div>
+                    </template>
+                    <div>
+                        <h2 class="slds-card__header-title slds-text-heading_small">
+                            Contracts ({contractsCount})
+                        </h2>
+                        <p class="slds-text-body_small slds-text-color_weak">
+                            {contractsCount} item{pluralLabel}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!--<div class="slds-page-header__col-actions">
+                <lightning-button 
+                    label="New"
+                    variant="neutral"
+                    onclick={handleNew}>
+                </lightning-button>
+            </div>-->
+                
+        </header>
+
+        <div class={containerClass}>   <!--class=slds-scrollable_y style=height:300px; overflow: auto;-->
+            <div style="padding-right: 8px;">
+                <lightning-datatable
+                    key-field="contractId"
+                    data={contracts}
+                    columns={columns}
+                    show-row-number-column
+                    hide-checkbox-column
+                    onrowaction={handleRowAction}
+                >
+                </lightning-datatable>
+                <template lwc:if={showViewAll}>
+                    <div class="slds-align_absolute-center slds-m-top_small">
+                        <a href="javascript:void(0);" onclick={handleViewAll}>
+                            View All
+                        </a>
+                    </div>
+                </template>
+        </div>
+        </div>
+        <!-- TABLE -->
+        
+
+    </section>
+    <template if:true={isDeleteModalOpen}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">
+                        Delete Contract
+                    </h2>
+                </header>
+
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium slds-text-align_center">
+                    <p>Are you sure you want to delete this contract?</p>
+                </div>
+
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Cancel"
+                        onclick={closeModal}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Delete"
+                        variant="brand"
+                        class="slds-m-left_small"
+                        onclick={confirmDelete}>
+                    </lightning-button>
+                </footer>
+
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

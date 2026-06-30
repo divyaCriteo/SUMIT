@@ -1,0 +1,78 @@
+<template>
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+        <thead>
+            <tr>
+                <template for:each={columns} for:item="col">
+                    <th key={col.fieldName}>
+                        <div class="slds-truncate">
+
+                            <!-- TEXT HEADER -->
+                            <template if:true={col.isTextHeader}>
+                                {col.label}
+                            </template>
+
+                            <!-- ICON HEADER -->
+                            <template if:true={col.isIconHeader}>
+                                <lightning-button-icon icon-name={col.headerAttributes.iconName}
+                                    alternative-text={col.headerAttributes.title} title={col.headerAttributes.title}
+                                    name={col.headerAttributes.name} variant={col.headerAttributes.variant}
+                                    onclick={handleHeaderAction}>
+                                </lightning-button-icon>
+                            </template>
+
+                            <!-- BUTTON HEADER -->
+                            <template if:true={col.isButtonHeader}>
+                                <lightning-button class="header-add-btn" label={col.headerAttributes.label} name={col.headerAttributes.name}
+                                    variant={col.headerAttributes.variant} onclick={handleHeaderAction}>
+                                </lightning-button>
+                            </template>
+
+                        </div>
+                    </th>
+                </template>
+            </tr>
+        </thead>
+
+        <tbody>
+            <template for:each={processedData} for:item="row">
+                <tr key={row.Id}>
+                    <template for:each={row.cells} for:item="cell">
+                        <td key={cell.fieldName}>
+                            <!-- Row number -->
+                            <template if:true={cell.isRowNumber}>
+                                {cell.rowNumber}
+                            </template>
+
+                            <!-- URL TYPE -->
+                            <template if:true={cell.isUrl}>
+                                <a href={cell.href} target={cell.target}>
+                                    {cell.label}
+                                </a>
+                            </template>
+
+                            <!-- BUTTON -->
+                            <template if:true={cell.isButton}>
+                                <lightning-button label={cell.label} variant={cell.variant} data-id={row.Id}
+                                    data-action={cell.name} onclick={handleAction}>
+                                </lightning-button>
+                            </template>
+
+                            <!-- ICON BUTTON -->
+                            <template if:true={cell.isIconButton}>
+                                <lightning-button-icon icon-name={cell.iconName} alternative-text={cell.title}
+                                    title={cell.title} variant={cell.variant} data-id={row.Id} data-action={cell.name}
+                                    onclick={handleAction}>
+                                </lightning-button-icon>
+                            </template>
+                            <!-- TEXT TYPE -->
+                            <template if:true={cell.isText}>
+                                {cell.value}
+                            </template>
+
+                        </td>
+                    </template>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</template>

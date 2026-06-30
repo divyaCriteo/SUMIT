@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Client_Segment__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Client Segment</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CGrowth XL</fullName>
+                <default>true</default>
+                <label>CGrowth XL</label>
+            </value>
+            <value>
+                <fullName>CGrowth L</fullName>
+                <default>false</default>
+                <label>CGrowth L</label>
+            </value>
+            <value>
+                <fullName>CGrowth M</fullName>
+                <default>false</default>
+                <label>CGrowth M</label>
+            </value>
+            <value>
+                <fullName>CGrowth Tail</fullName>
+                <default>false</default>
+                <label>CGrowth Tail</label>
+            </value>
+            <value>
+                <fullName>Retailers XL</fullName>
+                <default>false</default>
+                <label>Retailers XL</label>
+            </value>
+            <value>
+                <fullName>Retailers L</fullName>
+                <default>false</default>
+                <label>Retailers L</label>
+            </value>
+            <value>
+                <fullName>Retailers M</fullName>
+                <default>false</default>
+                <label>Retailers M</label>
+            </value>
+            <value>
+                <fullName>Retailers S</fullName>
+                <default>false</default>
+                <label>Retailers S</label>
+            </value>
+            <value>
+                <fullName>Retailers Tail</fullName>
+                <default>false</default>
+                <label>Retailers Tail</label>
+            </value>
+            <value>
+                <fullName>Brands L</fullName>
+                <default>false</default>
+                <label>Brands L</label>
+            </value>
+            <value>
+                <fullName>Brands M</fullName>
+                <default>false</default>
+                <label>Brands M</label>
+            </value>
+            <value>
+                <fullName>Brands S</fullName>
+                <default>false</default>
+                <label>Brands S</label>
+            </value>
+            <value>
+                <fullName>Brands Tail</fullName>
+                <default>false</default>
+                <label>Brands Tail</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

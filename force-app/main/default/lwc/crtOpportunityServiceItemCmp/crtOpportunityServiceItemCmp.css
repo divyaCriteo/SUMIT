@@ -1,0 +1,16 @@
+.form-row {
+    background-color: #e1dbdb66;
+    border-radius: 7px;
+    padding-top: 5px;
+    padding-left: 12px;
+    margin-bottom: 10px;
+}
+
+.row-cell-limit {
+    max-width: 140px;
+}
+
+.slds-form-element {
+    padding-left: 5px;
+    padding-right: 5px;
+}

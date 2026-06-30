@@ -1,0 +1,83 @@
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-right: 1.25rem;
+  height: 40px;
+}
+
+.slds-dropdown {
+  z-index: 10000;
+}
+
+.slds-dropdown_length-5 {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.bigModal {
+  width: 80vw;
+  max-width: 1100px;
+  height: 90vh;
+}
+
+.modalBody {
+  height: calc(90vh - 140px);/* limits modal height */
+  overflow-y: auto;  /* enables scroll */
+}
+
+.slds-dropdown {
+  z-index: 10000;
+}
+
+.row {
+  margin-bottom: 6px;
+}
+
+.label {
+  display: inline-block;
+  width: 130px;
+  color: #706e6b;
+  font-size: 12px;
+}
+
+.colon {
+  display: inline-block;
+  width: 10px;
+  text-align: center;
+}
+
+.value {
+  font-weight: 600;
+  color: #181818;
+}
+
+.datatable-container {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.custom-ash-bg {
+    background-color: #f3f3f3;
+    border-bottom: 1px solid #d8dde6;
+    padding: 8px 12px;
+    font-weight: 600;
+}
+
+/* Wrapper should take full width */
+.impacted-section {
+    width: 100%;
+}
+
+/* Banner should stretch fully */
+.impacted-header {
+    width: 100%;
+    display: block;
+}
+
+/* Center "No Data" text */
+.no-data-center {
+    text-align: center;
+    color: #6b6d70;
+    padding: 12px 0;
+}

@@ -1,0 +1,45 @@
+<template>
+    <section class="slds-related-list-container slds-box slds-theme_default">
+
+        <!-- HEADER -->
+        <header class="slds-related-list__header slds-grid slds-grid_align-spread slds-p-bottom_x-small header-bg-color">
+            <div class="slds-media slds-media_center">
+                <div class="slds-media__figure">
+                    <lightning-icon
+                        icon-name="standard:contract"
+                        size="small"
+                        alternative-text="Contracts">
+                    </lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title slds-text-heading_small">
+                        Contracts ({contractsCount})
+                    </h2>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        {contractsCount} item{pluralLabel}
+                    </p>
+                </div>
+            </div>
+                <div class="slds-button-group" role="group">
+        <template if:true={showLinkPpcButton}>
+            <lightning-button
+                variant="neutral"
+                label="Link to PPC Contract"
+                title="Link to PPC Contract"
+                onclick={handleLinkPpcClick}>
+            </lightning-button>
+        </template>
+    </div>
+        </header>
+
+        <!-- TABLE -->
+        <lightning-datatable
+            key-field="contractId"
+            data={contracts}
+            columns={columns}
+            hide-checkbox-column
+        >
+        </lightning-datatable>
+
+    </section>
+</template>

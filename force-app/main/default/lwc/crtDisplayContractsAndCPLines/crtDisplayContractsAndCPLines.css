@@ -1,0 +1,60 @@
+.heading-title {
+    font-weight: bold;
+    color:#577193;
+    font-size: 15px;
+}
+.heading-info {
+    background-color: #d6e6ff;
+    font-weight: bold;
+    color:black;
+    border-radius: 5px;
+}
+.form-row-parent {
+    background-color: #f3f3f3;
+    border-radius: 8px;
+    box-shadow: 0 2px 2px #ddd;
+}
+.form-row-child {
+    background-color: #e5e5e5;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+.row-cell-title {
+    padding-bottom: 4px;
+    font-size: .9rem;
+    color: #777;
+}
+.row-cell-value {
+    font-weight: bold;
+}
+.row-cell-detail {
+    padding-bottom: 4px;
+    font-size: .9rem;
+}
+.row-cell {
+    padding: 8px;
+}
+.row-cell-right {
+    padding-top: 8px;
+    padding-left: 2%;
+    padding-right: 1%;
+}
+.row-cell-limit-1 {
+    max-width: 60px;
+}
+.heading-no-contract {
+    font-weight: bold;
+    font-size: 15px;
+    color:#577193;
+    display: inline-block;
+    padding: 10px;
+}
+.row-cell-value[data-status='Activated'], .row-cell-value[data-status='Live'] {
+    color: green;
+}
+.row-cell-value[data-status='Draft'] {
+    color: orange;
+}
+.row-cell-value[data-status='Expired'] {
+    color: red;
+}

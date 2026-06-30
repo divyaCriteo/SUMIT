@@ -1,0 +1,69 @@
+.widget {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border: 1px solid rgb(174, 174, 174);
+    border-radius: 10px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ── Base icon-box ─────────────────────────────── */
+.icon-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    color: white;
+    font-size: 22px;
+    line-height: 30px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* ── Red variant (fields missing) ─────────────── */
+.icon-box-red {
+    background: #ea001e;
+}
+
+/* ── Green variant (all fields filled) ────────── */
+.icon-box-green {
+    background: #2e7d32;
+}
+
+.message {
+    font-size: 18px;
+    font-weight: 700;
+    color: #181818;
+}
+
+/* ─── Modal: auto-size to fit child component content ───────────────────── */
+
+.slds-modal__container {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: 90vh;
+    max-width: 90%;
+    width: auto;
+    min-width: 500px;
+}
+
+.slds-modal__header {
+    flex: 0 0 auto;
+    padding: 1rem 1.5rem;
+}
+
+.slds-modal__content {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1.5rem;
+    max-height: calc(90vh - 8rem);
+    min-height: 200px;
+}

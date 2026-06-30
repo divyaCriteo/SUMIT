@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Custom Metadata that stores the dependency between REGION and COUNTRY. This is the replicate of what is implemented in the field Dependency Region &gt; Country. This Metadata need to be updated everytime the Country list or the Dependency with Region is updated.</description>
+    <label>Region and Country Dependency</label>
+    <pluralLabel>Region and Country Dependencies</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,14 @@
+.outerCard {
+    --slds-c-card-color-background:#f3f3f3;
+    --slds-c-card-radius-border: 10px;
+    display: block;
+}
+
+.innerCard {
+    --slds-c-card-color-background:#d8e6fe;
+    --slds-c-card-radius-border: 10px;
+    --slds-card__body_inner : 5px;
+    display: block;
+    padding-right: 10px;
+    
+}

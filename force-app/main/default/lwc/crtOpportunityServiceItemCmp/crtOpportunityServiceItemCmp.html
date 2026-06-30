@@ -1,0 +1,93 @@
+<!--
+  @description       : 
+  @author            : Niladri Chakraborty(Salesforce)
+  @group             : 
+  @last modified on  : 02-18-2025
+  @last modified by  : Niladri Chakraborty(Salesforce) 
+  Modifications Log
+  Ver   Date         Author                            Modification
+  1.0   02-18-2025   Niladri Chakraborty(Salesforce)   Initial Version
+-->
+<template>
+    <lightning-record-edit-form object-api-name="OpportunityLineItem">
+        <template if:true={hasErrors}>
+            <div class="row-errors slds-text-color_error">
+                {errorMessages}
+            </div>
+        </template>
+        <lightning-layout class="form-row">
+            <lightning-layout-item class="slds-size_1-of-5">
+                <lightning-combobox value={service.ProductName} name="ProductName" label="Service Name"
+                    options={serviceOptions} onchange={handleFieldChange} read-only={service.IsReadOnly}
+                    class={productNameClass}></lightning-combobox>
+            </lightning-layout-item>
+            <template lwc:if={isAmount}>
+                <template lwc:if={iscyield}>
+                    <lightning-layout-item size="2">
+                        <lightning-input-field name="BillingUnit" field-name="CRT_billing_unit__c"
+                            onchange={handleFieldChange} value={service.BillingUnit} variant="label-stacked"
+                            class={billingUnitClass}>
+                        </lightning-input-field>
+                    </lightning-layout-item>
+                </template>
+                <lightning-layout-item class="slds-size_1-of-8 row-cell-limit">
+                    <lightning-input type="number" name="EstimatedAmount" onfocusout={handleFieldChange} label="Amount"
+                        class={estimatedAmountClass} value={service.EstimatedAmount}
+                        readonly={service.HasRevenueSchedule}>
+                    </lightning-input>
+                </lightning-layout-item>
+                <template lwc:if={checkIfDateToDisplay}>
+                    <lightning-layout-item class="slds-size_1-of-8">
+                        <lightning-input type="date" name="ExpectedLaunchDate" onchange={handleFieldChange}
+                            value={service.ExpectedLaunchDate} label="Expected Launch Date"
+                            class={expectedLaunchDateClass}>
+                        </lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item class="slds-size_1-of-8">
+                        <lightning-input type="date" name="ExpectedEndDate" onchange={handleFieldChange}
+                            value={service.ExpectedEndDate} label="Expected End Date" class={expectedEndDateClass}>
+                        </lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <lightning-layout-item class="slds-size_1-of-8">
+                    <template lwc:if={showBillingFrequency}>
+                        <!-- For CYield: Show existing functionality -->
+                        <template lwc:if={iscyield}>
+                            <lightning-input-field name="BillingFrequency" field-name="Crt_Billing_Frequency__c"
+                                onchange={handleFieldChange} value={service.BillingFrequency} variant="label-stacked"
+                                class={billingFrequencyClass}>
+                            </lightning-input-field>
+                        </template>
+                        <!-- For CMax + Unified Fee: show billing frequency with Monthly default and disabled for edit -->
+                        <template lwc:if={isCMaxUnifiedFeeService}>
+                            <lightning-input-field name="BillingFrequency" field-name="Crt_Billing_Frequency__c"
+                                value={billingFrequencyValueForCMax} variant="label-stacked"
+                                class={billingFrequencyClass} disabled>
+                            </lightning-input-field>
+                        </template>
+                    </template>
+                </lightning-layout-item>
+            </template>
+<template lwc:if={isPercentage}>
+    <lightning-layout-item padding="horizontal-small" class="slds-p-top_x-large">
+        <div class={productScopeClass}>
+            <lightning-layout>
+                <template for:each={productScopeValues} for:item="item" for:index="index">
+                    <lightning-input key={item.value} type="checkbox" label={item.value} value={item.value}
+                        name="ProductScope" data-index={index} onchange={handleCheckboxChange}
+                        checked={item.checked}>
+                    </lightning-input>
+                </template>
+            </lightning-layout>
+        </div>
+        
+    </lightning-layout-item>
+</template>
+            <lightning-layout-item size="1" padding="around-medium" class="slds-text-align_center" alignment-bump="left">
+                <lightning-icon icon-name="action:delete" access-key={service.LineId} id={index}
+                    alternative-text="Remove Service" size="small" title="remove Service" onclick={removeService}>
+                </lightning-icon>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-record-edit-form>
+</template>

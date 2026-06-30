@@ -1,0 +1,52 @@
+<template>
+    <lightning-card title="Term Sticker Test Harness">
+        <div class="slds-p-around_medium">
+            <lightning-combobox
+                name="mode"
+                label="Mode"
+                value={mode}
+                options={modeOptions}
+                onchange={handleModeChange}>
+            </lightning-combobox>
+
+            <lightning-input
+                name="val"
+                label="Value"
+                value={val}
+                onchange={handleValChange}>
+            </lightning-input>
+
+
+            <lightning-input
+                name="termId"
+                label="Term ID (random)"
+                value={termId}
+                onchange={handleTermIdChange}>
+            </lightning-input>
+
+            <lightning-textarea
+                name="settings"
+                label="Settings JSON"
+                value={settingsJsonStringForTextarea}
+                onchange={handleSettingsChange}>
+            </lightning-textarea>
+
+            <div class="slds-m-top_medium">
+                <c-crt-term-sticker
+                    mode={mode}
+                    val={val}
+                    settings={settingsJsonString}
+                    termid={termId}
+                    onstatuschange={handleStatusChange}>
+                </c-crt-term-sticker>
+            </div>
+            <div class="slds-m-top_medium">
+                <lightning-card title="Status Change Event Output">
+                    <div class="slds-p-around_small">
+                        <pre>{eventOutput}</pre>
+                    </div>
+                </lightning-card>
+            </div>
+        </div>
+    </lightning-card>
+</template>

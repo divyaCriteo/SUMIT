@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_StartDate_Rule_NonCore</fullName>
+    <active>true</active>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c &amp;&amp;
+NOT (RecordType.DeveloperName = &apos;Crt_RT_Account_Team_Core&apos;) &amp;&amp;
+ISNEW() &amp;&amp;
+NOT(ISPICKVAL( Crt_Account__r.Crt_Account_Level__c , &apos;L2&apos;)) &amp;&amp;
+! (CEILING( MONTH( Crt_Start_Date__c ) / 3 ) &gt;= CEILING(MONTH( TODAY() ) / 3 ) &amp;&amp;
+YEAR( Crt_Start_Date__c ) = YEAR( TODAY()))</errorConditionFormula>
+    <errorDisplayField>Crt_Start_Date__c</errorDisplayField>
+    <errorMessage>For Shadow and Extended Team Membership, Start Date should be in Current Quarter or later.</errorMessage>
+</ValidationRule>

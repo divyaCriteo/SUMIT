@@ -1,0 +1,155 @@
+/* ================= Layout ================= */
+
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+.left {
+    width: 40%;
+}
+
+.right {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ================= Cards ================= */
+
+.card {
+    border: 2px solid #1f3b4d;
+    padding: 15px;
+    background: #f7f7f7;
+    border-radius: 4px;
+}
+
+/* ✅ NEW: Left card header (title left / action right) */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+/* Ensure header titles don't push spacing weirdly */
+.card-header h2 {
+    margin: 0;
+}
+
+/* ================= Header (Right side batch details) ================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+.header-action {
+    display: flex;
+    align-items: center;
+}
+
+/* ================= Text ================= */
+
+.description {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: #54698d;
+}
+
+.doc-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #0176d3;
+    text-decoration: none;
+}
+
+.doc-link:hover {
+    text-decoration: underline;
+}
+
+/* ================= Info Grid ================= */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.info-grid.secondary {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #dddbda;
+}
+
+/* ================= Info Blocks ================= */
+
+.info-block {
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 10px 12px;
+    border-left: 4px solid #1f3b4d;
+}
+
+.info-block.highlight {
+    background: #eef4ff;
+}
+
+.info-block.success {
+    border-left-color: #2e844a;
+}
+
+.info-block.error {
+    border-left-color: #ba0517;
+}
+
+/* ================= Labels / Values ================= */
+
+.label {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #706e6b;
+    letter-spacing: 0.04em;
+}
+
+.value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.status {
+    font-weight: 700;
+}
+
+/* ================= Utilities ================= */
+
+.monospace {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.85rem;
+}
+
+/* ================= Rows (legacy support) ================= */
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    gap: 20px;
+}
+
+.rightdatatable {
+    max-height: 400px; /* your limit */
+    overflow-y: auto;
+}

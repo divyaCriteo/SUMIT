@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Price_Book_Name__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Price Book Name</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CGrowth</fullName>
+                <default>true</default>
+                <label>CGrowth</label>
+            </value>
+            <value>
+                <fullName>CYield</fullName>
+                <default>false</default>
+                <label>CYield</label>
+            </value>
+            <value>
+                <fullName>CMax</fullName>
+                <default>false</default>
+                <label>CMax</label>
+            </value>
+            <value>
+                <fullName>CGrid</fullName>
+                <default>false</default>
+                <label>CGrid</label>
+            </value>
+            <value>
+                <fullName>Multiplatform</fullName>
+                <default>false</default>
+                <label>Multiplatform</label>
+            </value>
+            <value>
+                <fullName>Ambition</fullName>
+                <default>false</default>
+                <label>Ambition</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,32 @@
+<!--
+  @description       : 
+  @author            : mcave
+  @group             : 
+  @last modified on  : 09-09-2025
+  @last modified by  : keerthi
+-->
+<template>
+    <lightning-modal-header label="Contract generation"></lightning-modal-header>
+
+    <div lwc:if={showWait} class="slds-var-p-around_x-large">
+        <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+        </lightning-spinner>
+    </div>
+
+    <lightning-modal-body lwc:if={showButtons}>
+        <div lwc:if={errorMessage} class="slds-var-p-around_x-large slds-text-color_error">
+            <p>{errorMessage}</p>
+        </div>
+        <div lwc:else class="slds-grid slds-grid_align-center slds-var-p-vertical_medium">
+            You're about to generate the PDF document related to this record. After generation it will be available in
+            the "related" section. Please click the below button to proceed.
+            <lightning-button class="slds-button" variant="neutral" label="Generate PDF" onclick={generatePDF}
+                icon-name="utility:share_file"></lightning-button>
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button class="slds-button" variant="neutral" label="Close popup"
+            onclick={handleCancel}></lightning-button>
+    </lightning-modal-footer>
+</template>

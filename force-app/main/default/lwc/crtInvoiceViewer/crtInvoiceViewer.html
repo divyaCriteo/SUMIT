@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Invoice Debug Viewer">
+        <template if:true={pdfLink}>
+            <p class="slds-p-around_small">
+                <b>PDF Link:</b> {pdfLink}
+            </p>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error slds-p-around_small">
+                {error}
+            </p>
+        </template>
+    </lightning-card>
+</template>

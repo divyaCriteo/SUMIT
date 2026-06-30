@@ -1,0 +1,11 @@
+.errorText {
+    color: #c23934; /* Salesforce standard error red */
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.successText {
+    color: #2e844a; /* Salesforce standard success green */
+    font-weight: bold;
+    margin-top: 6px;
+}

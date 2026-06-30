@@ -1,0 +1,8 @@
+.message {
+    background-color: var(--backgroundColor);
+    border-radius: 5px;
+    color: var(--slds-c-icon-color-foreground-default);
+    font-size: .85rem;
+    padding: 6px;
+    margin: 10px;
+}

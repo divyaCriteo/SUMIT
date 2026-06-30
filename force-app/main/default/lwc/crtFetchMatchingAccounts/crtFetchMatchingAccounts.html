@@ -1,0 +1,51 @@
+<!--
+  @description       : 
+  @author            : Dinesh Kumar Voonna(Salesforce)
+  @group             : 
+  @last modified on  : 12-13-2024
+  @last modified by  : Dinesh Kumar Voonna(Salesforce)
+  Modifications Log
+  Ver   Date         Author                            Modification
+  1.0   10-09-2024   Dinesh Kumar Voonna(Salesforce)   Initial Version
+-->
+<template>
+  <template lwc:if={showMatchingCmp}>
+    <lightning-card title= {outerCardTitle} class="outerCard">
+      <div class="slds-grid slds-wrap">
+        <template for:each= {accounts} for:item="account">
+          <lightning-layout-item key={account.Id} size="6" >
+            <lightning-card icon-name="standard:account" title={account.Name} class="innerCard">
+              <p style="padding-bottom:5px;">{account.AccountLevel} &bull; {account.ClientType} &bull; {account.ClientSubType} &bull; {account.Platform}</p>
+              <div slot="actions">
+                <lightning-button data-id={account.Id} variant="brand-outline" label={buttonLabel} slot="actions" onclick={selectAccount} disabled={disabled}></lightning-button> 
+              </div>
+            </lightning-card>
+          </lightning-layout-item>
+        </template>
+      </div> 
+    </lightning-card>
+  </template>
+
+  <div class="slds-grid slds-gutters">
+    <div class="slds-col slds-size_1-of-2">
+      <span>
+        <lightning-card title={accountRecordPickerTitle}>
+              <lightning-record-picker 
+                label="Account Name" 
+                placeholder="Search Accounts..." 
+                object-api-name="Account" 
+                value={accountId} 
+                onchange={handleRecordChange} 
+                size="small" 
+                icon-name="standard:account" 
+                filter={filter} 
+                data-id="existingAccount">
+              </lightning-record-picker>
+          </lightning-card>
+      </span>
+    </div>
+    <div class="slds-col slds-size_2-of-2">
+      <span></span>
+    </div>
+  </div>
+</template>

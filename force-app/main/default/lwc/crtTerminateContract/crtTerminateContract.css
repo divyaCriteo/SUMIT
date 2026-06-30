@@ -1,0 +1,4 @@
+.italic-text {
+    padding: var(--lwc-spacingSmall, 0.75rem) !important;
+    font-style: italic !important;
+}

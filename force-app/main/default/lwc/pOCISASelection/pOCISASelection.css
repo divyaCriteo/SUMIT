@@ -1,0 +1,32 @@
+.slds-box {
+    border: 1px solid var(--lwc-colorBorderInput, #dddbda);
+    border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+    background-color: var(--lwc-colorBackground, #ffffff);
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.05); /* Light shadow */
+    overflow-x: auto;
+    flex-wrap: nowrap;
+}
+.blue-text {
+    color: #0070d2; /* blue */
+}
+
+/* Style for values */
+.detail-value {
+    color: var(--lwc-colorTextDefault, #181818); /* Default text color for values */
+    font-weight: bold;
+}
+
+/* Ensure consistent spacing */
+.slds-p-vertical_xx-small {
+    padding-top: var(--lwc-spacingXxSmall, 0.25rem);
+    padding-bottom: var(--lwc-spacingXxSmall, 0.25rem);
+}
+
+/* Style for labels */
+.detail-label {
+    color: var(--lwc-colorTextLabel, #706e6b); /* Salesforce gray label color */
+    font-weight: normal;
+    font-size: 0.75rem; /* Smaller font for label */
+    display: block; /* Ensure it takes full width above value */
+    margin-bottom: 0.1rem;
+}

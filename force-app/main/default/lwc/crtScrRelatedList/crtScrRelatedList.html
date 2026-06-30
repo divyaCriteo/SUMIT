@@ -1,0 +1,47 @@
+<template>
+    <div class="slds-box slds-box_xx-small">
+        <lightning-card title={cardTitle}>
+            <div class="slds-m-around_small">
+
+
+                <div class="slds-text-body_small slds-m-bottom_x-small">
+                    <template if:true={countLabel}>{countLabel}</template>
+                </div>
+
+                <div class="tableContainer">
+                    <div class="datatableScroll">
+                        <div class="tableContent">
+                            <c-crt-custom-datatable data={rows} columns={columnsWithHeaderType} onrowaction={handleRowAction}
+                                onheaderaction={handleHeaderAction}>
+                            </c-crt-custom-datatable>
+                        </div>
+                    </div>
+                </div>
+
+                <template if:true={hasData}>
+                    <div class="slds-align_absolute-center slds-m-top_small">
+                        <a href="javascript:void(0);" onclick={handleViewAll}>View All</a>
+                    </div>
+                </template>
+
+                <!-- here 2) -->
+                <c-crt-remove-billing-contact-modal lwc:ref="removeModal" record-id={recordId}>
+                </c-crt-remove-billing-contact-modal>
+
+                <!--SF1-27359-->
+                <c-crt-move-billing-contact-modal lwc:ref="moveModal" ondirectmove={handleDirectMove}  record-id={recordId}></c-crt-move-billing-contact-modal>
+
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </template>
+                <c-crt-new-subscription-contact lwc:ref="newScrModal" record-id={recordId}>
+                </c-crt-new-subscription-contact>
+                <template if:true={errorMessage}>
+                    <div class="slds-text-color_error slds-m-top_small">
+                        {errorMessage}
+                    </div>
+                </template>
+            </div>
+        </lightning-card>
+    </div>
+</template>

@@ -1,0 +1,6 @@
+<apex:page standardController="Opportunity"
+           recordSetVar="opps"
+           extensions="OpportunityMassActionController"
+           action="{!redirectToOmniScript}">
+           <apex:includeLightning />
+</apex:page>

@@ -1,0 +1,71 @@
+<template>
+    
+         <!-- Blank state: render nothing visible when no errors and no warnings -->
+   <template if:false={eitherErrorOrWarning}>
+            <div class="slds-p-vertical_none slds-m-vertical_none" aria-hidden="true"></div>
+    </template>
+    <template if:true={eitherErrorOrWarning}>
+    <lightning-card>
+        <!--Error Panel-->
+        <template if:true={hasErrors}>
+            <h3 class="slds-text-color_error errorTitle">
+                <!-- Error icon -->
+                <lightning-icon 
+                icon-name="utility:error" 
+                alternative-text="error" 
+                size="small" 
+                variant="error"
+                class="slds-m-right_x-small"
+                ></lightning-icon>
+                <!-- Custom Title Text -->
+                {cardtitle}
+            </h3>
+            
+            <div class="slds-m-around_medium">
+                <ul class="slds-list_dotted slds-m-top_small">
+                    <template for:each={errorMessages} for:item="msg">
+                        <li key={msg.fieldLabel}>
+                            <span>{msg.textBefore}</span>
+                            <span lwc:dom="manual" data-id={msg.fieldLabel}></span>
+                            <span>{msg.textAfter}</span>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+        
+        <!-- Divider line between ERROR & WARNING -->
+        <template if:true={hasBoth}>
+            <br/>
+            <br/>
+        </template>
+        
+          <!--warning Panel-->
+        <template if:true={hasWarning}>
+            <h3 class="warningTitle">
+                <!-- Warning icon -->
+                <lightning-icon 
+                icon-name="utility:warning" 
+                alternative-text="Warning" 
+                size="small" 
+                variant="warning"
+                class="slds-m-right_x-small"
+                ></lightning-icon>
+                <!-- Custom Title Text -->
+                {warningtitle}
+            </h3>
+            <div class="slds-m-around_medium">
+                <ul class="slds-list_dotted slds-m-top_small">
+                    <template for:each={warningMessages} for:item="msg">
+                        <li key={msg.fieldLabel}>
+                            <span>{msg.textBefore}</span>
+                            <span lwc:dom="manual" data-id={msg.fieldLabel}></span>
+                            <span>{msg.textAfter}</span>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+    </lightning-card>
+    </template>   
+</template>

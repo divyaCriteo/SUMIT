@@ -1,0 +1,196 @@
+<template>
+    <div></div>
+
+    <div class="slds-scrollable_x slds-p-around_small">
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+                <tr>
+                    <template if:true={isCGrowth}>
+                        <th scope="col">Products</th>
+                        <th scope="col">Monthly Budget</th>
+                        <th scope="col">Always On</th>
+                        <th scope="col">Months</th>
+                        <th scope="col">Expected Start Date</th>
+                        <th scope="col">Expected End Date</th>
+                        <th scope="col">Total Budget</th>
+                    </template>
+
+                    <template if:false={isCGrowth}>
+                        <th scope="col">Products</th>
+                        <th scope="col">Retailer</th>
+                        <th scope="col">Previous Amount</th>
+                        <th scope="col">Add/Decrease by</th>
+                        <th scope="col">Order Amount</th>
+                        <th scope="col">Expected Start Date</th>
+                        <th scope="col">Expected End Date</th>
+                        <th scope="col">Billing Unit</th>
+                        <th scope="col">Budget Type</th>
+                        <th scope="col">Managed By</th>
+                    </template>
+                </tr>
+            </thead>
+
+            <tbody>
+                <template for:each={TableOppLines} for:item="item">
+                    <tr key={item.Id}>
+
+                        <template if:true={isCGrowth}>
+                            <td>{item.name}</td>
+
+                            <td>
+                                <lightning-input
+                                    type="number"
+                                    step="0.01"
+                                    value={item.Crt_Monthly_Budget__c}
+                                    data-field="MonthlyBudget"
+                                    onchange={handleChange}
+                                    onfocusout={handleDataPass}
+                                    data-id={item.Id}>
+                                </lightning-input>
+                            </td>
+
+                            <td>
+                                <lightning-input
+                                    type="checkbox"
+                                    checked={item.Crt_Always_On__c}
+                                    data-field="AlwaysOn"
+                                    onchange={handleChange}
+                                    onfocusout={handleDataPass}
+                                    data-id={item.Id}>
+                                </lightning-input>
+                            </td>
+
+                            <td>
+                                <lightning-input
+                                    type="number"
+                                    value={item.Crt_Months__c}
+                                    data-field="Months"
+                                    onchange={handleChange}
+                                    onfocusout={handleDataPass}
+                                    data-id={item.Id}
+                                    disabled={item.Crt_Always_On__c}>
+                                </lightning-input>
+                            </td>
+
+                            <td>
+                                <lightning-input
+                                    type="date"
+                                    value={item.ServiceDate}
+                                    onfocusout={handleDataPass}
+                                    onchange={handleChange}
+                                    data-field="LaunchDate"
+                                    data-id={item.Id}>
+                                </lightning-input>
+                            </td>
+
+                            <td>
+                                <lightning-input
+                                    type="date"
+                                    value={item.CRT_End_Date__c}
+                                    onfocusout={handleDataPass}
+                                    onchange={handleChange}
+                                    data-field="EndDate"
+                                    data-id={item.Id}
+                                    disabled={item.Crt_Always_On__c}>
+                                </lightning-input>
+                            </td>
+
+                            <td>
+                                <lightning-input
+                                    type="number"
+                                    step="0.01"
+                                    value={item.Crt_Total_Budget__c}
+                                    data-field="TotalBudget"
+                                    data-id={item.Id}
+                                    readonly
+                                    disabled={item.Crt_Always_On__c}>
+                                </lightning-input>
+                            </td>
+                        </template>
+
+                        <template if:false={isCGrowth}>
+                            <td>{item.name}</td>
+
+                            <td>
+                                <div>{item.Crt_RetailerName__c}</div>
+                            </td>
+
+                            <td>
+                                <div class="fit-content">
+                                    <lightning-input
+                                        type="number"
+                                        step="0.01"
+                                        value={item.CRT_Previous_Amount__c}
+                                        data-field="PreviousAmount"
+                                        onfocusout={handleDataPass}
+                                        onchange={handleChange}
+                                        data-id={item.Id}
+                                        readonly>
+                                    </lightning-input>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="fit-content">
+                                    <lightning-input
+                                        type="number"
+                                        step="0.01"
+                                        value={item.UnitPrice}
+                                        data-field="UnitPrice"
+                                        onfocusout={handleDataPass}
+                                        onchange={handleChange}
+                                        data-id={item.Id}>
+                                    </lightning-input>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="fit-content">
+                                    <lightning-input
+                                        type="number"
+                                        step="0.01"
+                                        value={item.CRT_Order_Amount__c}
+                                        data-field="OrderAmount"
+                                        data-id={item.Id}
+                                        readonly>
+                                    </lightning-input>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div>
+                                    <lightning-input
+                                        type="date"
+                                        value={item.ServiceDate}
+                                        onfocusout={handleDataPass}
+                                        onchange={handleChange}
+                                        data-field="LaunchDate"
+                                        data-id={item.Id}>
+                                    </lightning-input>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div>
+                                    <lightning-input
+                                        type="date"
+                                        value={item.CRT_End_Date__c}
+                                        onfocusout={handleDataPass}
+                                        onchange={handleChange}
+                                        data-field="EndDate"
+                                        data-id={item.Id}>
+                                    </lightning-input>
+                                </div>
+                            </td>
+
+                            <td>{item.CRT_billing_unit__c}</td>
+                            <td>{item.CRT_Budget_Type__c}</td>
+                            <td>{item.ManagedBy}</td>
+                        </template>
+
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+</template>

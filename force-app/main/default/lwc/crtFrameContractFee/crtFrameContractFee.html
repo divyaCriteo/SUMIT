@@ -1,0 +1,91 @@
+<template>
+    <div class="slds-p-around_small">
+        <template if:true={isErrorMessage}>
+            <div class="row-errors slds-text-color_error">
+                {ErrorMessage}
+            </div>
+        </template>
+        <template if:true={isProductPresent}>
+            <p style="background: yellow;"><lightning-icon icon-name="utility:warning" alternative-text="Warning!"
+                    title="Warning"></lightning-icon>{newProductMessage}</p>
+        </template>
+        <template for:each={cpLineItemData} for:item="item" for:index="index">
+            <div class="form-row" key={item.id}>
+                <lightning-layout vertical-align="center">
+                    <lightning-layout-item size="3" class="slds-p-bottom_x-small">
+                        <lightning-input type="text" label="Fee name" value={item.ProductName}
+                            disabled></lightning-input>
+                    </lightning-layout-item>
+                    <template lwc:if={item.isFlat}>
+                        <lightning-layout-item>
+                            <lightning-input type="text" label="Fee(%)" value={item.Percentage}
+                                disabled></lightning-input>
+                        </lightning-layout-item>
+                    </template>
+                    <template lwc:if={item.DisplayFeeTypeOptions}>
+                        <lightning-layout-item padding="horizontal-medium" class="slds-p-top_large">
+                            <template for:each={item.ProductFeeTypeOptions} for:item="feeType">
+                                <fieldset key={feeType.value} style="display: block; float: left;">
+                                    <div class="slds-form-element__control">
+                                        <span class="slds-radio">
+                                            <input name={feeType.value} id={feeType.value} type="radio"
+                                                value={feeType.value} checked={feeType.selected} disabled />
+                                            <label class="slds-radio__label" for={feeType.value}>
+                                                <span class="slds-radio_faux"></span>
+                                                <span class="slds-form-element__label">{feeType.label}</span>
+                                            </label>
+                                        </span>
+                                    </div>
+                                </fieldset>
+                            </template>
+                        </lightning-layout-item>
+                    </template>
+                </lightning-layout>
+                <br />
+                <lightning-layout class="slds-size_1-of-1">
+                    <template lwc:if={item.isTiered}>
+                        <lightning-layout-item>
+                            <p>Tiered fee details
+                                <lightning-helptext
+                                    content="Please paste or upload details here (spend segment borders and fee % by tranch). Make sure the currency used for spend segments is visible. Feel free to paste an excel table screenshot">
+                                </lightning-helptext>
+                            </p>
+                            <div class="slds-box">
+                                <lightning-formatted-rich-text label="Tiered fee details" value={item.TieredFeeDetails}
+                                    readonly>
+                                </lightning-formatted-rich-text>
+                            </div>
+                        </lightning-layout-item>
+                    </template>
+                    <template lwc:if={item.isOther}>
+                        <lightning-layout-item>
+                            <p>Other fees description</p>
+                            <div class="slds-box">
+                                <lightning-formatted-rich-text label="Other fees description"
+                                    value={item.OtherFeesDescription} readonly>
+                                </lightning-formatted-rich-text>
+                            </div>
+                        </lightning-layout-item>
+                    </template>
+                </lightning-layout>
+            </div>
+        </template>
+        <br />
+        <br />
+        <br />
+    </div>
+    <div class="slds-p-bottom_small">
+        <c-crt-omniscript-save-and-close onsaveclose={handleSaveClose}
+            is-child="true"></c-crt-omniscript-save-and-close>
+    </div>
+    <lightning-layout horizontal-align="end" class="nav-footer slds-gutters">
+        <lightning-layout-item padding="horizontal-small">
+            <lightning-button stretch onclick={onPreviousClick} name="Previous" label="Previous">
+            </lightning-button>
+        </lightning-layout-item>
+        <lightning-layout-item padding="horizontal-small">
+            <lightning-button variant="brand" stretch onclick={onNextClick} name="Finish" label="Next">
+            </lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+</template>

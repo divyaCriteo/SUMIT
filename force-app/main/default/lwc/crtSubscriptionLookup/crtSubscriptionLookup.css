@@ -1,0 +1,60 @@
+/* Subscription Lookup Styles */
+
+/* Main container - keeps everything within flow boundaries */
+.lookup-container {
+    position: relative;
+    width: 100%;
+    contain: layout;
+}
+
+/* Dropdown container - positioned relative to input */
+.dropdown-container {
+    position: relative;
+    width: 100%;
+}
+
+/* Dropdown styling - contained within flow */
+.slds-dropdown {
+    position: relative;
+    z-index: 1;
+    max-height: 200px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: #ffffff;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.16);
+    margin-top: 2px;
+}
+
+/* Listbox item styling */
+.slds-listbox__item {
+    cursor: pointer;
+    background-color: #ffffff;
+}
+
+.dropdown-item:hover {
+    background-color: #f3f3f3;
+}
+
+.dropdown-item:focus {
+    background-color: #f3f3f3;
+    outline: none;
+}
+
+/* Spinner container */
+.spinner-container {
+    position: relative;
+    height: 2rem;
+    margin-top: 0.5rem;
+}
+
+
+/* Truncate text properly */
+.slds-truncate {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

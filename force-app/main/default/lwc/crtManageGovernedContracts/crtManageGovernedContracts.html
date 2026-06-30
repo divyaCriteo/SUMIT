@@ -1,0 +1,137 @@
+<template>
+    <div class="main-div-margin">
+        <template if:true={userHasAccess}>
+            <template if:true={retrievedContractsSize}>
+                <div class="slds-p-bottom_medium">
+                    <div class="heading-title slds-p-vertical_small">Manage Governed Content
+                    </div>
+                    <div class="heading-info slds-p-around_x-small">
+                        <lightning-layout vertical-align="end">
+                            <!--<lightning-layout-item>
+                                <lightning-icon icon-name="utility:info" size="x-small" alternative-text="Info"
+                                    title="Info"></lightning-icon>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-p-left_small slds-p-right_x-small">
+                                
+                            </lightning-layout-item>
+                            <lightning-layout-item>
+                            
+                            </lightning-layout-item>-->
+                        </lightning-layout>  <!--<a onclick={clearSelection}>Skip</a>-->
+                    </div>
+                </div>
+                <div class="form-container">
+                    <lightning-button label="Select All" onclick={handleSelectAllOnCurrentPage}></lightning-button>
+                    <template for:each={displayedContracts} for:item="contract" for:index="index">
+                        <div key={contract.Id} class="form-row-parent slds-m-top_medium">
+                            <lightning-layout lwc:if={contract.Id} class="slds-p-horizontal_x-small">
+                                <lightning-layout-item size="1" padding="around-medium" class="row-cell-limit-1">
+                                <!--<input type="checkbox" name="contractSelection" value={contract.Id}
+                                        onchange={handleContractSelection} /> -->
+                                    <lightning-input
+                                        type="checkbox"
+                                        data-id={contract.Id}
+                                        checked={contract.isSelected}
+                                        onchange={handleCheckboxChange}>
+                                    </lightning-input>    
+                                </lightning-layout-item>
+                                <lightning-layout-item class="row-cell slds-size_1-of-7">
+                                    <p class="row-cell-title">Contract Name</p>
+                                    <p class="row-cell-value"><a target="_blank" href={contract.recordURL}>{contract.contractName}</a>
+                                    </p>
+                                </lightning-layout-item>
+                                <lightning-layout-item class="row-cell slds-size_1-of-7">
+                                    <p class="row-cell-title">Reference</p>
+                                    <p class="row-cell-value"><a target="_blank" href={contract.recordURL}>{contract.nameIO}</a>
+                                    </p>
+                                </lightning-layout-item>
+                                <lightning-layout-item class="row-cell slds-size_1-of-7">
+                                    <p class="row-cell-title">Who is payor</p>
+                                    <p class="row-cell-value">{contract.whoIsPayor}</p>
+                                </lightning-layout-item>
+                                <lightning-layout-item class="row-cell slds-size_1-of-7">
+                                    <p class="row-cell-title">Client LE</p>
+                                    <p class="row-cell-value">{contract.clientLE}</p>
+                                </lightning-layout-item>
+                                <lightning-layout-item class="row-cell slds-size_1-of-7">
+                                    <p class="row-cell-title">Agency LE</p>
+                                    <p class="row-cell-value">{contract.agencyLE}</p>
+                                </lightning-layout-item>
+                                <lightning-layout-item class="row-cell slds-size_1-of-7">
+                                    <p class="row-cell-title">Contract Status</p>
+                                    <p class="row-cell-value">{contract.contractStatus}</p>
+                                </lightning-layout-item>
+                                <lightning-layout-item class="row-cell slds-size_1-of-7">
+                                    <p class="row-cell-title">Last Contract Version Status</p>
+                                    <p class="row-cell-value">{contract.latestVersionStatus}</p>
+                                </lightning-layout-item>
+                            </lightning-layout>    
+                        </div>    
+                    </template>
+                    <template if:true={showPagination}>
+                        <div class="slds-var-m-top_large slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+                            <lightning-button label="Previous" onclick={handlePrevious} disabled={disablePrevious} class="slds-var-m-right_small"></lightning-button>
+                            <span class="slds-text-body_medium slds-var-p-horizontal_small">
+                                Page {currentPage} of {totalPages} ({totalRecords} records)
+                            </span>
+                            <lightning-button label="Next" onclick={handleNext} disabled={disableNext} class="slds-var-m-left_small"></lightning-button>
+                        </div>
+                    </template></br>
+                </div>
+                <div>
+                    <lightning-layout class="save-close" horizontal-align="center" vertical-align="center">
+                        <!--<lightning-layout-item padding="around-small">Do you want to save and continue later?</lightning-layout-item>-->
+                        <lightning-button class="slds-m-left_small" variant="brand-outline"  label="Cancel"  title="Cancel" disable-animation onclick={handleCancel}>
+                        </lightning-button>
+                        <lightning-layout-item padding="around-medium">
+                            <lightning-button variant="brand" onclick={handleSaveClose} name="SaveClose" label="Save & Close">
+                            </lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>    
+            </template>
+            <template if:true={isPageLoading}>
+                <div class="slds-is-relative">
+                    <lightning-spinner
+                        alternative-text="Loading"
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+            <template if:false={retrievedContractsSize}>
+                <div class="slds-p-bottom_medium">
+                    <div class="heading-title slds-p-vertical_small">Manage Governed Content
+                    </div>
+                    <div class="heading-info slds-p-around_x-small">
+                        <lightning-layout vertical-align="end">
+                            <!--<lightning-layout-item>
+                                <lightning-icon icon-name="utility:info" size="x-small" alternative-text="Info"
+                                    title="Info"></lightning-icon>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-p-left_small slds-p-right_x-small">
+                                
+                            </lightning-layout-item>
+                            <lightning-layout-item>
+                            
+                            </lightning-layout-item>-->
+                        </lightning-layout>  <!--<a onclick={clearSelection}>Skip</a>-->
+                    </div>
+                </div>
+                <div><p class="heading-no-contract">No operational contracts present</p></div>
+                <div>
+                    <lightning-layout class="save-close" horizontal-align="center" vertical-align="center">
+                        <!--<lightning-layout-item padding="around-small">Do you want to save and continue later?</lightning-layout-item>-->
+                        <lightning-button class="slds-m-left_small" variant="brand-outline"  label="Cancel"  title="Cancel" disable-animation onclick={handleCancel}>
+                        </lightning-button>
+                        <lightning-layout-item padding="around-medium">
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+                
+            </template>
+        </template>
+        <template if:false={userHasAccess}>
+            <p class="heading-no-contract">You are not having Permission needed to proceed further</p>
+        </template>
+    </div>
+</template>

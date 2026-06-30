@@ -1,0 +1,40 @@
+<template>
+    <lightning-layout class="save-close" horizontal-align="center" vertical-align="center">
+        <lightning-layout-item padding="around-small">Do you want to save and continue later?</lightning-layout-item>
+        <lightning-layout-item padding="around-medium">
+            <lightning-button variant="brand" onclick={handleSaveClose} name="SaveClose" label="Save & Close">
+            </lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+
+    <div class="slds-grid slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_medium nav-footerSaveClose">
+        <template if:false={hideCancelButton}>
+            <template if:false={iscgrowth}>
+                <lightning-button class="slds-m-left_small" variant="brand-outline" label="Cancel" title="Cancel"
+                    disable-animation onclick={handleCancel}>
+                </lightning-button>
+            </template>
+        </template>
+
+        <template if:true={iscgrowth}>
+            <lightning-button class="slds-m-left_small" variant="brand-outline" label="Close" title="Close"
+                disable-animation onclick={handleCancel}>
+            </lightning-button>
+        </template>
+
+        <lightning-layout horizontal-align="end" class="nav-footerSaveClose slds-gutters">
+            <lightning-layout-item padding="horizontal-small">
+                <template lwc:if={showPreviousButton}>
+                    <lightning-button stretch onclick={onPreviousClick} name="Previous" label="Previous">
+                    </lightning-button>
+                </template>
+            </lightning-layout-item>
+            <lightning-layout-item padding="horizontal-small">
+                <template lwc:if={showNextButton}>
+                    <lightning-button variant="brand" stretch onclick={onNextClick} name="Finish" label="Next">
+                    </lightning-button>
+                </template>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+</template>

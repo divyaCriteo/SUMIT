@@ -1,0 +1,187 @@
+/* GENERAL - Body */
+.omniscript-container {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.omniscript-body {
+    border-bottom: 1px solid #bbb;
+}
+.omniscript-body {
+    margin-bottom: 0;
+}
+.nav-footer {
+    border-top: 1px solid #bbb;
+    padding-top: 10px;
+}
+/* GENERAL - Buttons */
+.omniscript-body .slds-button {
+    border-radius: 18px;
+}
+.slds-radio_button-group .slds-button.slds-radio_button {
+    border-radius: 0;
+}
+.slds-button.slds-button_brand.slds-button_stretch {
+    width: auto;
+}
+.omniscript-body .slds-button .slds-button.slds-button_brand .btnLabel {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.omniscript-body .nav-footer .slds-button, .omniscript-btn-next .btnLabel {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+.omniscript-btn-previous, .omniscript-btn-next {
+    margin-top: 10px;
+}
+.omniscript-btn-next {
+    width: auto;
+}
+/* GENERAL - Spinner */
+/*
+.slds-spinner_container.slds-is-absolute.slds-theme_default {
+    height: 300px;
+}*/
+/* Remove space for hidden nav buttons */
+.omniscript-btn-previous.slds-hidden, .omniscript-btn-next.slds-hidden {
+    display: none;
+}
+/* Sections */
+.omniscript-body .slds-accordion {
+    margin-top: 5px;;
+}
+/* Section Title */
+.omniscript-body .slds-accordion .slds-accordion__summary .slds-accordion__summary-heading button {
+    background-color: #e1dbdb66;
+    border-radius: 8px;
+}
+/* FORM Elements */
+.omniscript-body .slds-form-element__legend.slds-form-element__label {
+    font-weight: normal;
+}
+.omniscript-body .slds-form-element {
+    margin-top: 4px;
+}
+.slds-radio_button-group .slds-button.slds-radio_button label {
+    padding: 0;
+    margin: 0;
+}
+.slds-input[readonly] {
+    background-color: #f3f3f366 !important;
+    border: 0 !important;
+}
+/* LABEL */
+.omniscript-body .slds-form-element__label {
+    max-width: 100%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.omniscript-body [data-omni-key*=' LabelStyle'] .slds-input[readonly], .omniscript-body [data-omni-key^='LabelStyle'] .slds-input[readonly] {
+    background-color: transparent !important;
+    padding: 0;
+    color: var(--slds-g-color-neutral-base-30, var(--lwc-colorTextLabel,rgb(116, 116, 116)));
+    font-size: var(--lwc-formLabelFontSize,0.75rem);
+    line-height: normal;
+}
+/* Radio Buttons Inline */
+.omniscript-body .radio-combo-inline .slds-form-element__control .slds-radio{
+    display : inline;
+}
+/* SECTION with margin */
+.omniscript-body [data-omni-key='MarginSection'] {
+    padding-left: 4%;
+    padding-right: 4%;
+}
+/* SECTION centered & max-width */
+.omniscript-body [data-omni-key*=' CenteredSection'], .omniscript-body [data-omni-key^='CenteredSection'] {
+    margin-left: 2%;
+    width: 97%;
+}
+.omniscript-body [data-omni-key*=' CenteredSection'] .omni-block_content, .omniscript-body [data-omni-key^='CenteredSection'] .omni-block_content {
+    margin-left: 1%;
+    margin-right: 1%;
+}
+/* SECTION with no horizontal padding */
+.omniscript-body [data-omni-key*=' BLK_NoHorizontalPadding'], .omniscript-body [data-omni-key^='BLK_NoHorizontalPadding'] {
+    padding: 0;
+}
+.omniscript-body [data-omni-key*=' BLK_NoHorizontalPadding'] .omni-block_content, .omniscript-body [data-omni-key^='BLK_NoHorizontalPadding'] .omni-block_content {
+    padding: 0;
+}
+/* SECTION with no vertical padding */
+.omniscript-body [data-omni-key*=' BLK_NoVerticalPadding'] .slds-accordion__section, .omniscript-body [data-omni-key^='BLK_NoVerticalPadding'] .slds-accordion__section {
+    padding: 0;
+}
+.omniscript-body [data-omni-key*=' BLK_NoVerticalPadding'] .slds-accordion__summary, .omniscript-body [data-omni-key^='BLK_NoVerticalPadding'] .slds-accordion__summary {
+    display: none;
+}
+.omniscript-body [data-omni-key*=' BLK_NoVerticalPadding'] .slds-accordion, .omniscript-body [data-omni-key^='BLK_NoVerticalPadding'] .slds-accordion {
+    margin: 0;
+}
+/* SECTION with no padding at all */
+.omniscript-body [data-omni-key*=' BLK_NoPadding'], .omniscript-body [data-omni-key^='BLK_NoPadding'] {
+    padding: 0;
+}
+.omniscript-body [data-omni-key*=' BLK_NoPadding'] .slds-accordion__section, .omniscript-body [data-omni-key^='BLK_NoPadding'] .slds-accordion__section {
+    padding: 0;
+}
+.omniscript-body [data-omni-key*=' BLK_NoPadding'] .omni-block_content, .omniscript-body [data-omni-key^='BLK_NoPadding'] .omni-block_content {
+    padding: 0;
+}
+.omniscript-body [data-omni-key*=' BLK_NoPadding'] .slds-accordion__summary, .omniscript-body [data-omni-key^='BLK_NoPadding'] .slds-accordion__summary {
+    display: none;
+}
+.omniscript-body [data-omni-key*=' BLK_NoPadding'] .slds-accordion, .omniscript-body [data-omni-key^='BLK_NoPadding'] .slds-accordion {
+    margin: 0;
+}
+/* SECTION with Grey Background*/
+.omniscript-body [data-omni-key*=' GreySection'] section, .omniscript-body [data-omni-key^='GreySection'] section {
+    background-color: #e1dbdb66;
+    border-radius: 16px;
+    align-items: center;
+}
+.omniscript-body [data-omni-key='SplitSection'] section {
+    background-color: inherit;
+}
+.omniscript-body [data-omni-key='SplitSection'] section .omni-block_content {
+    background-color: #e1dbdb66;
+    border-radius: 8px;
+    padding: 0;
+}
+.omniscript-body [data-omni-key='SplitSection'] section .omni-block_content [data-omni-key="TB_ContextUploadDoc"] {
+    background-color: #E4E4E4;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    padding: 10px 20px;
+    margin: unset;
+}
+.omniscript-body [data-omni-key='SplitSection'] section .omni-block_content runtime_omnistudio_omniscript-omniscript-file {
+    min-height: 200px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 1% 5%;
+}
+.omniscript-body [data-omni-key='SplitSection'] section .omni-block_content runtime_omnistudio_omniscript-omniscript-file .slds-button.slds-button_icon{
+    margin-left: 10px;
+}
+.omniscript-body [data-omni-key='SplitSection'] section .omni-block_content runtime_omnistudio_omniscript-omniscript-file .slds-has-dividers_around-space li.slds-item{
+    max-width: 350px;
+    padding-right: 20px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+}/* Combobox with no label - remove unnecessary space */
+.nolabel-combobox .slds-form-element__label:empty{
+    display: none;
+}
+/* Step Chart - Disable click to prevent navigation */
+.slds-progress__list .slds-button.slds-progress__marker {
+    pointer-events: none;
+}
+.omniscript-body runtime_omnistudio_omniscript-omniscript-text[data-omni-key="TXT_Advertiser"] {
+    padding-left: 1.3rem !important
+}

@@ -1,0 +1,93 @@
+<template>
+    <lightning-card>
+        <template if:true={isErrorMessage}>
+            <div class="row-errors slds-text-color_error">
+                {ErrorMessage}
+            </div>
+
+        </template>
+        <template if:true={isProductPresent}>
+            <p style="background: yellow;"><lightning-icon icon-name="utility:warning" alternative-text="Warning!"
+                    title="Warning"></lightning-icon>{newProductMessage}</p>
+        </template>
+        <template for:each={CpLineTableData} for:item="item" for:index="index">
+            <lightning-layout multiple-rows class="slds-col_bump-top slds-grid slds-wrap form-row " key={item.id}>
+                <lightning-layout-item class="row-cell">
+                    <p style="margin-top: 20px;"> {item.ProductName}</p>
+                </lightning-layout-item>
+                <lightning-layout-item>
+                    <lightning-input type="number" name="Percentage" onchange={handlePercentageChange}
+                        value={item.Percentage} variant="label-hidden" data-id={item.id} min="0" max="100"
+                        class={item.errorClass} style="margin-top: 10px;width: 70px;">
+                    </lightning-input>
+
+                </lightning-layout-item>
+                <lightning-layout-item style="margin-top: 15px;margin-left: 5px;">
+                    <span>%</span>
+
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-medium">
+                    <lightning-icon icon-name="action:delete" access-key={item.id} id={index} data-id={item.id}
+                        alternative-text="Remove Service" size="small" title="remove Service" onclick={removeService}>
+                    </lightning-icon>
+                </lightning-layout-item>
+
+            </lightning-layout>
+        </template>
+
+        <template for:each={newCpLineTableData} for:item="item" for:index="index">
+            <lightning-layout multiple-rows class="slds-col_bump-top slds-grid slds-wrap form-row " key={item.id}>
+                <lightning-layout-item class="row-cell" style="    margin-top: 10px;">
+                    <lightning-combobox name="ProductName" value={item.ProductName} options={serviceOptions}
+                        data-id={item.id} onchange={handleProductChange} class={item.errorClass} variant="label-hidden">
+                    </lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item>
+                    <lightning-input type="number" name="Percentage" onchange={handleNewPercentageChange}
+                        data-id={item.id} value={item.Percentage} variant="label-hidden" min="0" max="100"
+                        class={item.errorClass} style="margin-top: 10px;width: 70px;">
+                    </lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item style="margin-top: 15px;margin-left: 5px;">
+                    <span>%</span>
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-medium">
+                    <lightning-icon icon-name="action:delete" access-key={item.id} id={index} data-id={item.id}
+                        alternative-text="Remove Service" size="small" title="remove Service"
+                        onclick={removeNewService}>
+                    </lightning-icon>
+                </lightning-layout-item>
+            </lightning-layout>
+        </template>
+
+        <lightning-layout>
+            <div class="slds-align_absolute-center">
+                <lightning-button variant="brand-outline" onclick={addProduct} name="Add Fee" label="Add Fee">
+                </lightning-button>
+            </div>
+        </lightning-layout>
+        <br>
+        <br>
+        <br>
+    </lightning-card>
+    <!--div class="">
+        <div class="slds-text-align_right button-container">
+            <lightning-button variant="brand" class="slds-button slds-button_brand custom-button" onclick={validateData} name="Finish" label="Finish">
+            </lightning-button>
+        </div>         
+    </div-->
+    <div class="slds-p-bottom_small">
+        <c-crt-omniscript-save-and-close onsaveclose={handleSaveClose}
+            is-child="true"></c-crt-omniscript-save-and-close>
+    </div>
+    <lightning-layout horizontal-align="end" class="nav-footer slds-gutters">
+        <lightning-layout-item padding="horizontal-small">
+            <lightning-button stretch onclick={onPreviousClick} name="Previous" label="Previous">
+            </lightning-button>
+        </lightning-layout-item>
+        <lightning-layout-item padding="horizontal-small">
+            <lightning-button stretch onclick={onPreviousClick} name="Previous" label="Previous">
+            </lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+</template>

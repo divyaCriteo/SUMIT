@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_EventUUID__c</fullName>
+    <description>Platform Event UUID related to the downstream request record.
+
+(A universally unique identifier (UUID) that identifies a platform event message. The system populates the field)</description>
+    <externalId>false</externalId>
+    <label>EventUUID</label>
+    <length>80</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

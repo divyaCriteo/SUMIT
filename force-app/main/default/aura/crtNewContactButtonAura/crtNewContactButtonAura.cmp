@@ -1,0 +1,6 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId,lightning:actionOverride,lightning:isUrlAddressable" >
+    
+    <aura:handler name="init" value="this" action="{!c.doInit}"/>
+	
+	<lightning:navigation aura:id="navService"/>
+</aura:component>

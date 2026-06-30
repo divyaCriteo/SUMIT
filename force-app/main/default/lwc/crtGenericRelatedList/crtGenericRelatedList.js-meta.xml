@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Criteo Generic related list</masterLabel>
+    <description>This widget allows to see the results of an SOQL query</description>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property
+                name="recordId"
+                type="String"
+                label="Record ID"
+                description="Automatically bind the page's record id to the component variable"
+                default="{recordId}"
+            />
+            <property
+                name="matchUsing15DigitId"
+                type="Boolean"
+                label="Match Shorten (15 digits) record ID"
+                description="If ticked, the record ID used in the query will be reduced to 15 digits instead of 18 : use only in certains specific cases, leave unticked if you don't know"
+            />
+            <property
+                name="soqlQuery"
+                type="String"
+                label="SOQL query"
+                description="The SOQL query to display, use :recordId to inject the record ID example: SELECT Id from Account WHERE Id = :recordId"
+            />
+            <property
+                name="iconName"
+                type="String"
+                label="Standard icon name"
+                description="Enter the standard icon name for the related list, for example  standard:contact"
+            />
+            <property
+                name="title"
+                type="String"
+                label="Widget Title"
+                description="The Widget title that will appear at the top"
+            />
+            <property
+                name="makeNameColumnClickable"
+                type="Boolean"
+                label="Make Name column clickable"
+                description="If ticked, the Name columns of object are clickable"
+            />
+            <property
+                name="displayNewButton"
+                type="Boolean"
+                label="Display the new button (please specify Creation Screen Flow API Name)"
+                description="If ticked, the new button will be visible, and you can launch a screen flow from it"
+            />
+            <property
+                name="creationScreenFlowApiName"
+                type="String"
+                label="Creation Screen Flow API Name"
+                description="TThe API Name of the screen flow to display when clicking on New"
+            />
+            <property
+                name="displayEditButton"
+                type="Boolean"
+                label="Display the edit button (please specify Edition Screen Flow API Name)"
+                description="If ticked, an edit button will be added on each row in a dedicated columnn, the specified screen flow will be launched on click"
+            />
+            <property
+                name="editionScreenFlowApiName"
+                type="String"
+                label="Edition Screen Flow API Name"
+                description="The API Name of the screen flow to launch when clicking on edit in the List Grid"
+            />
+        </targetConfig>
+        <targetConfig targets="lightning__HomePage,lightning__AppPage">
+            <property
+                name="soqlQuery"
+                type="String"
+                label="SOQL query"
+                description="The SOQL query to display, use :recordId to inject the record ID example: SELECT Id from Account WHERE Id = :recordId"
+            />
+            <property
+                name="iconName"
+                type="String"
+                label="Standard icon name"
+                description="Enter the standard icon name for the related list, for example  standard:contact"
+            />
+            <property
+                name="title"
+                type="String"
+                label="Widget Title"
+                description="The Widget title that will appear at the top"
+            />
+            <property
+                name="makeNameColumnClickable"
+                type="Boolean"
+                label="Make Name column clickable"
+                description="If ticked, the Name columns of object are clickable"
+            />
+            <property
+                name="displayNewButton"
+                type="Boolean"
+                label="Display the new button (please specify Creation Screen Flow API Name)"
+                description="If ticked, the new button will be visible, and you can launch a screen flow from it"
+            />
+            <property
+                name="creationScreenFlowApiName"
+                type="String"
+                label="Creation Screen Flow API Name"
+                description="TThe API Name of the screen flow to display when clicking on New"
+            />
+            <property
+                name="displayEditButton"
+                type="Boolean"
+                label="Display the edit button (please specify Edition Screen Flow API Name)"
+                description="If ticked, an edit button will be added on each row in a dedicated columnn, the specified screen flow will be launched on click"
+            />
+            <property
+                name="editionScreenFlowApiName"
+                type="String"
+                label="Edition Screen Flow API Name"
+                description="The API Name of the screen flow to launch when clicking on edit in the List Grid"
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

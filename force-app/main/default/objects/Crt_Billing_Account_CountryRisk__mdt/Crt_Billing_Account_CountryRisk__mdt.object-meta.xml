@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Custom Metadata aiming to store country risk applied on billing accounts. Each time any record is updated in the metadata, Run the batch class - Crt_UpdateCountryRiskBatch.</description>
+    <label>Billing Account Country Risk</label>
+    <pluralLabel>Billing Account Country Risks</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

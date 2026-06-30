@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_User_Group__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>User Group</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>DealDesk_AMERICAS</fullName>
+                <default>true</default>
+                <label>DealDesk_AMERICAS</label>
+            </value>
+            <value>
+                <fullName>DealDesk_APAC</fullName>
+                <default>false</default>
+                <label>DealDesk_APAC</label>
+            </value>
+            <value>
+                <fullName>DealDesk_EMEA</fullName>
+                <default>false</default>
+                <label>DealDesk_EMEA</label>
+            </value>
+            <value>
+                <fullName>DealDesk_OTHER</fullName>
+                <default>false</default>
+                <label>DealDesk_OTHER</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

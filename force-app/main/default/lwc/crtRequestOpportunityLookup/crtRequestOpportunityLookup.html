@@ -1,0 +1,185 @@
+<template>
+    <div class="retail-media-wrapper">
+        <!-- Header: click to expand/collapse -->
+        <div class="slds-section__title slds-theme_shade slds-p-horizontal_medium">
+            <button
+                type="button"
+                class="slds-button slds-section__title-action"
+                aria-expanded={isSectionOpen}
+                onclick={handleSectionToggle}>
+                <lightning-icon icon-name="utility:chevrondown" class={sectionChevronClass} size="x-small"></lightning-icon>
+                <span class="slds-p-horizontal_x-small">Retail Media Planning</span>
+            </button>
+        </div>
+
+        <div if:true={showLoading}>
+            <lightning-spinner alternative-text="Loading" size="x-small"></lightning-spinner>
+        </div>
+
+        <template if:true={isSectionOpen}>
+            <div class="section-content slds-p-horizontal_medium slds-p-vertical_medium">
+
+                <!-- READ MODE: two fields side-by-side like Specific Information -->
+                <template if:false={isEditing}>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <dl class="slds-dl_horizontal">
+                                <dt class="slds-dl_horizontal__label">Opportunity</dt>
+                                <dd class="slds-dl_horizontal__detail read-only-value">
+                                    <template if:true={selectedOpportunityId}>
+                                        <a href={oppRecordUrl} target="_self" class="read-only-link slds-truncate">{oppDisplayText}</a>
+                                    </template>
+                                    <template if:false={selectedOpportunityId}><span></span></template>
+                                    <button class="slds-button slds-button_icon slds-button_icon-bare slds-m-left_x-small edit-pencil-btn"
+                                        title="Edit" onclick={handleEditClick}>
+                                        <lightning-icon icon-name="utility:edit" size="x-small"></lightning-icon>
+                                    </button>
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <dl class="slds-dl_horizontal">
+                                <dt class="slds-dl_horizontal__label">Retailer</dt>
+                                <dd class="slds-dl_horizontal__detail read-only-value">
+                                    <template if:true={selectedRetailerId}>
+                                        <a href={retailerRecordUrl} target="_self" class="read-only-link slds-truncate">{retailerDisplayText}</a>
+                                    </template>
+                                    <template if:false={selectedRetailerId}><span></span></template>
+                                    <button class="slds-button slds-button_icon slds-button_icon-bare slds-m-left_x-small edit-pencil-btn"
+                                        title="Edit" onclick={handleEditClick}>
+                                        <lightning-icon icon-name="utility:edit" size="x-small"></lightning-icon>
+                                    </button>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- EDIT MODE: typeahead search inputs -->
+                <template if:true={isEditing}>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <!-- Opportunity combobox -->
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="opportunity-input">Opportunity</label>
+                                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+                                    <div class="slds-combobox_container">
+                                        <div class={oppComboboxClass} role="combobox" aria-expanded={oppDropdownVisible}
+                                            aria-haspopup="listbox">
+                                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right">
+                                                <input id="opportunity-input" type="text" class="slds-input slds-combobox__input"
+                                                    placeholder="Type to search..." value={oppSearchKey}
+                                                    oninput={handleOppInputChange} onfocus={handleOppFocus}
+                                                    onblur={handleOppBlur} autocomplete="off" />
+                                                <button if:true={selectedOpportunityId}
+                                                    class="slds-button slds-button_icon slds-input__icon slds-input__icon_right"
+                                                    title="Clear" onclick={handleClearOpportunity}>
+                                                    <lightning-icon icon-name="utility:clear" size="x-small"></lightning-icon>
+                                                </button>
+                                            </div>
+                                            <template if:true={oppDropdownVisible}>
+                                                <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid">
+                                                    <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                                        <template for:each={oppSearchResults} for:item="opp">
+                                                            <li key={opp.Id} class="slds-listbox__item" role="option"
+                                                                data-id={opp.Id} data-name={opp.Name}
+                                                                onmousedown={handleSelectOpportunity}>
+                                                                <div class="slds-listbox__option slds-listbox__option_entity slds-media slds-media_center">
+                                                                    <span class="slds-media__figure">
+                                                                        <lightning-icon icon-name="standard:opportunity" size="small"></lightning-icon>
+                                                                    </span>
+                                                                    <span class="slds-media__body">
+                                                                        <span class="slds-listbox__option-text">{opp.Name}</span>
+                                                                        <template if:true={opp.AccountName}>
+                                                                            <span class="slds-listbox__option-meta slds-text-color_weak">{opp.AccountName}</span>
+                                                                        </template>
+                                                                    </span>
+                                                                </div>
+                                                            </li>
+                                                        </template>
+                                                        <template if:true={oppIsLoading}>
+                                                            <li class="slds-listbox__item">
+                                                                <div class="slds-listbox__option slds-listbox__option_plain">Searching...</div>
+                                                            </li>
+                                                        </template>
+                                                        <template if:true={oppNoResults}>
+                                                            <li class="slds-listbox__item">
+                                                                <div class="slds-listbox__option slds-listbox__option_plain">No opportunities found</div>
+                                                            </li>
+                                                        </template>
+                                                    </ul>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Retailer combobox (only when Opportunity is selected) -->
+                        <template if:true={showRetailerField}>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                                <div class="slds-form-element">
+                                    <label class="slds-form-element__label" for="retailer-input">Retailer</label>
+                                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+                                        <div class="slds-combobox_container">
+                                            <div class={retailerComboboxClass} role="combobox" aria-expanded={retailerDropdownVisible}
+                                                aria-haspopup="listbox">
+                                                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right">
+                                                    <input id="retailer-input" type="text" class="slds-input slds-combobox__input"
+                                                        placeholder="Type to search retailers..." value={retailerSearchKey}
+                                                        oninput={handleRetailerInputChange} onfocus={handleRetailerFocus}
+                                                        onblur={handleRetailerBlur} autocomplete="off" />
+                                                    <button if:true={selectedRetailerId}
+                                                        class="slds-button slds-button_icon slds-input__icon slds-input__icon_right"
+                                                        title="Clear" onclick={handleClearRetailer}>
+                                                        <lightning-icon icon-name="utility:clear" size="x-small"></lightning-icon>
+                                                    </button>
+                                                </div>
+                                                <template if:true={retailerDropdownVisible}>
+                                                    <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid">
+                                                        <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                                            <template for:each={retailerSearchResults} for:item="retailer">
+                                                                <li key={retailer.Id} class="slds-listbox__item" role="option"
+                                                                    data-id={retailer.Id} data-name={retailer.Name}
+                                                                    onmousedown={handleSelectRetailer}>
+                                                                    <div class="slds-listbox__option slds-listbox__option_entity slds-media slds-media_center">
+                                                                        <span class="slds-media__figure">
+                                                                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                                                                        </span>
+                                                                        <span class="slds-media__body">
+                                                                            <span class="slds-listbox__option-text">{retailer.Name}</span>
+                                                                        </span>
+                                                                    </div>
+                                                                </li>
+                                                            </template>
+                                                            <template if:true={retailerIsLoading}>
+                                                                <li class="slds-listbox__item">
+                                                                    <div class="slds-listbox__option slds-listbox__option_plain">Loading...</div>
+                                                                </li>
+                                                            </template>
+                                                            <template if:true={retailerNoResults}>
+                                                                <li class="slds-listbox__item">
+                                                                    <div class="slds-listbox__option slds-listbox__option_plain">No retailers found</div>
+                                                                </li>
+                                                            </template>
+                                                        </ul>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                            <button class="slds-button slds-button_brand" onclick={handleSaveAndClose}>Save</button>
+                        </div>
+                    </div>
+                </template>
+
+            </div>
+        </template>
+    </div>
+</template>

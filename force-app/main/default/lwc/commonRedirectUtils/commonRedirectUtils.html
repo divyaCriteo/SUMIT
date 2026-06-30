@@ -1,0 +1,18 @@
+<template>
+    <lightning-modal-header label="Redirection"></lightning-modal-header>
+    <lightning-modal-body>
+        You'll be shortly redirected to {redirectToTitle}
+        <lightning-progress-bar
+            value={progress}
+            variant="circular"
+            size="large"
+            >
+        </lightning-progress-bar>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <div class="slds-grid slds-grid_align-center">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button label="Redirect me now !" onclick={handleRedirect}></lightning-button>
+        </div>
+    </lightning-modal-footer>
+</template>

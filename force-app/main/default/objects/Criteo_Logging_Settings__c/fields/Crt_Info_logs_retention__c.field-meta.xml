@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Info_logs_retention__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>Days for retention of logs with LEVEL = INFO.
+Older logs will be automaticaly removed by a background scheduled process</inlineHelpText>
+    <label>Info logs retention (days)</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

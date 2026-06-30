@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_Prevent_Account_Update</fullName>
+    <active>true</active>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c 
+&amp;&amp;  !ISNEW() 
+&amp;&amp; !Crt_User__r.Hybrid_Role__c 
+&amp;&amp; ISCHANGED( Crt_Account__c )</errorConditionFormula>
+    <errorDisplayField>Crt_Account__c</errorDisplayField>
+    <errorMessage>The Account associated to a team member cannot be changed.</errorMessage>
+</ValidationRule>

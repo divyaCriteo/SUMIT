@@ -1,0 +1,57 @@
+.tableContainer {
+    display: flex;
+}
+
+.tableContent {
+    flex: 1;
+}
+
+.actionsCol {
+    width: 110px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.actionsHeader {
+    height: 56px;             
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.redPlus {
+    --slds-c-icon-color-foreground-default: #ea001e;
+    transform: scale(1.6);
+}
+
+.actionsBody {
+    width: 100%;
+    padding-top: 8px;         
+}
+
+.rowAction {
+    height: 36px;              
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rowActionsInner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.trashIcon {
+    --slds-c-icon-color-foreground-default: #747474;
+    transform: scale(1.3);
+}
+
+.moveBtn {
+    font-size: 12px;
+}
+.datatableScroll {
+    overflow-x: auto;
+    width: 100%;
+}

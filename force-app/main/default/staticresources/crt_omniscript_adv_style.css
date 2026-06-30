@@ -1,0 +1,4 @@
+/* Align TXT_Advertiser in CRT_ContractJourneyPayorAndLegalEntities OS with other form fields */
+.omniscript-body runtime_omnistudio_omniscript-omniscript-text[data-omni-key="TXT_Advertiser"] {
+    padding-left: 1.3rem !important
+}

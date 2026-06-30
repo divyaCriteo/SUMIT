@@ -1,0 +1,16 @@
+<apex:page standardController="Opportunity" recordSetVar="opps"  extensions="SelectedRecordsController" lightningStylesheets="true">
+    <script>
+     //   var recordId = "{!$CurrentPage.parameters.id}";
+     //   var selectedIds = "{!$CurrentPage.parameters.ids}";
+       var selectedIds = "{!JSENCODE(selectedIdsString)}";
+        function redirectToLightning() {
+            var url = "/lightning/n/CRT_updatemassOpp?c__selectedIds=" +
+          encodeURIComponent(selectedIds);
+            window.location.href = url;
+        }
+
+        window.onload = redirectToLightning;
+    </script>
+
+    <p>Redirecting...</p>
+</apex:page>

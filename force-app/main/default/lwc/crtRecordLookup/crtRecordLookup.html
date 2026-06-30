@@ -1,0 +1,94 @@
+<!-- SF1-22286 this is clild lwc call from CrtSendCustomEmail to get to,cc and bcc address values-->
+<template>
+    <div class="slds-form-element">
+        <label class="slds-form-element__label">{label}</label>
+        <div class="slds-form-element__control">
+            <div class="slds-combobox_container">
+                <div class={computedComboboxClass}
+                     aria-expanded={dropdownVisible}
+                     aria-haspopup="listbox"
+                     role="combobox">
+
+                    <!-- Pills + Input inline -->
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                        <div class="slds-combobox__input slds-input_faux slds-pill-container input-with-pills"
+                             role="textbox">
+
+                           <!-- Pills -->
+                            <template for:each={selectedRecords} for:item="rec">
+                                <span key={rec.Id} class="slds-pill" role="option">
+                                    <span class="slds-pill__label" title={rec.Name}>{rec.Name}</span>
+                                    <button class="slds-button slds-button_icon slds-pill__remove"
+                                            title="Remove"
+                                            onclick={removeRecord}
+                                            data-id={rec.Id}>
+                                        <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                                    </button>
+                                </span>
+                            </template>
+
+
+                            <!-- Search input -->
+                            <input type="text"
+                                   class="pill-input"
+                                   placeholder={placeholder}
+                                   value={searchKey}
+                                   oninput={handleSearchInput}
+                            />
+                            </div>
+
+                        <!-- Search icon -->
+                        <span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                            <lightning-icon icon-name="utility:search" size="x-small"></lightning-icon>
+                        </span>
+                    </div>
+
+                    <!-- Dropdown -->
+                    <template if:true={dropdownVisible}>
+                        <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid">
+                            <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                <template for:each={searchResults} for:item="rec">
+                                    <li key={rec.Id} class="slds-listbox__item" role="presentation">
+                                        <div class="slds-listbox__option slds-listbox__option_entity slds-media slds-media_center"
+                                             role="option"
+                                             onclick={selectRecord}
+                                             data-id={rec.Id}
+                                             data-name={rec.Name}
+                                             data-email={rec.Email}>
+                                           <!-- Icon based on record type -->
+                                            <span class="slds-media__figure">
+                                                <lightning-icon icon-name={rec.Icon} size="small"></lightning-icon>
+                                            </span>
+                                           <span class="slds-media__body">
+                                                <!-- Name (same line as icon) -->
+                                                <div class="slds-listbox__option-text slds-listbox__option-text_entity" title={rec.Name}>
+                                                    {rec.Name}
+                                                </div>
+
+                                                <!-- Email (new line under name) -->
+                                                <template if:true={rec.Email}>
+                                                    <div class="slds-listbox__option-meta slds-text-color_weak" title={rec.Email}>
+                                                        {rec.Email}
+                                                    </div>
+                                                </template>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+
+                                <!-- No results -->
+                                <template if:true={noResults}>
+                                    <li class="slds-listbox__item">
+                                        <div class="slds-listbox__option slds-listbox__option_plain">
+                                            No records found
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

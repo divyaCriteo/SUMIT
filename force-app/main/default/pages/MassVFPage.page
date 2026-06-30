@@ -1,0 +1,13 @@
+<apex:page standardController="Opportunity"
+           recordSetVar="opps"
+           extensions="OpportunityListViewController">
+
+    <h2>Selected Opportunity IDs</h2>
+
+    <apex:pageBlock >
+        <apex:repeat value="{!selectedIds}" var="oppId">
+            <div>{!oppId}</div>
+        </apex:repeat>
+    </apex:pageBlock>
+
+</apex:page>

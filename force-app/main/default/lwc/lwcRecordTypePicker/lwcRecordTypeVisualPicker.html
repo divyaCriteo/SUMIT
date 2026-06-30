@@ -1,0 +1,63 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <template if:true={availableRecordTypes}>
+        <div class="slds-grid">
+            <div class="slds-col">
+                <fieldset class="slds-form-element">
+                    <div class="slds-form-element__control slds-m-top_x-large">
+                        <template for:each={firstHalfAvailableRecordTypes} for:item="recordType">
+                            <div key={recordType.Id} class="slds-visual-picker slds-visual-picker_vertical">
+                                <input type="radio" 
+                                    id={recordType.Id}
+                                    value={recordType.Id} 
+                                    name={uuid} 
+                                    data-id={recordType.Id}
+                                    onchange={handleChange} ></input>
+                                <label for={recordType.Id}>
+                                    <span class="slds-visual-picker__figure  slds-visual-picker__text">
+                                        <span>
+                                            <span class="slds-text-heading_small slds-m-bottom_x-small">
+                                                {recordType.Name}
+                                            </span>
+                                            <span if:false={hideDescriptions} class="slds-text-title">
+                                                {recordType.Description}
+                                            </span>
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </template>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="slds-col">
+                <fieldset class="slds-form-element">
+                    <div class="slds-form-element__control slds-m-top_x-large">
+                        <template for:each={secondHalfAvailableRecordTypes} for:item="recordType">
+                            <div key={recordType.Id} class="slds-visual-picker slds-visual-picker_vertical">
+                                <input type="radio" 
+                                    id={recordType.Id}
+                                    value={recordType.Id} 
+                                    name={uuid} 
+                                    data-id={recordType.Id}
+                                    onchange={handleChange} ></input>
+                                <label for={recordType.Id}>
+                                    <span class="slds-visual-picker__figure slds-visual-picker__text">
+                                        <span>
+                                            <span class="slds-text-heading_small slds-m-bottom_x-small">
+                                                {recordType.Name}
+                                            </span>
+                                            <span if:false={hideDescriptions} class="slds-text-title">
+                                                {recordType.Description}
+                                            </span>
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </template>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </template>
+</template>

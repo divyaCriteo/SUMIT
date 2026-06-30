@@ -1,0 +1,235 @@
+<template>
+    <div class="container">
+        <!-- ================= Modal for relaunching the Scheduled batch ================= -->
+        <template if:true={showJustification}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={handleCloseModal}>
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                        <h2 class="slds-modal__title">Relaunch Scheduled Batch</h2>
+                    </header>
+
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p class="slds-m-bottom_small">
+                            <strong>Please enter a justification for relaunching the Scheduled batch</strong>
+                        </p>
+                        <lightning-textarea
+                            label="Justification"
+                            value={justification}
+                            minlength="10"
+                            required
+                            message-when-too-short="At least 10 characters required"
+                            onchange={handleJustificationChange}>
+                        </lightning-textarea>
+                    </div>
+
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            label="Cancel"
+                            variant="neutral"
+                            onclick={handleCloseModal}>
+                        </lightning-button>
+                        <lightning-button
+                            label="Confirm Relaunch"
+                            variant="brand"
+                            onclick={confirmRelaunch}
+                            disabled={isConfirmDisabled}>
+                        </lightning-button>
+                    </footer>
+
+                </div>
+            </section>
+
+            <!-- Backdrop -->
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- ================= LEFT : Batches list ================= -->
+        <div class="left">
+            <div class="card">
+                <!-- ✅ Proper header row: title left / refresh button right -->
+                <div class="card-header">
+                    <h2>Scheduled batches list</h2>
+
+                    <lightning-button
+                        label="Refresh list"
+                        icon-name="utility:refresh"
+                        variant="brand-outline"
+                        onclick={handleRefresh}
+                        disabled={refreshDisabled}>
+                    </lightning-button>
+                </div>
+
+                <lightning-datatable
+                    key-field="id"
+                    data={batches}
+                    columns={batchColumns}
+                    selected-rows={selectedBatchIdAsAnArrayForTheDatatable}
+                    onrowselection={handleBatchSelect}
+                    max-row-selection="1">
+                </lightning-datatable>
+            </div>
+        </div>
+
+        <!-- ================= RIGHT SIDE ================= -->
+        <div class="right">
+            <!-- ================= Batch Details ================= -->
+            <div class="card batch-details">
+
+                <!-- Header -->
+                <div class="header">
+                    <div>
+                        <h2>
+                            <lightning-formatted-text value={selectedBatch.name}>
+                            </lightning-formatted-text>
+                        </h2>
+
+                        <template if:true={selectedBatch.description}>
+                            <div class="description">
+                                <lightning-formatted-rich-text value={selectedBatch.description}>
+                                </lightning-formatted-rich-text>
+                            </div>
+                        </template>
+
+                        <template if:true={selectedBatch.documentationURL}>
+                            <div class="doc-link">
+                                <lightning-formatted-url
+                                    value={selectedBatch.documentationURL}
+                                    label="Click here to open the technical documentation of the batch"
+                                    target="_blank">
+                                </lightning-formatted-url>
+                            </div>
+                        </template>
+                    </div>
+
+                    <lightning-button
+                        label="Relaunch"
+                        variant="brand"
+                        onclick={handleRelaunch}
+                        disabled={relaunchDisabled}>
+                    </lightning-button>
+                </div>
+
+                <!-- ================= Scheduling & Status ================= -->
+                <div class="info-grid">
+
+                    <div class="info-block">
+                        <span class="label">Latest Status</span>
+                        <span class="value status">
+                            <lightning-formatted-text value={selectedBatch.latestsKnownStatus}>
+                            </lightning-formatted-text>
+                        </span>
+                    </div>
+                    <div class="info-block">
+                        <span class="label">Last Run</span>
+                        <span class="value">
+                            <lightning-formatted-date-time
+                                value={selectedBatch.lastRunDate}
+                                year="numeric"
+                                month="short"
+                                day="2-digit"
+                                hour="2-digit"
+                                minute="2-digit">
+                            </lightning-formatted-date-time>
+                        </span>
+                    </div>
+                    <div class="info-block">
+                        <span class="label">Next Scheduled Run</span>
+                        <span class="value">
+                            <lightning-formatted-date-time
+                                value={selectedBatch.nextRunDate}
+                                year="numeric"
+                                month="short"
+                                day="2-digit"
+                                hour="2-digit"
+                                minute="2-digit">
+                            </lightning-formatted-date-time>
+                        </span>
+                    </div>
+                    <div class="info-block highlight">
+                        <span class="label">Last Duration</span>
+                        <span class="value">
+                            <lightning-formatted-text value={selectedBatch.latestDuration}>
+                            </lightning-formatted-text>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ================= Execution Summary ================= -->
+                <div class="info-grid secondary">
+                    <div class="info-block">
+                        <span class="label">Cron Expression</span>
+                        <span class="value monospace">
+                            <lightning-formatted-text value={selectedBatch.cronExpression}>
+                            </lightning-formatted-text>
+                        </span>
+                    </div>
+
+                    <div class="info-block success">
+                        <span class="label">Last Successful Run</span>
+                        <span class="value">
+                            <lightning-formatted-date-time
+                                value={selectedBatch.lastSuccessfulRunDate}
+                                year="numeric"
+                                month="short"
+                                day="2-digit"
+                                hour="2-digit"
+                                minute="2-digit">
+                            </lightning-formatted-date-time>
+                        </span>
+                    </div>
+
+                    <div class="info-block error">
+                        <span class="label">Last Failed Run</span>
+                        <span class="value">
+                            <lightning-formatted-date-time
+                                value={selectedBatch.lastFailedRunDate}
+                                year="numeric"
+                                month="short"
+                                day="2-digit"
+                                hour="2-digit"
+                                minute="2-digit">
+                            </lightning-formatted-date-time>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= Previous Runs ================= -->
+            <div class="card">
+                <h2>All runs</h2>
+                <div class="rightdatatable">
+                    <lightning-datatable
+                        key-field="id"
+                        data={runs}
+                        selected-rows={selectedRunIdAsAnArrayForTheDatatable}
+                        columns={runColumns}
+                        onrowselection={handleRunSelect}
+                        max-row-selection="1">
+                    </lightning-datatable>
+                </div>
+            </div>
+
+            <!-- ================= Logs ================= -->
+            <div class="card">
+                <h2>Run Logs</h2>
+                <div class="rightdatatable">
+                    <lightning-datatable
+                        key-field="id"
+                        data={logs}
+                        columns={logColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</template>

@@ -1,0 +1,31 @@
+<template>
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+        <thead>
+            <tr>
+                <th scope="col">Select</th>
+                <th scope="col">Product</th>
+                <th scope="col">Number of Retailers</th>
+            </tr>
+        </thead>
+        <tbody>
+            <template for:each={tableProducts} for:item="product">
+                <tr key={product.ProductId}>
+                    <td>
+                        <lightning-input type="checkbox"   onchange={handleCheckboxChange} data-id={product.ProductId}></lightning-input>
+                    </td>
+                    <td>{product.ProductName}</td>
+                    <td>
+                        <div class="row-cell">
+                        <lightning-input type="number" name={numberOfRetailers}  value={product.numberOfRetailers}  onfocusout={handleDataPass} onchange={handleChange} data-id={product.ProductId}
+                            min="0" read-only={product.isReadOnly}></lightning-input>
+                        </div>
+                    </td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+        <div class="slds-m-around_medium horizontal-align">
+            <lightning-helptext content="Please select this option if it’s a Private Market - Criteo contracted/billed case"></lightning-helptext>
+            <lightning-input class="checkbox-input" type="checkbox" label="Private Market" name="inputCheckBox" checked={isPrivateMarketChecked} onchange={handlePrivateCheckboxChange}></lightning-input>
+        </div>
+</template>

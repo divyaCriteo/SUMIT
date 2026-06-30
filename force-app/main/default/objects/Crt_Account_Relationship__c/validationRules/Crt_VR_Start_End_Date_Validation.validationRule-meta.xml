@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_Start_End_Date_Validation</fullName>
+    <active>true</active>
+    <description>Ensures that the Start Date is not later than the End Date.</description>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c &amp;&amp;
+Crt_Start_Date__c  &gt;  Crt_End_Date__c</errorConditionFormula>
+    <errorDisplayField>Crt_End_Date__c</errorDisplayField>
+    <errorMessage>The End Date can’t be prior to the Start Date. Please update the Start Date or End Date.</errorMessage>
+</ValidationRule>

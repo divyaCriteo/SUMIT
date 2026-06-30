@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Parent_Account_Team__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Populated on Account Team Membership automatically created on a Parent L2 from a Child Account L1</description>
+    <label>Parent Account Team</label>
+    <referenceTo>Crt_Account_Team_Membership__c</referenceTo>
+    <relationshipLabel>Account Team Memberships</relationshipLabel>
+    <relationshipName>Account_Team_Memberships</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

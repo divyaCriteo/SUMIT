@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Configuration_value__c</fullName>
+    <description>Contains application configuration content.
+
+JSON format is preferred for structured configuration, but plain text is allowed when appropriate.
+
+When using JSON, ensure it is valid and follows the schema expected by the consuming Apex/service logic.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Structured JSON format is recommended for maintainability and validation.
+
+• JSON must be well-formed if used
+• Use double quotes for property names and string values
+• Avoid comments in JSON</inlineHelpText>
+    <label>Configuration value (JSON preferred)</label>
+    <length>131072</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

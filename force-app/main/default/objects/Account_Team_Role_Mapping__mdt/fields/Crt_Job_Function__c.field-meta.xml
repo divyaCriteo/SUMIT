@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Job_Function__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Job Function</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Account Strategist</fullName>
+                <default>false</default>
+                <label>Account Strategist</label>
+            </value>
+            <value>
+                <fullName>Account Strategist&apos; Manager</fullName>
+                <default>false</default>
+                <label>Account Strategist&apos; Manager</label>
+            </value>
+            <value>
+                <fullName>Advanced Business Admin</fullName>
+                <default>false</default>
+                <label>Advanced Business Admin</label>
+            </value>
+            <value>
+                <fullName>Agency</fullName>
+                <default>false</default>
+                <label>Agency</label>
+            </value>
+            <value>
+                <fullName>Agency Manager</fullName>
+                <default>false</default>
+                <label>Agency Manager</label>
+            </value>
+            <value>
+                <fullName>Agency Partner</fullName>
+                <default>false</default>
+                <label>Agency Partner</label>
+            </value>
+            <value>
+                <fullName>Business Development Representative</fullName>
+                <default>false</default>
+                <label>Business Development Representative</label>
+            </value>
+            <value>
+                <fullName>Campaign Management</fullName>
+                <default>false</default>
+                <label>Campaign Management</label>
+            </value>
+            <value>
+                <fullName>Central Marketing</fullName>
+                <default>false</default>
+                <label>Central Marketing</label>
+            </value>
+            <value>
+                <fullName>CRM Read Only</fullName>
+                <default>false</default>
+                <label>CRM Read Only</label>
+            </value>
+            <value>
+                <fullName>Customer Support</fullName>
+                <default>false</default>
+                <label>Customer Support</label>
+            </value>
+            <value>
+                <fullName>Customer Support Manager</fullName>
+                <default>false</default>
+                <label>Customer Support Manager</label>
+            </value>
+            <value>
+                <fullName>Data Governance</fullName>
+                <default>false</default>
+                <label>Data Governance</label>
+            </value>
+            <value>
+                <fullName>Deal Support</fullName>
+                <default>false</default>
+                <label>Deal Support</label>
+            </value>
+            <value>
+                <fullName>Field Marketing</fullName>
+                <default>false</default>
+                <label>Field Marketing</label>
+            </value>
+            <value>
+                <fullName>Finance - OTC CAA</fullName>
+                <default>false</default>
+                <label>Finance - OTC CAA</label>
+            </value>
+            <value>
+                <fullName>Finance - OTC Collection</fullName>
+                <default>false</default>
+                <label>Finance - OTC Collection</label>
+            </value>
+            <value>
+                <fullName>Finance - OTC Credit Risk</fullName>
+                <default>false</default>
+                <label>Finance - OTC Credit Risk</label>
+            </value>
+            <value>
+                <fullName>Finance - OTC Customer Liaison</fullName>
+                <default>false</default>
+                <label>Finance - OTC Customer Liaison</label>
+            </value>
+            <value>
+                <fullName>Finance - OTC Manager</fullName>
+                <default>false</default>
+                <label>Finance - OTC Manager</label>
+            </value>
+            <value>
+                <fullName>Finance - Other</fullName>
+                <default>false</default>
+                <label>Finance - Other</label>
+            </value>
+            <value>
+                <fullName>IT Read Only</fullName>
+                <default>false</default>
+                <label>IT Read Only</label>
+            </value>
+            <value>
+                <fullName>Legal and Compliance</fullName>
+                <default>false</default>
+                <label>Legal and Compliance</label>
+            </value>
+            <value>
+                <fullName>Reseller Account Strategist</fullName>
+                <default>false</default>
+                <label>Reseller Account Strategist</label>
+            </value>
+            <value>
+                <fullName>Reseller Sales</fullName>
+                <default>false</default>
+                <label>Reseller Sales</label>
+            </value>
+            <value>
+                <fullName>Sales</fullName>
+                <default>true</default>
+                <label>Sales</label>
+            </value>
+            <value>
+                <fullName>Sales&apos; Manager</fullName>
+                <default>false</default>
+                <label>Sales&apos; Manager</label>
+            </value>
+            <value>
+                <fullName>Sales Effectiveness</fullName>
+                <default>false</default>
+                <label>Sales Effectiveness</label>
+            </value>
+            <value>
+                <fullName>Sales Strategy &amp; Ops</fullName>
+                <default>false</default>
+                <label>Sales Strategy &amp; Ops</label>
+            </value>
+            <value>
+                <fullName>Solution Architects</fullName>
+                <default>false</default>
+                <label>Solution Architects</label>
+            </value>
+            <value>
+                <fullName>System Administration</fullName>
+                <default>false</default>
+                <label>System Administration</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

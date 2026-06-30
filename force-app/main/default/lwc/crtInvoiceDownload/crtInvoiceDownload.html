@@ -1,0 +1,11 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="slds-grid slds-grid_vertical slds-grid_align-center">
+            <lightning-layout multiple-rows="true">
+                <lightning-layout-item size="12" class="slds-is-relative slds-var-m-around_small">
+                    <lightning-spinner alternative-text="Loading" variant="brand" size="medium"></lightning-spinner>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </template>
+</template>

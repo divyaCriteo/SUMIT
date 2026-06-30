@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title="{cardTitle}">
+        <div class="slds-m-around_small">
+
+            <template if:true={subscriptionId}>
+                <div class="slds-text-body_small slds-m-bottom_small">
+                    {countLabel}
+                </div>
+                <div class="datatableScroll">
+                    <c-crt-custom-datatable data={rows} columns={columnsWithHeaderType} onrowaction={handleRowAction}
+                        onheaderaction={handleHeaderAction}></c-crt-custom-datatable>
+                    <c-crt-new-subscription-contact lwc:ref="newScrModal" record-id={subscriptionId}>
+                    </c-crt-new-subscription-contact>
+                </div>
+            </template>
+
+            <c-crt-remove-billing-contact-modal lwc:ref="removeModal" record-id={subscriptionId}>
+            </c-crt-remove-billing-contact-modal>
+
+            <c-crt-move-billing-contact-modal lwc:ref="moveModal" ondirectmove={handleDirectMove} record-id={subscriptionId}>
+            </c-crt-move-billing-contact-modal>
+
+            <template if:false={subscriptionId}>
+                <div class="slds-text-color_error">
+                    Missing subscriptionId in URL (c__subscriptionId).
+                </div>
+            </template>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-top_small">
+                    {errorMessage}
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

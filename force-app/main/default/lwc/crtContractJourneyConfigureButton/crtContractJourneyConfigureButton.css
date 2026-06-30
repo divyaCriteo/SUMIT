@@ -1,0 +1,10 @@
+.align-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+.toolbar {
+  width: 100%;
+  border-radius: 3px; 
+}

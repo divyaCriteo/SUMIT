@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Extended_Membership</fullName>
+    <availability>online</availability>
+    <description>This button is used to create Extended Account Team Membership</description>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>New</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>false</requireRowSelection>
+    <url>/flow/CRT_SCR_Account_Team_Membership_New_Membership?retURL=/{!Account.Id}&amp;AccountId={!Account.Id}&amp;AccountPlatform={!Account.Crt_Platform__c}&amp;RecordTypeToCreate=Crt_RT_Account_Team_Extended&amp;AccountRecordType={!Account.RecordType}</url>
+</WebLink>

@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Term_Value__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Term Value</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AED</fullName>
+                <default>true</default>
+                <label>AED</label>
+            </value>
+            <value>
+                <fullName>AMD</fullName>
+                <default>false</default>
+                <label>AMD</label>
+            </value>
+            <value>
+                <fullName>AUD</fullName>
+                <default>false</default>
+                <label>AUD</label>
+            </value>
+            <value>
+                <fullName>BRL</fullName>
+                <default>false</default>
+                <label>BRL</label>
+            </value>
+            <value>
+                <fullName>CAD</fullName>
+                <default>false</default>
+                <label>CAD</label>
+            </value>
+            <value>
+                <fullName>CHF</fullName>
+                <default>false</default>
+                <label>CHF</label>
+            </value>
+            <value>
+                <fullName>CLP</fullName>
+                <default>false</default>
+                <label>CLP</label>
+            </value>
+            <value>
+                <fullName>CNY</fullName>
+                <default>false</default>
+                <label>CNY</label>
+            </value>
+            <value>
+                <fullName>COP</fullName>
+                <default>false</default>
+                <label>COP</label>
+            </value>
+            <value>
+                <fullName>CRC</fullName>
+                <default>false</default>
+                <label>CRC</label>
+            </value>
+            <value>
+                <fullName>CZK</fullName>
+                <default>false</default>
+                <label>CZK</label>
+            </value>
+            <value>
+                <fullName>DKK</fullName>
+                <default>false</default>
+                <label>DKK</label>
+            </value>
+            <value>
+                <fullName>EGP</fullName>
+                <default>false</default>
+                <label>EGP</label>
+            </value>
+            <value>
+                <fullName>EUR</fullName>
+                <default>false</default>
+                <label>EUR</label>
+            </value>
+            <value>
+                <fullName>GBP</fullName>
+                <default>false</default>
+                <label>GBP</label>
+            </value>
+            <value>
+                <fullName>GTQ</fullName>
+                <default>false</default>
+                <label>GTQ</label>
+            </value>
+            <value>
+                <fullName>HKD</fullName>
+                <default>false</default>
+                <label>HKD</label>
+            </value>
+            <value>
+                <fullName>HNL</fullName>
+                <default>false</default>
+                <label>HNL</label>
+            </value>
+            <value>
+                <fullName>HUF</fullName>
+                <default>false</default>
+                <label>HUF</label>
+            </value>
+            <value>
+                <fullName>IDR</fullName>
+                <default>false</default>
+                <label>IDR</label>
+            </value>
+            <value>
+                <fullName>ILS</fullName>
+                <default>false</default>
+                <label>ILS</label>
+            </value>
+            <value>
+                <fullName>INR</fullName>
+                <default>false</default>
+                <label>INR</label>
+            </value>
+            <value>
+                <fullName>JPY</fullName>
+                <default>false</default>
+                <label>JPY</label>
+            </value>
+            <value>
+                <fullName>KES</fullName>
+                <default>false</default>
+                <label>KES</label>
+            </value>
+            <value>
+                <fullName>KRW</fullName>
+                <default>false</default>
+                <label>KRW</label>
+            </value>
+            <value>
+                <fullName>KWD</fullName>
+                <default>false</default>
+                <label>KWD</label>
+            </value>
+            <value>
+                <fullName>MXN</fullName>
+                <default>false</default>
+                <label>MXN</label>
+            </value>
+            <value>
+                <fullName>NIO</fullName>
+                <default>false</default>
+                <label>NIO</label>
+            </value>
+            <value>
+                <fullName>NOK</fullName>
+                <default>false</default>
+                <label>NOK</label>
+            </value>
+            <value>
+                <fullName>NZD</fullName>
+                <default>false</default>
+                <label>NZD</label>
+            </value>
+            <value>
+                <fullName>PEN</fullName>
+                <default>false</default>
+                <label>PEN</label>
+            </value>
+            <value>
+                <fullName>PHP</fullName>
+                <default>false</default>
+                <label>PHP</label>
+            </value>
+            <value>
+                <fullName>PLN</fullName>
+                <default>false</default>
+                <label>PLN</label>
+            </value>
+            <value>
+                <fullName>QAR</fullName>
+                <default>false</default>
+                <label>QAR</label>
+            </value>
+            <value>
+                <fullName>RON</fullName>
+                <default>false</default>
+                <label>RON</label>
+            </value>
+            <value>
+                <fullName>RUB</fullName>
+                <default>false</default>
+                <label>RUB</label>
+            </value>
+            <value>
+                <fullName>SEK</fullName>
+                <default>false</default>
+                <label>SEK</label>
+            </value>
+            <value>
+                <fullName>SGD</fullName>
+                <default>false</default>
+                <label>SGD</label>
+            </value>
+            <value>
+                <fullName>THB</fullName>
+                <default>false</default>
+                <label>THB</label>
+            </value>
+            <value>
+                <fullName>TRY</fullName>
+                <default>false</default>
+                <label>TRY</label>
+            </value>
+            <value>
+                <fullName>TWD</fullName>
+                <default>false</default>
+                <label>TWD</label>
+            </value>
+            <value>
+                <fullName>VND</fullName>
+                <default>false</default>
+                <label>VND</label>
+            </value>
+            <value>
+                <fullName>USD</fullName>
+                <default>false</default>
+                <label>USD</label>
+            </value>
+            <value>
+                <fullName>CRITEO LTD</fullName>
+                <default>false</default>
+                <label>CRITEO LTD</label>
+            </value>
+            <value>
+                <fullName>Criteo Corp</fullName>
+                <default>false</default>
+                <label>Criteo Corp</label>
+            </value>
+            <value>
+                <fullName>Criteo France SAS</fullName>
+                <default>false</default>
+                <label>Criteo France SAS</label>
+            </value>
+            <value>
+                <fullName>Criteo GmbH</fullName>
+                <default>false</default>
+                <label>Criteo GmbH</label>
+            </value>
+            <value>
+                <fullName>Criteo Korea LTD</fullName>
+                <default>false</default>
+                <label>Criteo Korea LTD</label>
+            </value>
+            <value>
+                <fullName>Criteo Nordics AB</fullName>
+                <default>false</default>
+                <label>Criteo Nordics AB</label>
+            </value>
+            <value>
+                <fullName>Criteo BV</fullName>
+                <default>false</default>
+                <label>Criteo BV</label>
+            </value>
+            <value>
+                <fullName>Criteo K.K.</fullName>
+                <default>false</default>
+                <label>Criteo K.K.</label>
+            </value>
+            <value>
+                <fullName>Criteo do Brasil</fullName>
+                <default>false</default>
+                <label>Criteo do Brasil</label>
+            </value>
+            <value>
+                <fullName>Criteo Australia Pty Ltd</fullName>
+                <default>false</default>
+                <label>Criteo Australia Pty Ltd</label>
+            </value>
+            <value>
+                <fullName>CRITEO SRL</fullName>
+                <default>false</default>
+                <label>CRITEO SRL</label>
+            </value>
+            <value>
+                <fullName>Criteo Singapore PTE LTD</fullName>
+                <default>false</default>
+                <label>Criteo Singapore PTE LTD</label>
+            </value>
+            <value>
+                <fullName>Criteo España, S.L</fullName>
+                <default>false</default>
+                <label>Criteo España, S.L</label>
+            </value>
+            <value>
+                <fullName>Criteo MEA FZ LLC</fullName>
+                <default>false</default>
+                <label>Criteo MEA FZ LLC</label>
+            </value>
+            <value>
+                <fullName>Criteo Canada Corp</fullName>
+                <default>false</default>
+                <label>Criteo Canada Corp</label>
+            </value>
+            <value>
+                <fullName>Criteo India Private Limited</fullName>
+                <default>false</default>
+                <label>Criteo India Private Limited</label>
+            </value>
+            <value>
+                <fullName>Criteo Technology SAS</fullName>
+                <default>false</default>
+                <label>Criteo Technology SAS</label>
+            </value>
+            <value>
+                <fullName>BidSwitch Inc</fullName>
+                <default>false</default>
+                <label>BidSwitch Inc</label>
+            </value>
+            <value>
+                <fullName>Iponweb Labs Ltd</fullName>
+                <default>false</default>
+                <label>Iponweb Labs Ltd</label>
+            </value>
+            <value>
+                <fullName>The Mediagrid Inc</fullName>
+                <default>false</default>
+                <label>The Mediagrid Inc</label>
+            </value>
+            <value>
+                <fullName>Transfer</fullName>
+                <default>false</default>
+                <label>Transfer</label>
+            </value>
+            <value>
+                <fullName>Check</fullName>
+                <default>false</default>
+                <label>Check</label>
+            </value>
+            <value>
+                <fullName>Direct Debit - SEPA</fullName>
+                <default>false</default>
+                <label>Direct Debit - SEPA</label>
+            </value>
+            <value>
+                <fullName>Direct Debit - Credit Card</fullName>
+                <default>false</default>
+                <label>Direct Debit - Credit Card</label>
+            </value>
+            <value>
+                <fullName>Boleto</fullName>
+                <default>false</default>
+                <label>Boleto</label>
+            </value>
+            <value>
+                <fullName>Prepayment</fullName>
+                <default>false</default>
+                <label>Prepayment</label>
+            </value>
+            <value>
+                <fullName>0 days</fullName>
+                <default>false</default>
+                <label>0 days</label>
+            </value>
+            <value>
+                <fullName>7 days</fullName>
+                <default>false</default>
+                <label>7 days</label>
+            </value>
+            <value>
+                <fullName>15 days</fullName>
+                <default>false</default>
+                <label>15 days</label>
+            </value>
+            <value>
+                <fullName>30 days</fullName>
+                <default>false</default>
+                <label>30 days</label>
+            </value>
+            <value>
+                <fullName>45 days</fullName>
+                <default>false</default>
+                <label>45 days</label>
+            </value>
+            <value>
+                <fullName>60 days</fullName>
+                <default>false</default>
+                <label>60 days</label>
+            </value>
+            <value>
+                <fullName>65 days</fullName>
+                <default>false</default>
+                <label>65 days</label>
+            </value>
+            <value>
+                <fullName>75 days</fullName>
+                <default>false</default>
+                <label>75 days</label>
+            </value>
+            <value>
+                <fullName>90 days</fullName>
+                <default>false</default>
+                <label>90 days</label>
+            </value>
+            <value>
+                <fullName>Criteo Standard clause from Specific Terms of Services</fullName>
+                <default>false</default>
+                <label>Criteo Standard clause from Specific Terms of Services</label>
+            </value>
+            <value>
+                <fullName>Best Effort Collection</fullName>
+                <default>false</default>
+                <label>Best Effort Collection</label>
+            </value>
+            <value>
+                <fullName>Sequential Liability after 90days only</fullName>
+                <default>false</default>
+                <label>Sequential Liability after 90days only</label>
+            </value>
+            <value>
+                <fullName>None: Remove Sequential Liability clause</fullName>
+                <default>false</default>
+                <label>None: Remove Sequential Liability clause</label>
+            </value>
+            <value>
+                <fullName>Joint &amp; Several Liabilities</fullName>
+                <default>false</default>
+                <label>Joint &amp; Several Liabilities</label>
+            </value>
+            <value>
+                <fullName>Other Custom Sequential Liability clause</fullName>
+                <default>false</default>
+                <label>Other Custom Sequential Liability clause</label>
+            </value>
+            <value>
+                <fullName>To Be Validated + ask Legal if we can merge the last 2:</fullName>
+                <default>false</default>
+                <label>To Be Validated + ask Legal if we can merge the last 2:</label>
+            </value>
+            <value>
+                <fullName>Criteo Standard clause from Specific Terms of Services: Exclusivity</fullName>
+                <default>false</default>
+                <label>Criteo Standard clause from Specific Terms of Services: Exclusivity</label>
+            </value>
+            <value>
+                <fullName>Remove clause: No Exclusivity</fullName>
+                <default>false</default>
+                <label>Remove clause: No Exclusivity</label>
+            </value>
+            <value>
+                <fullName>Custom clause</fullName>
+                <default>false</default>
+                <label>Custom clause</label>
+            </value>
+            <value>
+                <fullName>Criteo Standard term: No warranties provided by Criteo as to service availability or support</fullName>
+                <default>false</default>
+                <label>Criteo Standard term: No warranties provided by Criteo as to service availability or support</label>
+            </value>
+            <value>
+                <fullName>Criteo SLA included</fullName>
+                <default>false</default>
+                <label>Criteo SLA included</label>
+            </value>
+            <value>
+                <fullName>Custom SLA included</fullName>
+                <default>false</default>
+                <label>Custom SLA included</label>
+            </value>
+            <value>
+                <fullName>Standard Criteo UTC clause 3.e: No obligation to investigate discrepancies</fullName>
+                <default>false</default>
+                <label>Standard Criteo UTC clause 3.e: No obligation to investigate discrepancies</label>
+            </value>
+            <value>
+                <fullName>Investigation of gap &gt;10%</fullName>
+                <default>false</default>
+                <label>Investigation of gap &gt;10%</label>
+            </value>
+            <value>
+                <fullName>Investigation of gap &lt;10%</fullName>
+                <default>false</default>
+                <label>Investigation of gap &lt;10%</label>
+            </value>
+            <value>
+                <fullName>Investigation of gap + ad hoc resolution</fullName>
+                <default>false</default>
+                <label>Investigation of gap + ad hoc resolution</label>
+            </value>
+            <value>
+                <fullName>Standard Criteo UTC clause 5.f: Right to use trademarks &amp; logo</fullName>
+                <default>false</default>
+                <label>Standard Criteo UTC clause 5.f: Right to use trademarks &amp; logo</label>
+            </value>
+            <value>
+                <fullName>Explicit authorization needed by Criteo to use the Partner trademarks/name/logo for promotional material</fullName>
+                <default>false</default>
+                <label>Explicit authorization needed by Criteo to use the Partner trademarks/name/logo for promotional material</label>
+            </value>
+            <value>
+                <fullName>Custom Trademark license, or no use for promotional materials</fullName>
+                <default>false</default>
+                <label>Custom Trademark license, or no use for promotional materials</label>
+            </value>
+            <value>
+                <fullName>Standard Criteo UTC clause 3.c: Criteo can use the data</fullName>
+                <default>false</default>
+                <label>Standard Criteo UTC clause 3.c: Criteo can use the data</label>
+            </value>
+            <value>
+                <fullName>Condition imposed on Criteo&apos;s use of data generated during the relationship wit the client</fullName>
+                <default>false</default>
+                <label>Condition imposed on Criteo&apos;s use of data generated during the relationship wit the client</label>
+            </value>
+            <value>
+                <fullName>120 days</fullName>
+                <default>false</default>
+                <label>120 days</label>
+            </value>
+            <value>
+                <fullName>Within 0 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 0 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 7 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 7 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 15 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 15 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 25 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 25 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 30 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 30 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 45 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 45 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 60 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 60 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 65 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 65 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 75 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 75 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 90 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 90 days from bill date</label>
+            </value>
+            <value>
+                <fullName>Within 120 days from bill date</fullName>
+                <default>false</default>
+                <label>Within 120 days from bill date</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

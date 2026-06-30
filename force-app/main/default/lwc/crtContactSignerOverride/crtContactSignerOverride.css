@@ -1,0 +1,48 @@
+.dropdown-container {
+    position: relative;
+}
+
+.dropdown-box {
+    position: absolute;
+    top: 100%; /* positions it below the input */
+    left: 0;
+    right: 0;
+    z-index: 1000; /* ensures it floats above other fields */
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+    padding: 0.5rem;
+    background-color: #ffffff;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-list li {
+    padding: 0.5rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.contact-list li:hover {
+    background-color: #f3f6f9;
+}
+
+.contact-list li.selected {
+    background-color: #d8dde6;
+    font-weight: bold;
+}
+.no-results {
+    padding: 8px;
+    color: #888;
+    font-style: italic;
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    border-top: none;
+}

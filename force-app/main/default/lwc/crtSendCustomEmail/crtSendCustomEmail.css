@@ -1,0 +1,34 @@
+/* Make sure lookup fills its container  */
+c-crt-record-lookup {
+    width: 100%;
+}
+
+/* Override SLDS placement for CC/BCC link group */
+.slds-input__icon-group_right {
+    right: 30px;  /* shift links slightly left so they don’t overlap input border */
+    top: 70%;     /* vertically center within input */
+}
+
+/* Style the links */
+.slds-input__icon-group_right a {
+    font-size: 0.75rem;
+    padding: 0 0.25rem;
+    color: #0176d3;  /* Salesforce blue */
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.slds-input__icon-group_right a:hover {
+    text-decoration: underline;
+}
+
+/* Paperclip icon for attachments */
+.hidden-file-upload .slds-file-selector__button {
+    display: none;
+}
+
+.attach-icon {
+    cursor: pointer;
+    color: #0176d3;
+    margin-top: 0.25rem;
+}

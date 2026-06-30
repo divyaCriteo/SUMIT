@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Direct_OA__c</fullName>
+    <description>Displays a clickable link to the related Service Account record from the associated Subscription. If the Service Account field is blank, no value is shown. When populated, the field renders the account’s name as a hyperlink that opens the Service Account record in Salesforce.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+ISBLANK(Crt_Subscription__r.Crt_Contract_Version__r.CRT_QuoteId__r.Opportunity.AccountId),
+NULL,
+HYPERLINK(
+&quot;/&quot; &amp; Crt_Subscription__r.Crt_Contract_Version__r.CRT_QuoteId__r.Opportunity.AccountId,
+Crt_Subscription__r.Crt_Contract_Version__r.CRT_QuoteId__r.Opportunity.Account.Name 
+)
+)</formula>
+    <label>Direct OA</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

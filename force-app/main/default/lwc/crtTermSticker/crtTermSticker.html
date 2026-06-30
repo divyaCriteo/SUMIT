@@ -1,0 +1,17 @@
+<template>
+    <div class="slds-grid slds-gutters slds-v-align-center">
+        <template if:true={internalStatus.label}>
+            <!-- <lightning-badge 
+                label={internalStatus.label}
+                class={computedBadgeClass}
+                title={internalStatus.message}>
+            </lightning-badge> -->
+
+            <c-crt-status-indicator-badge
+                label={internalStatus.label}
+                variant={internalStatus.variant}
+                title={internalStatus.message}>
+            </c-crt-status-indicator-badge>
+        </template>
+    </div>
+</template>

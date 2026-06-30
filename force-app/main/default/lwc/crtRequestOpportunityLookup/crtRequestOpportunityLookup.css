@@ -1,0 +1,37 @@
+/* Chevron points right when section is collapsed */
+.section-chevron-collapsed {
+    transform: rotate(-90deg);
+}
+
+/* Read-only row: value + pencil icon side by side */
+.read-only-value {
+    display: flex;
+    align-items: center;
+}
+.read-only-value a,
+.read-only-value span {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Links in read mode */
+.read-only-link {
+    color: var(--lwc-linkColor, #0176d3);
+}
+.read-only-link:hover {
+    text-decoration: underline;
+}
+
+/* Pencil has no button border */
+.edit-pencil-btn {
+    border: none;
+    background: transparent;
+}
+
+/* Dropdown appears above other content */
+.slds-combobox_container {
+    position: relative;
+}
+.slds-dropdown {
+    z-index: 7000;
+}

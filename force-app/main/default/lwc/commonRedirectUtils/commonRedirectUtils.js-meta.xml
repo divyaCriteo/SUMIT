@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>false</isExposed>
+    <masterLabel>Generic redirect component</masterLabel>
+    <description>A component that can be used to redirect to a page with the given title, the given URL within the provided time in parameter</description>
+</LightningComponentBundle>

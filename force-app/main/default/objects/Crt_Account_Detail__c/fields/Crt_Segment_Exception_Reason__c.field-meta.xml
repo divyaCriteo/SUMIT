@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Segment_Exception_Reason__c</fullName>
+    <label>Segment Exception Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Crt_Platform__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Closed List Exception</fullName>
+                <default>false</default>
+                <label>Closed List Exception</label>
+            </value>
+            <value>
+                <fullName>Segment Exception</fullName>
+                <default>false</default>
+                <label>Segment Exception</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>CGrowth</controllingFieldValue>
+            <controllingFieldValue>CMax</controllingFieldValue>
+            <controllingFieldValue>CYield</controllingFieldValue>
+            <valueName>Segment Exception</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CMax</controllingFieldValue>
+            <controllingFieldValue>CYield</controllingFieldValue>
+            <controllingFieldValue>CGrid</controllingFieldValue>
+            <valueName>Closed List Exception</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

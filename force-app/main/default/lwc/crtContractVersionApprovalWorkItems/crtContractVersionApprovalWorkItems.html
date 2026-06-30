@@ -1,0 +1,83 @@
+<template>
+  <div class="related-list-container">
+    <div class="related-list-header">
+      <div class="header-left">
+        <lightning-icon
+          icon-name="standard:approval"
+          size="small"
+        ></lightning-icon>
+        <span class="header-title">{label.LABEL_APPROVALWORKITEMS} ({rows.length})</span>
+      </div>
+
+      <div class="header-actions">
+        <lightning-button
+          label={label.LABEL_APPROVE}
+          onclick={handleApprove}
+          if:true={canReview}
+        >
+        </lightning-button>
+
+        <lightning-button
+          label={label.LABEL_REJECT}
+          onclick={handleReject}
+          if:true={canReview}
+        >
+        </lightning-button>
+
+        <lightning-button
+          label={label.LABEL_REASSIGN}
+          onclick={handleReassign}
+          if:true={canReassign}
+        >
+        </lightning-button>
+
+        <lightning-button
+          label={label.LABEL_RECALL}
+          onclick={handleRecall}
+          if:true={canRecall}
+        >
+        </lightning-button>
+      </div>
+    </div>
+
+    <div class="related-list-body">
+      <template if:true={hasRows}>
+        <lightning-datatable
+          key-field="workItemId"
+          data={rows}
+          columns={columns}
+          hide-checkbox-column
+        >
+        </lightning-datatable>
+      </template>
+    </div>
+  </div>
+
+  <template if:true={showModal}>
+    <section role="dialog" class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <header class="slds-modal__header slds-modal__header_empty">
+          <button
+              class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+              title="Close"
+              onclick={closeModal}>
+              <lightning-icon
+                  icon-name="utility:close"
+                  alternative-text="Close"
+                  size="small">
+              </lightning-icon>
+          </button>
+        </header>
+        <div class="slds-modal__content slds-p-around_medium">
+          <lightning-flow
+            flow-api-name={flowName}
+            flow-input-variables={flowParams}
+            onstatuschange={handleFlowStatus}
+          >
+          </lightning-flow>
+        </div>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+</template>

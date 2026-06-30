@@ -1,0 +1,36 @@
+<template>
+    <div class="lookup-container slds-form-element">
+        <lightning-input
+            type="search"
+            label={displayLabel}
+            value={searchKey}
+            onchange={handleSearch}
+            placeholder="Type at least 2 characters..."
+        ></lightning-input>
+
+        <template if:true={isLoading}>
+            <div class="spinner-container">
+                <lightning-spinner size="small" alternative-text="Loading"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={hasResults}>
+            <div class="dropdown-container">
+                <ul class="slds-listbox slds-listbox_vertical slds-dropdown slds-dropdown_fluid" role="listbox">
+                    <template for:each={results} for:item="record">
+                        <li key={record.Id}
+                            class="slds-listbox__item slds-p-around_x-small dropdown-item"
+                            data-id={record.Id}
+                            data-name={record.Name}
+                            data-accountid={record.vlocity_cmt__AccountId__c}
+                            onclick={handleSelect}
+                            role="option">
+                            <span class="slds-truncate">{record.Name}</span>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+
+    </div>
+</template>

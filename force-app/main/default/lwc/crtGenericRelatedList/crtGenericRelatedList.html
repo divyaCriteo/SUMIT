@@ -1,0 +1,94 @@
+<template>
+    <article class="slds-card slds-card_boundary">
+        <!-- Header -->
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <span class="slds-icon_container slds-icon-standard-contact" title={title}>
+                        <lightning-icon icon-name={iconName}  size="small"></lightning-icon>
+                    </span>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <div class="slds-card__header-link slds-truncate" title={title}>
+                            <span>{title}</span>
+                        </div>
+                    </h2>
+                </div>
+            </header>
+
+            <!-- Actions -->
+            <div class="slds-no-flex" lwc:if={displayNewButton}>
+                <lightning-button
+                    label="New"
+                    title="Create New"
+                    icon-name="utility:add"
+                    class="slds-m-left_x-small"
+                    onclick={handleClickOnNewButton}
+                >
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- DATATABLE -->
+        <div class="slds-card__body slds-card__body_inner" lwc:if={displayGrid}>
+            <lightning-datatable
+                    key-field="Id"
+                    data={dataInGrid}
+                    columns={columns}
+                    hide-checkbox-column="true"
+                    sorted-by={sortColumn}
+                    sorted-direction={sortDirection}
+                    default-sort-direction="asc"
+                    onrowaction={handleRowAction}
+                    onsort={handleSort}
+                    >
+            </lightning-datatable>
+        </div>
+        <!-- IF DATATABLE IS EMPTY : DISPLAY FRIENDLY MESSAGE -->
+        <div class="slds-p-around_large slds-text-align_center" lwc:if={displayEmpty}>
+            <lightning-icon 
+                icon-name="utility:info_alt" 
+                alternative-text="No data"
+                size="large"
+                class="slds-m-bottom_medium">
+            </lightning-icon>
+            <p class="slds-text-heading_medium slds-text-color_weak">
+                No data to display.
+            </p>
+        </div>
+        <!-- IF THERE IS A TECHNICAL ERROR, PUT IT TO FACILITATE INVESTIGATION-->
+        <template if:true={displayError}>
+            <div class="slds-box slds-theme_error slds-m-bottom_small">
+                <lightning-icon icon-name="utility:error" size="small" class="slds-m-right_small"></lightning-icon>
+                <span class="slds-text-heading_small">A technical error occurred</span>
+            </div>
+            <lightning-accordion allow-multiple-sections-open="false" active-section-name="error">
+                <lightning-accordion-section name="error" label="Show error details">
+                    <lightning-textarea
+                        value={errorMessage}
+                        readonly
+                        class="slds-m-around_small"
+                        style="min-height: 120px;">
+                    </lightning-textarea>
+                </lightning-accordion-section>
+            </lightning-accordion>
+        </template>
+        <!-- Creation flow-->
+        <c-crt-generic-related-list-screen-flow-modal
+            flow-api-name={creationScreenFlowApiName}
+            input-variables={creationScreenFlowInputVariables}
+            show-modal={showCreationScreenFlow}
+            onclose={onCloseCreationFlow}
+            onfinish={onFinishCreationFlow}>
+        </c-crt-generic-related-list-screen-flow-modal>
+        <!-- Edition flow-->
+        <c-crt-generic-related-list-screen-flow-modal
+            flow-api-name={editionScreenFlowApiName}
+            input-variables={editionScreenFlowInputVariables}
+            show-modal={showEditionScreenFlow}
+            onclose={onCloseEditionFlow}
+            onfinish={onFinishEditionFlow}>
+        </c-crt-generic-related-list-screen-flow-modal>
+    </article>
+</template>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Purchase_Order_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>Crt_AccountId__c</fields>
+    <fields>Crt_ClientLegalEntity__c</fields>
+    <fields>Crt_StartDate__c</fields>
+    <fields>Crt_EndDate__c</fields>
+    <label>Purchase Order Compact Layout</label>
+</CompactLayout>

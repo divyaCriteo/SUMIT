@@ -1,0 +1,57 @@
+.dropdown-list {
+  position: absolute;
+  z-index: 1000;
+  background: #fff;
+  border: 1px solid #d8dde6;
+  border-radius: 0.25rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  width: 50%;
+  padding: 0.25rem 0;
+  max-height: none; 
+  overflow: visible; 
+}
+
+.dropdown-list li {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #16325c;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dropdown-list li:hover {
+  background-color: #f3f2f2;
+}
+
+.dropdown-list .new-item {
+  font-weight: bold;
+  color: #0e161d;
+}
+
+lightning-modal-header {
+  
+  max-height: 400px;
+  overflow: visible !important;
+  padding: 1rem 1.5rem;
+  background-color: #f3f2f2;
+  border-bottom: 1px solid #d8dde6;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #16325c;
+  text-transform: none;
+}
+
+.record-type-section {
+  position: relative;
+  z-index: 1;
+}
+
+.record-type-section lightning-combobox {
+  z-index: 1000;
+}
+
+.record-type-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

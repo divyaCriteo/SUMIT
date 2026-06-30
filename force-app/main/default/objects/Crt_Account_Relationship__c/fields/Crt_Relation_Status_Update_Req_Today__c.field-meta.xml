@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Relation_Status_Update_Req_Today__c</fullName>
+    <formula>(Crt_Start_Date__c  = TODAY() &amp;&amp;  TEXT(Crt_Relation_Status__c)  &lt;&gt; &apos;Active&apos;) || (Crt_End_Date__c  &lt; TODAY() &amp;&amp;  TEXT(Crt_Relation_Status__c)  &lt;&gt; &apos;Terminated&apos;)</formula>
+    <label>Relation Status Update Required Today</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Record Type Picker</masterLabel>
+    <description>Display a record type selection of the Record Type available to the running user on a screen</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig 
+            targets="lightning__FlowScreen"
+            configurationEditor="c-lwc-record-type-picker-cpe"> 
+            <property 
+                name="objectApiName" 
+                type="String" 
+                label="Object API Name" 
+                description="API Name of the Object for which to display Record Types available to the User" 
+                role="inputOnly"
+                />
+            <property 
+                name="label" 
+                type="String" 
+                label="Label" 
+                description="Label to display above the selection. Defaults to 'Select a Record Type'" 
+                default="Select a Record Type"
+                role="inputOnly"
+                />
+            <property 
+                name="selectedRecordType" 
+                type="@salesforce/schema/RecordType" 
+                label="Selected Record Type" 
+                role="outputOnly" 
+                />
+            <property 
+                name="autoNavigateNext" 
+                type="Boolean" 
+                label="Automatic Next on Select" 
+                description="Set to TRUE if you want to automatically navigate Next when the user makes a selection. Defaults to FALSE" 
+                default="false"
+                role="inputOnly"
+                />
+            <property
+                name="hideDescriptions"
+                type="Boolean"
+                label="Hide Descriptions"
+                description="Set to TRUE to hide the Record Types' Descriptions" 
+                default="false"
+                role="inputOnly"
+                />
+            <property 
+                name="displayType" 
+                type="String" 
+                label="Display Type" 
+                default="picker" 
+                description="Choose how to display the Record Type Picker: picker, radio, or picklist. Defaults to picker" 
+                role="inputOnly"
+                />
+            <property 
+                name="showDescription" 
+                type="Boolean" 
+                label="DEPRECATED"
+                description="DEPRECATED"
+                default="true"
+                role="inputOnly"
+                />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

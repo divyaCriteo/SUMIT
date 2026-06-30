@@ -1,0 +1,73 @@
+<template>
+    <template if:true={displayOrders}>
+        <div class="slds-p-bottom_medium">
+        </div>
+        <div class="form-container">
+            <!--<p> {orderSize} Order(s) detected relevant for your contract</p>-->
+            <template for:each={displayOrders} for:item="order" for:index="index">
+                <div key={order.Id} class="form-row-parent slds-m-top_medium">
+                    <lightning-layout lwc:if={order.Id} class="slds-p-horizontal_x-small">
+                        <lightning-layout-item size="1" padding="around-medium" class="row-cell-limit-1" >
+                            
+                            <template lwc:if={order.isSelected}>
+                                <input type="radio" name="orderSelection" value={order.Id}
+                                    onchange={handleOrderSelection} checked 
+                                    disabled={order.disabled} />
+                            </template>
+                            <template lwc:else>
+                                <input type="radio" name="orderSelection" value={order.Id}
+                                    onchange={handleOrderSelection} 
+                                    disabled={order.disabled} />
+                            </template>
+                            
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Reference</p>
+                            <p class="row-cell-value" style="color: #0176d3;">{order.TechRefNumber}
+                            </p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <div class="slds-grid slds-grid_vertical-align-center row-cell-title">
+                                <span>Order Type</span>
+                                <lightning-helptext
+                                  content="Initial is when the Order is created with a new Reference (e.g. signing up a new client or setting up a new wallet/balance within the CPlatform account). Change Order is when the Order is copied from an existing one, keeping the same Reference but with adjustments (e.g. budget update)">
+                                </lightning-helptext>
+                            </div>
+                            <p>{order.Type}</p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Opportunity</p>
+                            <p class="row-cell-value">{order.OppName}</p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Order Status</p>
+                            <p>{order.Status}</p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Order Start Date</p>
+                            <p>{order.StartDate}</p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Order End Date</p>
+                            <p>{order.EndDate}</p>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </template>
+        </div>
+    </template>
+    <template if:false={displayOrders}>
+        <p class="heading-no-contract">No existing orders retrieved</p>
+    </template>
+    <!--<div class="slds-grid slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_medium nav-footerSaveClose">
+            <lightning-layout></lightning-layout>    
+            <lightning-layout horizontal-align="end" class="nav-footerSaveClose slds-gutters">
+                <lightning-layout-item padding="horizontal-small">
+                </lightning-layout-item>
+                <lightning-layout-item padding="horizontal-small">
+                    <lightning-button variant="brand" stretch onclick={onNextClick} name="Finish" label="Next">
+                    </lightning-button>
+                </lightning-layout-item>
+            </lightning-layout>
+    </div>-->
+</template>

@@ -1,0 +1,126 @@
+<template>
+    <lightning-layout class="save-close" horizontal-align="center" vertical-align="center">
+        <lightning-layout-item padding="around-small">
+            Do you want to save and continue later?
+        </lightning-layout-item>
+        <lightning-layout-item padding="around-medium">
+            <lightning-button 
+                variant="brand" 
+                label="Save & Close"
+                name="SaveClose" 
+                onclick={handleSaveClose}>
+            </lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+
+    <div class="slds-grid slds-grid_align-end slds-p-horizontal_small slds-p-vertical_medium nav-footerSaveClose">
+
+        <template lwc:if={showCancelButton}>
+            <lightning-button 
+                class="slds-m-left_small slds-col_bump-right" 
+                variant="brand-outline" 
+                label="Cancel" 
+                title="Cancel" 
+                disable-animation 
+                onclick={handleCancel}>
+            </lightning-button>
+        </template>
+
+        <lightning-layout horizontal-align="end" class="nav-footerSaveClose slds-gutters">
+
+            <lightning-layout-item padding="horizontal-small">
+                <template lwc:if={showPreviousButton}>
+                    <lightning-button 
+                        label="Previous"
+                        name="Previous" 
+                        stretch
+                        onclick={onPreviousClick}>
+                    </lightning-button>
+                </template>
+            </lightning-layout-item>
+
+            <template lwc:if={showNextButton}>
+                <lightning-layout-item padding="horizontal-small">
+                    <lightning-button 
+                        variant="brand" 
+                        label="Next"
+                        name="Next" 
+                        stretch
+                        onclick={onNextClick}>
+                    </lightning-button>
+                </lightning-layout-item>
+            </template>
+
+            <template lwc:if={showFinishButton}>
+                <lightning-layout-item padding="horizontal-small">
+                        <lightning-button 
+                            variant="brand" 
+                            label="Finish"
+                            name="Finish" 
+                            stretch
+                            onclick={handleSaveClose}>
+                        </lightning-button>
+                </lightning-layout-item>
+            </template>
+
+            </lightning-layout>
+    </div>
+
+    <!-- Modal for Duplicate Contracts -->
+    <template lwc:if={showModal}>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" size="medium" alternative-text="Close modal"></lightning-icon>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                        You are creating a duplicate contract. Here are the pre-existing contracts you must reuse:
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <ul class="duplicate-list">
+                        <template for:each={modalData} for:item="record">
+                            <li key={record} class="duplicate-item">
+                                {record}
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+                <footer class="slds-modal__footer">
+                    <div class="modal-footer-content">
+                        <h3 class="footer-heading">Next steps:</h3>
+                        
+                        <template lwc:if={IsChangePayor}>
+                            <ul class="footer-list">
+                                <li>Click on Cancel</li>
+                                <li>Terminate previous contract</li>
+                                <li>Create appropriate orders on already existing appropriate contract</li>
+                            </ul>
+                        </template>
+                        
+                        <template lwc:else>
+                            <ul class="footer-list">
+                                <li>Click Cancel</li>
+                                <li>Click on Configure commercial proposal</li>
+                                <li>Select the appropriate contract in the list</li>
+                                <li>Continue till Order is completed</li>
+                            </ul>
+                        </template>
+                    </div>
+                </footer>
+                <template lwc:if={showContinueButtonAfterDuplication}>
+                    <div class="continueButtonOnDuplication">
+                        <lightning-button 
+                            variant="brand" 
+                            label="Continue to Create Contract"
+                            name="ContinueOnDuplication" 
+                            onclick={handleContinueOnDuplication}>
+                        </lightning-button>
+                    </div>
+                </template>
+            </div>
+        </section>
+    </template>
+</template>

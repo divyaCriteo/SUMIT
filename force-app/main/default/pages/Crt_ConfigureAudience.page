@@ -1,0 +1,22 @@
+<!--SF1-22994- This page is used for the custom button Crt_Add_Audience on OpportunityLineItem -->
+<apex:page standardController="OpportunityLineItem">
+    <apex:includeLightning />
+
+    <div id="lightningApp" />
+
+    <script type="text/javascript">
+    	document.addEventListener('lightning__showtoast', event => {
+        sforce.one.showToast(event.toastAttributes);
+    	});
+        $Lightning.use("c:crtConfigureAudienceAura", function() {
+            $Lightning.createComponent(
+                "c:crtConfigureAudience",
+                { recordId: "{!OpportunityLineItem.Id}" },
+                "lightningApp",
+                function(component) {
+                    console.log("LWC component created successfully directly on VF page!");
+                }
+            );
+        });
+    </script>
+</apex:page>

@@ -1,0 +1,5 @@
+.centered-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem; /* ~slds-m-top_small */
+}

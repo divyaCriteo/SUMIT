@@ -1,0 +1,36 @@
+.waitingSpinner{
+    height: 100px;
+}
+
+.spinner-text{
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: #4a4a4a;
+    text-align: center;
+}
+
+
+
+
+
+.slds-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+:host lightning-button.slds-button {
+    height: 48px;
+    line-height: 48px;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+:host lightning-button[variant="brand"] .slds-button {
+    height: 56px;
+    line-height: 56px;
+}
+
+:host lightning-button .slds-button__icon {
+    vertical-align: middle;
+}

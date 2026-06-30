@@ -1,0 +1,11 @@
+<template>
+    <div class="cell">
+        <template if:true={isLink}>
+            <a href={url} target="_blank">{value}</a>
+        </template>
+
+        <template if:false={isLink}>
+            {value}
+        </template>
+    </div>
+</template>

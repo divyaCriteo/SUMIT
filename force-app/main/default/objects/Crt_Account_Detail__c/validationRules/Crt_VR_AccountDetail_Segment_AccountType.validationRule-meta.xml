@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_AccountDetail_Segment_AccountType</fullName>
+    <active>true</active>
+    <description>Verify Account Record Type for Segmentation / Service level Account detail record. Only Direct OA and Business Accounts can have Segmentation Account Detail</description>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c &amp;&amp; RecordType.DeveloperName == &quot;Crt_RT_AccountDetail_Segmentation_And_SLA&quot; &amp;&amp;  Crt_Account__r.RecordType.DeveloperName != &quot;Crt_RT_Account_Direct_Operation_Account&quot; &amp;&amp; Crt_Account__r.RecordType.DeveloperName != &quot;Crt_RT_Account_Business_Account&quot;</errorConditionFormula>
+    <errorDisplayField>Crt_Account__c</errorDisplayField>
+    <errorMessage>You can only create Segmentation and Service Level on Direct Operations Account and Business Account</errorMessage>
+</ValidationRule>

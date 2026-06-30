@@ -1,0 +1,32 @@
+/* Force each listbox option to display as a block row */
+.slds-listbox__item {
+    display: block !important;
+    width: 100% !important;
+}
+
+/* Ensure each option body stacks correctly */
+.slds-listbox__option {
+    display: flex !important;
+    align-items: center;
+    padding: 0.5rem !important;
+}
+
+
+/* Pills + input inline like Email quick action */
+.input-with-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.25rem;
+    min-height: 2rem;
+    cursor: text;
+}
+
+.pill-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    min-width: 100px;
+    padding: 0.25rem;
+    font-size: 0.875rem;
+}

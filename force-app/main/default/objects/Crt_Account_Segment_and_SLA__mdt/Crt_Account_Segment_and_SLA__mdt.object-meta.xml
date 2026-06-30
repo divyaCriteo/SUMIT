@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Custom Metadata that stores the mapping between Client Segment and Service Level Agreement (SLA)</description>
+    <label>Account Segment and SLA</label>
+    <pluralLabel>Account Segment and SLAs</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

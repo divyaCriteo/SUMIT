@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_activate_slack_alerts_CRITICAL_error__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Check to activate the alerting in slack in case a CRITICAL error is raised</inlineHelpText>
+    <label>Activate slack alerts on CRITICAL errors</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

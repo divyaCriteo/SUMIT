@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Apex_Class_Name__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>The name of the apex class to create exception for the dedicated dashboard</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Enter here the name of the Apex class for which you want to create an exception</inlineHelpText>
+    <label>Apex Class Name</label>
+    <length>50</length>
+    <required>true</required>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

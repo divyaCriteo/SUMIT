@@ -1,0 +1,35 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <div class="slds-tabs_card slds-p-left_large slds-p-right_large">
+    <div class="slds-border_bottom slds-text-heading_medium slds-p-bottom_medium slds-p-top_small slds-p-left_medium">New Request</div>
+    <template if:true={availableRecordTypes}>
+        <fieldset class="slds-form-element">
+            <div class="slds-form-element__control slds-m-top_medium slds-p-left_medium">
+                <template for:each={availableRecordTypes} for:item="recordType">
+                    <span key={recordType.Id} class="slds-radio">
+                        <input type="radio" id={recordType.Id} value={recordType.Id} name={uuid} data-id={recordType.Id} onchange={handleChange} />
+                        <label class="slds-radio__label slds-grid" for={recordType.Id}>
+                            <span class="slds-radio_faux slds-m-top_xxx-small"></span>
+                            <span class="slds-form-element__label slds-p-top_none">
+                                <template if:false={hideDescriptions}>
+                                    <lightning-layout multiple-rows class="slds-m-bottom_x-small">
+                                        <lightning-layout-item size="12" flexibility="auto" class="slds-p-left_none">
+                                            {recordType.Name}
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="12" flexibility="auto" class="slds-p-left_none">
+                                            {recordType.Description}
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </template>
+                                <template if:true={hideDescriptions}>
+                                    {recordType.Name}
+                                </template>
+                            </span>
+                        </label>
+                    </span>
+                </template>
+            </div>
+        </fieldset>
+    </template>
+</div>
+</template>

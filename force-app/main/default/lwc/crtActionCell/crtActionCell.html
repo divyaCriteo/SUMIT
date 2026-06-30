@@ -1,0 +1,19 @@
+<template>
+    <lightning-button
+        label="Move"
+        variant="neutral"
+        class="moveBtn"
+        onclick={handleMove}>
+    </lightning-button>
+                                     
+    <lightning-button-icon
+        icon-name="utility:delete"
+        variant="bare"
+        class="trashIcon"
+        alternative-text="Delete"
+        title="Delete"
+        data-scr-id={recordId}
+        onclick={handleDelete}>
+    </lightning-button-icon>
+
+</template>

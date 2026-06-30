@@ -1,0 +1,24 @@
+<template>
+    <lightning-modal-header label="Send for e-Signature"></lightning-modal-header>
+
+    <div lwc:if={showWait} class="slds-var-p-around_x-large">
+        <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+        </lightning-spinner>
+    </div>
+
+    <lightning-modal-body lwc:if={showButtons}>
+        <div class="slds-grid slds-grid_align-center slds-p-vertical_medium">
+            Click on this button to proceed to the e-signature process.
+            <lightning-button class="slds-button" variant="neutral" label="Send for e-Signature"
+                onclick={sendForSignature} icon-name="utility:send"></lightning-button>
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <div class="slds-grid slds-grid_align-center">
+            <lightning-button class="slds-button" variant="neutral" label="Close popup"
+                onclick={handleCancel}></lightning-button>
+        </div>
+    </lightning-modal-footer>
+
+</template>

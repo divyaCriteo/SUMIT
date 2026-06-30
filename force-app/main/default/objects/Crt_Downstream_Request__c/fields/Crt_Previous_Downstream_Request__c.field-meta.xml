@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Previous_Downstream_Request__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Downstream request that need to be completed before publishing the event related to this request</description>
+    <label>Previous Downstream Request</label>
+    <referenceTo>Crt_Downstream_Request__c</referenceTo>
+    <relationshipLabel>Previous Downstream Requests</relationshipLabel>
+    <relationshipName>Crt_Previous_Downstream_Requests</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,151 @@
+/**
+* @File Name : Crt_Helper_ContractContactRelationTest.cls
+* @Description : This class is test class for Crt_Helper_ContractContactRelation class
+* @Author :   Kalyani Vairagade (LTIM)
+* @Last Modified By :
+* @Last Modified On : August 6, 2025
+* @Modification Log :
+*==============================================================================
+* Ver | Date | Author | Modification
+*==============================================================================
+* 1.0 | August 6, 2025 | Kalyani Vairagade  | Initial Version
+**/
+
+@isTest
+public class Crt_Helper_ContractContactRelationTest {
+    
+    @TestSetup 
+    static void testDataSetup(){
+        
+        //create account data
+        Account objDirectOA = Crt_Test_Data_Factory.generateDirectOperationAccount('CMax','Brands L','www.gg.com');
+        Account objRetailerId = Crt_Test_Data_Factory.generateDirectOperationAccount('CYield','Retailers L','www.thh.com');
+        Account indirectOAObj = Crt_Test_Data_Factory.generateIndirectOperationalAccount('Tesjk cc','Multiplatform','www.gggll.com');
+        Account objBillingAccount = Crt_Test_Data_Factory.generateLegalEntityAccount('Legal Entity Acc Name');
+        
+        insert new List<Account>{objDirectOA,objRetailerId,indirectOAObj,objBillingAccount};
+        
+        Contact objContact = Crt_Test_Data_Factory.generateContact('test1fb546gh@gmail.com');
+        
+        Contact objContact1 = Crt_Test_Data_Factory.generateContact('con1234fbgh@gmail.com');
+        insert new List<Contact>{objContact,objContact1};
+        
+        //create product wrapper and records
+        Crt_Test_Data_Factory.ProductWrapper objPWrap= new Crt_Test_Data_Factory.ProductWrapper();
+        objPWrap.productName = 'CMax - Onsite';
+        objPWrap.productCode = 'BRL4';
+        objPWrap.description =  'Test';
+        objPWrap.productFamily = 'cMax';
+        objPWrap.productType = 'Product';
+        objPWrap.subtype = 'Amount';
+        objPWrap.sendToBrim = 'No';
+        
+        Product2 objProduct = Crt_Test_Data_Factory.generateProduct(objPWrap);
+        
+        Crt_Test_Data_Factory.ProductWrapper objPWrap1= new Crt_Test_Data_Factory.ProductWrapper();
+        objPWrap1.productName = 'Test pp';
+        objPWrap1.productCode = 'dsp';
+        objPWrap1.description =  'Test desc';
+        objPWrap1.productFamily = 'cMax';
+        objPWrap1.productType = 'Fee';
+        objPWrap1.subtype = 'Percentage';
+        objPWrap1.sendToBrim = 'No';
+        
+        Product2 objProduct1 = Crt_Test_Data_Factory.generateProduct(objPWrap1);
+        insert new List<Product2>{objProduct,objProduct1};
+        
+        Pricebook2 objPriceBook = Crt_Test_Data_Factory.generateCustomPriceBook('CMax', 'Test Cmax pricebook');
+        insert objPriceBook;
+        
+        // create pricebookentries
+        PricebookEntry objPricebookEntry = Crt_Test_Data_Factory.genaratePricebookEntry(objProduct.Id,Test.getStandardPricebookId());
+        PricebookEntry objPricebookEntryCust = Crt_Test_Data_Factory.genaratePricebookEntry(objProduct.Id,objPriceBook.Id);
+        PricebookEntry objPricebookEntry1 = Crt_Test_Data_Factory.genaratePricebookEntry(objProduct1.Id,Test.getStandardPricebookId());
+        PricebookEntry objPricebookEntryCust1 = Crt_Test_Data_Factory.genaratePricebookEntry(objProduct1.Id,objPriceBook.Id);
+        
+        insert new List<PricebookEntry>{objPricebookEntry,objPricebookEntry1,objPricebookEntryCust,objPricebookEntryCust1};
+        
+        //opportunity and line item record creation
+        Id cMaxRecordTypeId = SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get('CRT_RT_Operational_CMax_Opportunity').getRecordTypeId();
+        Opportunity objOpp = Crt_Test_Data_Factory.generateOpportunity(objDirectOA.Id, cMaxRecordTypeId);
+        insert objOpp;
+        
+        OpportunityLineItem objOpportunityLineItem = Crt_Test_Data_Factory.generateOpportunityLineItem(objOpp.Id, objPricebookEntryCust.Id,objRetailerId.Id);
+        insert objOpportunityLineItem;
+        
+        //Quote and line item record creation
+        Quote objQuote = Crt_Test_Data_Factory.generateQuote(objOpp.Id, objPriceBook.Id, 'Test Quote Name');
+        insert objQuote;
+        
+        Crt_Test_Data_Factory.QuoteLineItemWrapper objQLIWrap= new Crt_Test_Data_Factory.QuoteLineItemWrapper();
+        objQLIWrap.quoteId=objQuote.Id;
+        objQLIWrap.opportunityId=objOpp.Id;
+        objQLIWrap.productId=objProduct1.Id;
+        objQLIWrap.pricebookEntryId=objPricebookEntryCust1.Id;
+        
+        QuoteLineitem objQuoteLineitem = Crt_Test_Data_Factory.generateQuoteLineitem(objQLIWrap);
+        insert objQuoteLineitem;
+        
+        //contract and contract version record creation
+        Contract contractToInsert = Crt_Test_Data_Factory.generateContract(objDirectOA.Id, 'Test con');
+        insert contractToInsert;
+        
+        vlocity_cmt__ContractVersion__c version = Crt_Test_Data_Factory.generateContractVersion('Test con version', contractToInsert.Id);
+        insert version;
+        
+    }
+    
+    // On insert of Crt_Contract_Contact_Relationship__c 
+    @IsTest
+    static void testContractContactRelationshipHelperInsert(){
+        Test.startTest();
+        List<Contact> contactList= [Select id from contact limit 2];
+        vlocity_cmt__ContractVersion__c objConVer = [select id,Crt_Send_Bill_Option__c,CRT_QuoteId__c from vlocity_cmt__ContractVersion__c limit 1];
+        
+        Crt_Contract_Contact_Relationship__c objCCR = Crt_Test_Data_Factory.generateContractContactRelationship('Client',contactList[0].id ,objConVer.Id);
+        Crt_Contract_Contact_Relationship__c objCCR1 = Crt_Test_Data_Factory.generateContractContactRelationship('Agency',contactList[1].id ,objConVer.Id);
+        
+        insert new List<Crt_Contract_Contact_Relationship__c>{objCCR,objCCR1};
+         Crt_Helper_ContractContactRelationship.ContractVersionWrapper objWrapper = new Crt_Helper_ContractContactRelationship.ContractVersionWrapper();
+
+        //method to verify
+        Crt_Helper_ContractContactRelationship.getEligibleContractVersionIds(new List<Crt_Contract_Contact_Relationship__c>{objCCR},new Map<Id,Crt_Contract_Contact_Relationship__c>());
+        Crt_Helper_ContractContactRelationship.collectAgencyContactTypeContactVersionIds(new List<Crt_Contract_Contact_Relationship__c>{objCCR},new Map<Id,Crt_Contract_Contact_Relationship__c>());
+        Test.stopTest();
+        
+        List<Crt_Contract_Contact_Relationship__c> results = [Select Id,Crt_Contract_Version__r.Crt_IsDirectDealWithoutAgency__c From Crt_Contract_Contact_Relationship__c]; 
+        System.assertEquals(2, results.size(), 'Record found');
+    }
+    
+    @IsTest
+    static void testContractContactRelationshipHelperOnUpdate(){
+        Test.startTest();
+        Account objIndirect=[Select id from Account where Crt_Client_Name__c='Tesjk cc' limit 1];
+        
+        List<Contact> contactList= [Select id from contact limit 2];
+        
+        Quote objQuote = [select id,Crt_Contracted_Agency__c from Quote limit 1];
+        objQuote.Crt_Contracted_Agency__c=objIndirect.id;
+        update objQuote;
+        
+        vlocity_cmt__ContractVersion__c objConVer = [select id,Crt_Send_Bill_Option__c,CRT_QuoteId__c from vlocity_cmt__ContractVersion__c limit 1];
+        objConVer.Crt_Send_Bill_Option__c='Client & Agency';
+        objConVer.CRT_QuoteId__c=objQuote.Id;
+        update objConVer;
+        
+        Crt_Contract_Contact_Relationship__c objCCR = Crt_Test_Data_Factory.generateContractContactRelationship('Client',contactList[0].id ,objConVer.Id);
+        objCCR.Crt_Contact_Role__c ='Commercial;Receives Invoice;Receives Payment reminder';
+       
+        Crt_Contract_Contact_Relationship__c objCCR1 = Crt_Test_Data_Factory.generateContractContactRelationship('Agency',contactList[1].id ,objConVer.Id);
+        objCCR1.Crt_Contact_Role__c ='Commercial;Receives Invoice;Receives Payment reminder';
+        insert new List<Crt_Contract_Contact_Relationship__c>{objCCR,objCCR1};
+        
+        
+        Test.stopTest();
+        Crt_Contract_Contact_Relationship__c result1 = [Select Id, Crt_Contract_Version__r.Crt_IsDirectDealWithAgency__c From Crt_Contract_Contact_Relationship__c Where Id =:objCCR.Id]; 
+        System.Assert.areEqual(true,   result1.Crt_Contract_Version__r.Crt_IsDirectDealWithAgency__c);
+    }
+    
+ 
+
+}

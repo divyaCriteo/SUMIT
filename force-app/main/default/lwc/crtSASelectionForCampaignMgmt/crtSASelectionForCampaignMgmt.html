@@ -1,0 +1,80 @@
+<template>
+    <lightning-card>
+        <div class="slds-m-around_medium">
+            <template if:true={hasAccountsToDisplay}>
+                <template for:each={displayedAccounts} for:item="acc">
+                    <div key={acc.Id} class="slds-box slds-var-m-bottom_medium slds-p-horizontal_small slds-scrollable_x">
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <div class="slds-col slds-size_1-of-12">
+                                <lightning-input
+                                    type="checkbox"
+                                    name="selectedAccount"
+                                    value={acc.Id}
+                                    checked={acc.isSelected}
+                                    onchange={handleCheckboxChange}
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_11-of-12 slds-scrollable_x">
+                                <h3 class="slds-text-heading_small slds-var-m-bottom_x-small">{acc.Name}</h3>
+                                <div class="slds-grid slds-nowrap slds-text-body_small">
+                                    <div class="slds-col slds-small-size_1-of-6 slds-p-vertical_xx-small">
+                                        <span class="detail-label">Platform Type</span><br/>
+                                        <span class="detail-value">{acc.Crt_Platform__c}</span>
+                                    </div>
+                                    <div class="slds-col slds-small-size_1-of-6 slds-p-vertical_xx-small">
+                                        <span class="detail-label">Demand Type</span><br/>
+                                        <span class="detail-value">{acc.Crt_Client_Type__c}</span>
+                                    </div>
+                                    <div class="slds-col slds-small-size_1-of-6 slds-p-vertical_xx-small">
+                                        <span class="detail-label">Country</span><br/>
+                                        <span class="detail-value">{acc.Crt_Country__c}</span>
+                                    </div>
+                                    <div class="slds-col slds-small-size_1-of-8 slds-p-vertical_xx-small">
+                                        <span class="detail-label">Currency</span><br/>
+                                        <span class="detail-value">{acc.CurrencyIsoCode}</span>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6 slds-p-vertical_xx-small">
+                                        <span class="detail-label">Managing agency</span><br/>
+                                        <span class="detail-value">
+                                            <template if:true={acc.Crt_Managed_Agency__r}>
+                                                {acc.Crt_Managed_Agency__r.Name}
+                                            </template>
+                                            <template if:false={acc.Crt_Managed_Agency__r}>
+                                                {acc.Crt_Managed_Agency__c}
+                                            </template>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <template if:true={showPagination}>
+                    <div class="slds-var-m-top_large slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+                        <lightning-button
+                            label="Previous"
+                            onclick={handlePrevious}
+                            disabled={disablePrevious}
+                            class="slds-var-m-right_small">
+                        </lightning-button>
+                        <span class="slds-text-body_medium slds-var-p-horizontal_small">
+                            Page {currentPage} of {totalPages} ({totalRecords} records)
+                        </span>
+                        <lightning-button
+                            label="Next"
+                            onclick={handleNext}
+                            disabled={disableNext}
+                            class="slds-var-m-left_small">
+                        </lightning-button>
+                    </div>
+                </template>
+            </template>
+            <template if:false={hasAccountsToDisplay}>
+                <p>No managing agency accounts found.</p>
+            </template>
+            <template if:true={error}>
+                <p class="error-message">Error loading accounts: {error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

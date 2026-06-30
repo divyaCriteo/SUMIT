@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Source__c</fullName>
+    <label>Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Indirect OA</fullName>
+                <default>false</default>
+                <label>Indirect OA</label>
+            </value>
+            <value>
+                <fullName>Direct OA</fullName>
+                <default>false</default>
+                <label>Direct OA</label>
+            </value>
+            <value>
+                <fullName>Client LE</fullName>
+                <default>false</default>
+                <label>Client LE</label>
+            </value>
+            <value>
+                <fullName>Agency LE</fullName>
+                <default>false</default>
+                <label>Agency LE</label>
+            </value>
+            <value>
+                <fullName>Subscription</fullName>
+                <default>true</default>
+                <label>Subscription</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

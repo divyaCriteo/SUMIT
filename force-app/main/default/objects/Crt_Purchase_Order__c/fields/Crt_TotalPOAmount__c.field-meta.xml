@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_TotalPOAmount__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>Please enter the Total PO Amount in the currency of the associated contract. This will later help you reconcile it against invoiced amounts.</inlineHelpText>
+    <label>Total PO Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

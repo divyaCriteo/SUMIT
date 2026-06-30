@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OmniScript xmlns="http://soap.sforce.com/2006/04/metadata">
+    <elementTypeComponentMapping>{&quot;ElementTypeToHTMLTemplateList&quot;:[]}</elementTypeComponentMapping>
+    <isActive>false</isActive>
+    <isIntegrationProcedure>false</isIntegrationProcedure>
+    <isManagedUsingStdDesigner>true</isManagedUsingStdDesigner>
+    <isMetadataCacheDisabled>false</isMetadataCacheDisabled>
+    <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+    <isTestProcedure>false</isTestProcedure>
+    <isWebCompEnabled>true</isWebCompEnabled>
+    <language>English</language>
+    <name>CRT_NewOrder</name>
+    <omniProcessElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>SetValues1</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;controlWidth&quot; : 12,
+  &quot;label&quot; : &quot;SetValues1&quot;,
+  &quot;elementValueMap&quot; : {
+    &quot;testPrevious&quot; : &quot;\&quot;hellotest\&quot;&quot;
+  },
+  &quot;showPersistentComponent&quot; : [ true, false ],
+  &quot;show&quot; : {
+    &quot;group&quot; : {
+      &quot;operator&quot; : &quot;AND&quot;,
+      &quot;rules&quot; : [ {
+        &quot;data&quot; : &quot;true&quot;,
+        &quot;condition&quot; : &quot;=&quot;,
+        &quot;field&quot; : &quot;stepnext&quot;
+      } ]
+    }
+  },
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;wpm&quot; : false,
+  &quot;ssm&quot; : false,
+  &quot;message&quot; : { },
+  &quot;pubsub&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>2.0</sequenceNumber>
+        <type>Set Values</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>SetValues2</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;controlWidth&quot; : 12,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;elementValueMap&quot; : {
+    &quot;stepnext&quot; : true
+  },
+  &quot;showPersistentComponent&quot; : [ true, false ],
+  &quot;show&quot; : null,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;wpm&quot; : false,
+  &quot;ssm&quot; : false,
+  &quot;message&quot; : { },
+  &quot;pubsub&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>3.0</sequenceNumber>
+        <type>Set Values</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>File1</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;controlWidth&quot; : 12,
+  &quot;label&quot; : &quot;File1&quot;,
+  &quot;help&quot; : false,
+  &quot;helpText&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;conditionType&quot; : &quot;Hide if False&quot;,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;uploadContDoc&quot; : true,
+  &quot;contentParentId&quot; : [ ],
+  &quot;extraPayload&quot; : { },
+  &quot;remoteClass&quot; : &quot;&quot;,
+  &quot;remoteMethod&quot; : &quot;&quot;,
+  &quot;remoteOptions&quot; : { },
+  &quot;errorMessage&quot; : {
+    &quot;custom&quot; : [ ],
+    &quot;default&quot; : null
+  }
+}</propertySetConfig>
+            <sequenceNumber>3.0</sequenceNumber>
+            <type>File</type>
+        </childElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>Text1</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;controlWidth&quot; : 12,
+  &quot;label&quot; : &quot;Text1&quot;,
+  &quot;showInputWidth&quot; : false,
+  &quot;inputWidth&quot; : 12,
+  &quot;required&quot; : false,
+  &quot;repeat&quot; : false,
+  &quot;repeatClone&quot; : false,
+  &quot;repeatLimit&quot; : null,
+  &quot;readOnly&quot; : false,
+  &quot;defaultValue&quot; : null,
+  &quot;help&quot; : false,
+  &quot;helpText&quot; : &quot;&quot;,
+  &quot;mask&quot; : &quot;&quot;,
+  &quot;pattern&quot; : &quot;&quot;,
+  &quot;ptrnErrText&quot; : &quot;&quot;,
+  &quot;minLength&quot; : 0,
+  &quot;maxLength&quot; : 255,
+  &quot;placeholder&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;conditionType&quot; : &quot;Hide if False&quot;,
+  &quot;accessibleInFutureSteps&quot; : false,
+  &quot;debounceValue&quot; : 0,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;hide&quot; : false,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>0.0</sequenceNumber>
+            <type>Text</type>
+        </childElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>Text2</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;controlWidth&quot; : 12,
+  &quot;label&quot; : &quot;Text2&quot;,
+  &quot;showInputWidth&quot; : false,
+  &quot;inputWidth&quot; : 12,
+  &quot;required&quot; : false,
+  &quot;repeat&quot; : false,
+  &quot;repeatClone&quot; : false,
+  &quot;repeatLimit&quot; : null,
+  &quot;readOnly&quot; : false,
+  &quot;defaultValue&quot; : null,
+  &quot;help&quot; : false,
+  &quot;helpText&quot; : &quot;&quot;,
+  &quot;mask&quot; : &quot;&quot;,
+  &quot;pattern&quot; : &quot;&quot;,
+  &quot;ptrnErrText&quot; : &quot;&quot;,
+  &quot;minLength&quot; : 0,
+  &quot;maxLength&quot; : 255,
+  &quot;placeholder&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;conditionType&quot; : &quot;Hide if False&quot;,
+  &quot;accessibleInFutureSteps&quot; : false,
+  &quot;debounceValue&quot; : 0,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;hide&quot; : false,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Text</type>
+        </childElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>Text3</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;controlWidth&quot; : 12,
+  &quot;label&quot; : &quot;Text3&quot;,
+  &quot;showInputWidth&quot; : false,
+  &quot;inputWidth&quot; : 12,
+  &quot;required&quot; : false,
+  &quot;repeat&quot; : false,
+  &quot;repeatClone&quot; : false,
+  &quot;repeatLimit&quot; : null,
+  &quot;readOnly&quot; : false,
+  &quot;defaultValue&quot; : null,
+  &quot;help&quot; : false,
+  &quot;helpText&quot; : &quot;&quot;,
+  &quot;mask&quot; : &quot;&quot;,
+  &quot;pattern&quot; : &quot;&quot;,
+  &quot;ptrnErrText&quot; : &quot;&quot;,
+  &quot;minLength&quot; : 0,
+  &quot;maxLength&quot; : 255,
+  &quot;placeholder&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;conditionType&quot; : &quot;Hide if False&quot;,
+  &quot;accessibleInFutureSteps&quot; : false,
+  &quot;debounceValue&quot; : 0,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;hide&quot; : false,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>2.0</sequenceNumber>
+            <type>Text</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Step1</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;label&quot; : &quot;Step 1&quot;,
+  &quot;validationRequired&quot; : true,
+  &quot;previousLabel&quot; : &quot;Previous&quot;,
+  &quot;previousWidth&quot; : 3,
+  &quot;nextLabel&quot; : &quot;Next&quot;,
+  &quot;nextWidth&quot; : 3,
+  &quot;cancelLabel&quot; : &quot;Cancel&quot;,
+  &quot;cancelMessage&quot; : &quot;Are you sure?&quot;,
+  &quot;saveLabel&quot; : &quot;Save for later&quot;,
+  &quot;saveMessage&quot; : &quot;Are you sure you want to save it for later?&quot;,
+  &quot;completeLabel&quot; : &quot;Complete&quot;,
+  &quot;completeMessage&quot; : &quot;Are you sure you want to complete the script?&quot;,
+  &quot;instruction&quot; : &quot;&quot;,
+  &quot;showPersistentComponent&quot; : [ true, false ],
+  &quot;remoteClass&quot; : &quot;&quot;,
+  &quot;remoteMethod&quot; : &quot;&quot;,
+  &quot;remoteTimeout&quot; : 30000,
+  &quot;remoteOptions&quot; : { },
+  &quot;knowledgeOptions&quot; : {
+    &quot;language&quot; : &quot;English&quot;,
+    &quot;publishStatus&quot; : &quot;Online&quot;,
+    &quot;keyword&quot; : &quot;&quot;,
+    &quot;dataCategoryCriteria&quot; : &quot;&quot;,
+    &quot;remoteTimeout&quot; : 30000,
+    &quot;typeFilter&quot; : &quot;&quot;
+  },
+  &quot;show&quot; : null,
+  &quot;conditionType&quot; : &quot;Hide if False&quot;,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;instructionKey&quot; : &quot;&quot;,
+  &quot;chartLabel&quot; : null,
+  &quot;allowSaveForLater&quot; : true,
+  &quot;errorMessage&quot; : {
+    &quot;custom&quot; : [ ],
+    &quot;default&quot; : null
+  },
+  &quot;wpm&quot; : false,
+  &quot;ssm&quot; : false,
+  &quot;message&quot; : { },
+  &quot;pubsub&quot; : false,
+  &quot;businessCategory&quot; : &quot;&quot;,
+  &quot;businessEvent&quot; : &quot;&quot;
+}</propertySetConfig>
+        <sequenceNumber>1.0</sequenceNumber>
+        <type>Step</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Step2</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;label&quot; : &quot;Step2&quot;,
+  &quot;validationRequired&quot; : true,
+  &quot;previousLabel&quot; : &quot;Previous&quot;,
+  &quot;previousWidth&quot; : 3,
+  &quot;nextLabel&quot; : &quot;Next&quot;,
+  &quot;nextWidth&quot; : 3,
+  &quot;cancelLabel&quot; : &quot;Cancel&quot;,
+  &quot;cancelMessage&quot; : &quot;Are you sure?&quot;,
+  &quot;saveLabel&quot; : &quot;Save for later&quot;,
+  &quot;saveMessage&quot; : &quot;Are you sure you want to save it for later?&quot;,
+  &quot;completeLabel&quot; : &quot;Complete&quot;,
+  &quot;completeMessage&quot; : &quot;Are you sure you want to complete the script?&quot;,
+  &quot;instruction&quot; : &quot;&quot;,
+  &quot;showPersistentComponent&quot; : [ true, false ],
+  &quot;remoteClass&quot; : &quot;&quot;,
+  &quot;remoteMethod&quot; : &quot;&quot;,
+  &quot;remoteTimeout&quot; : 30000,
+  &quot;remoteOptions&quot; : { },
+  &quot;knowledgeOptions&quot; : {
+    &quot;language&quot; : &quot;English&quot;,
+    &quot;publishStatus&quot; : &quot;Online&quot;,
+    &quot;keyword&quot; : &quot;&quot;,
+    &quot;dataCategoryCriteria&quot; : &quot;&quot;,
+    &quot;remoteTimeout&quot; : 30000,
+    &quot;typeFilter&quot; : &quot;&quot;
+  },
+  &quot;show&quot; : null,
+  &quot;conditionType&quot; : &quot;Hide if False&quot;,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;instructionKey&quot; : &quot;&quot;,
+  &quot;chartLabel&quot; : null,
+  &quot;allowSaveForLater&quot; : true,
+  &quot;errorMessage&quot; : {
+    &quot;custom&quot; : [ ],
+    &quot;default&quot; : null
+  },
+  &quot;wpm&quot; : false,
+  &quot;ssm&quot; : false,
+  &quot;message&quot; : { },
+  &quot;pubsub&quot; : false,
+  &quot;ariaLevel&quot; : 2,
+  &quot;businessCategory&quot; : &quot;&quot;,
+  &quot;businessEvent&quot; : &quot;&quot;
+}</propertySetConfig>
+        <sequenceNumber>4.0</sequenceNumber>
+        <type>Step</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>DataMapperPostAction1</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;controlWidth&quot; : 12,
+  &quot;label&quot; : &quot;DataMapperPostAction1&quot;,
+  &quot;bundle&quot; : &quot;&quot;,
+  &quot;remoteTimeout&quot; : 30000,
+  &quot;postTransformBundle&quot; : &quot;&quot;,
+  &quot;sendJSONPath&quot; : &quot;&quot;,
+  &quot;sendJSONNode&quot; : &quot;&quot;,
+  &quot;inProgressMessage&quot; : &quot;In Progress&quot;,
+  &quot;postMessage&quot; : &quot;Done&quot;,
+  &quot;failureNextLabel&quot; : &quot;Continue&quot;,
+  &quot;failureAbortLabel&quot; : &quot;Abort&quot;,
+  &quot;failureGoBackLabel&quot; : &quot;Go Back&quot;,
+  &quot;failureAbortMessage&quot; : &quot;Are you sure?&quot;,
+  &quot;validationRequired&quot; : &quot;Submit&quot;,
+  &quot;redirectPageName&quot; : &quot;&quot;,
+  &quot;redirectTemplateUrl&quot; : &quot;vlcAcknowledge.html&quot;,
+  &quot;redirectNextLabel&quot; : &quot;Next&quot;,
+  &quot;redirectNextWidth&quot; : 3,
+  &quot;redirectPreviousLabel&quot; : &quot;Previous&quot;,
+  &quot;redirectPreviousWidth&quot; : 3,
+  &quot;showPersistentComponent&quot; : [ true, false ],
+  &quot;show&quot; : null,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;wpm&quot; : false,
+  &quot;ssm&quot; : false,
+  &quot;message&quot; : { },
+  &quot;pubsub&quot; : false,
+  &quot;errorMessage&quot; : {
+    &quot;custom&quot; : [ ],
+    &quot;default&quot; : null
+  },
+  &quot;enableDefaultAbort&quot; : false,
+  &quot;enableActionMessage&quot; : false,
+  &quot;businessCategory&quot; : &quot;&quot;,
+  &quot;businessEvent&quot; : &quot;&quot;
+}</propertySetConfig>
+            <sequenceNumber>2.0</sequenceNumber>
+            <type>DataRaptor Post Action</type>
+        </childElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>File2</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;controlWidth&quot; : 12,
+  &quot;label&quot; : &quot;File2&quot;,
+  &quot;help&quot; : false,
+  &quot;helpText&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;conditionType&quot; : &quot;Hide if False&quot;,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;uploadContDoc&quot; : true,
+  &quot;contentParentId&quot; : [ ],
+  &quot;extraPayload&quot; : { },
+  &quot;remoteClass&quot; : &quot;&quot;,
+  &quot;remoteMethod&quot; : &quot;&quot;,
+  &quot;remoteOptions&quot; : { },
+  &quot;errorMessage&quot; : {
+    &quot;custom&quot; : [ ],
+    &quot;default&quot; : null
+  }
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>File</type>
+        </childElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>Text4</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;controlWidth&quot; : 12,
+  &quot;label&quot; : &quot;Name&quot;,
+  &quot;showInputWidth&quot; : false,
+  &quot;inputWidth&quot; : 12,
+  &quot;required&quot; : false,
+  &quot;repeat&quot; : false,
+  &quot;repeatClone&quot; : false,
+  &quot;repeatLimit&quot; : null,
+  &quot;readOnly&quot; : false,
+  &quot;defaultValue&quot; : null,
+  &quot;help&quot; : false,
+  &quot;helpText&quot; : &quot;&quot;,
+  &quot;mask&quot; : &quot;&quot;,
+  &quot;pattern&quot; : &quot;&quot;,
+  &quot;ptrnErrText&quot; : &quot;&quot;,
+  &quot;minLength&quot; : 0,
+  &quot;maxLength&quot; : 255,
+  &quot;placeholder&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;conditionType&quot; : &quot;Hide if False&quot;,
+  &quot;accessibleInFutureSteps&quot; : false,
+  &quot;debounceValue&quot; : 0,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;hide&quot; : false,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>0.0</sequenceNumber>
+            <type>Text</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Step3</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;label&quot; : &quot;Step3&quot;,
+  &quot;validationRequired&quot; : true,
+  &quot;previousLabel&quot; : &quot;Previous&quot;,
+  &quot;previousWidth&quot; : 3,
+  &quot;nextLabel&quot; : &quot;Next&quot;,
+  &quot;nextWidth&quot; : 3,
+  &quot;cancelLabel&quot; : &quot;Cancel&quot;,
+  &quot;cancelMessage&quot; : &quot;Are you sure?&quot;,
+  &quot;saveLabel&quot; : &quot;Save for later&quot;,
+  &quot;saveChangesLabel&quot; : &quot;Save Changes&quot;,
+  &quot;saveMessage&quot; : &quot;Are you sure you want to save it for later?&quot;,
+  &quot;completeLabel&quot; : &quot;Complete&quot;,
+  &quot;completeMessage&quot; : &quot;Are you sure you want to complete the script?&quot;,
+  &quot;instruction&quot; : &quot;&quot;,
+  &quot;showPersistentComponent&quot; : [ true, false ],
+  &quot;remoteClass&quot; : &quot;&quot;,
+  &quot;remoteMethod&quot; : &quot;&quot;,
+  &quot;remoteTimeout&quot; : 30000,
+  &quot;remoteOptions&quot; : { },
+  &quot;knowledgeOptions&quot; : {
+    &quot;language&quot; : &quot;English&quot;,
+    &quot;publishStatus&quot; : &quot;Online&quot;,
+    &quot;keyword&quot; : &quot;&quot;,
+    &quot;dataCategoryCriteria&quot; : &quot;&quot;,
+    &quot;remoteTimeout&quot; : 30000,
+    &quot;typeFilter&quot; : &quot;&quot;
+  },
+  &quot;show&quot; : null,
+  &quot;conditionType&quot; : &quot;Hide if False&quot;,
+  &quot;HTMLTemplateId&quot; : &quot;&quot;,
+  &quot;instructionKey&quot; : &quot;&quot;,
+  &quot;chartLabel&quot; : null,
+  &quot;allowSaveForLater&quot; : true,
+  &quot;allowSaveChanges&quot; : false,
+  &quot;errorMessage&quot; : {
+    &quot;custom&quot; : [ ],
+    &quot;default&quot; : null
+  },
+  &quot;wpm&quot; : false,
+  &quot;ssm&quot; : false,
+  &quot;message&quot; : { },
+  &quot;pubsub&quot; : false,
+  &quot;ariaLevel&quot; : 2,
+  &quot;businessCategory&quot; : &quot;&quot;,
+  &quot;businessEvent&quot; : &quot;&quot;
+}</propertySetConfig>
+        <sequenceNumber>0.0</sequenceNumber>
+        <type>Step</type>
+    </omniProcessElements>
+    <omniProcessType>OmniScript</omniProcessType>
+    <propertySetConfig>{
+  &quot;type&quot;: &quot;OmniScript&quot;,
+  &quot;name&quot;: &quot;Campaign_Configuration&quot;,
+  &quot;label&quot;: &quot;Campaign Configuration&quot;,
+  &quot;language&quot;: &quot;English&quot;,
+  &quot;stepChart&quot;: true,
+  &quot;activateVersion&quot;: true,
+  &quot;elements&quot;: [
+    {
+      &quot;type&quot;: &quot;Step&quot;,
+      &quot;name&quot;: &quot;ProductsStep&quot;,
+      &quot;label&quot;: &quot;Products&quot;,
+      &quot;elements&quot;: [
+        {
+          &quot;type&quot;: &quot;Repeat&quot;,
+          &quot;name&quot;: &quot;ProductsTable&quot;,
+          &quot;label&quot;: &quot;Products&quot;,
+          &quot;elementType&quot;: &quot;Block&quot;,
+          &quot;propSetMap&quot;: {
+            &quot;minRows&quot;: 1,
+            &quot;addButtonLabel&quot;: &quot;+ Add Product&quot;,
+            &quot;removeButtonLabel&quot;: &quot;Remove&quot;
+          },
+          &quot;elements&quot;: [
+            {
+              &quot;type&quot;: &quot;Lookup&quot;,
+              &quot;name&quot;: &quot;ProductName&quot;,
+              &quot;label&quot;: &quot;Product Name&quot;,
+              &quot;elementType&quot;: &quot;Text&quot;,
+              &quot;propSetMap&quot;: {
+                &quot;dataSource&quot;: &quot;Product2&quot;,
+                &quot;fieldAPIName&quot;: &quot;Name&quot;,
+                &quot;labelField&quot;: &quot;Name&quot;,
+                &quot;valueField&quot;: &quot;Id&quot;
+              },
+              &quot;response&quot;: &quot;%ProductsTable[i].Product2Id%&quot;
+            },
+            {
+              &quot;type&quot;: &quot;Text&quot;,
+              &quot;name&quot;: &quot;Retailer&quot;,
+              &quot;label&quot;: &quot;Retailer&quot;,
+              &quot;response&quot;: &quot;%ProductsTable[i].Retailer__c%&quot;
+            },
+            {
+              &quot;type&quot;: &quot;Currency&quot;,
+              &quot;name&quot;: &quot;EstimatedAmount&quot;,
+              &quot;label&quot;: &quot;Estimated Amount&quot;,
+              &quot;response&quot;: &quot;%ProductsTable[i].Estimated_Amount__c%&quot;
+            },
+            {
+              &quot;type&quot;: &quot;Date&quot;,
+              &quot;name&quot;: &quot;ExpectedLaunchDate&quot;,
+              &quot;label&quot;: &quot;Expected Launch Date&quot;,
+              &quot;response&quot;: &quot;%ProductsTable[i].Expected_Launch_Date__c%&quot;
+            },
+            {
+              &quot;type&quot;: &quot;Date&quot;,
+              &quot;name&quot;: &quot;ExpectedEndDate&quot;,
+              &quot;label&quot;: &quot;Expected End Date&quot;,
+              &quot;response&quot;: &quot;%ProductsTable[i].Expected_End_Date__c%&quot;
+            },
+            {
+              &quot;type&quot;: &quot;Picklist&quot;,
+              &quot;name&quot;: &quot;Billing&quot;,
+              &quot;label&quot;: &quot;Billing&quot;,
+              &quot;propSetMap&quot;: {
+                &quot;options&quot;: [
+                  {
+                    &quot;label&quot;: &quot;Capped&quot;,
+                    &quot;value&quot;: &quot;Capped&quot;
+                  },
+                  {
+                    &quot;label&quot;: &quot;Other&quot;,
+                    &quot;value&quot;: &quot;Other&quot;
+                  }
+                ]
+              },
+              &quot;response&quot;: &quot;%ProductsTable[i].Billing__c%&quot;
+            },
+            {
+              &quot;type&quot;: &quot;Picklist&quot;,
+              &quot;name&quot;: &quot;ManagedBy&quot;,
+              &quot;label&quot;: &quot;Managed By&quot;,
+              &quot;propSetMap&quot;: {
+                &quot;options&quot;: [
+                  {
+                    &quot;label&quot;: &quot;Client&quot;,
+                    &quot;value&quot;: &quot;Client&quot;
+                  },
+                  {
+                    &quot;label&quot;: &quot;Agency&quot;,
+                    &quot;value&quot;: &quot;Agency&quot;
+                  }
+                ]
+              },
+              &quot;response&quot;: &quot;%ProductsTable[i].Managed_By__c%&quot;
+            }
+          ]
+        }
+      ]
+    },
+    {
+      &quot;type&quot;: &quot;Step&quot;,
+      &quot;name&quot;: &quot;CampaignDetails&quot;,
+      &quot;label&quot;: &quot;Campaign Details&quot;,
+      &quot;elements&quot;: [
+        {
+          &quot;type&quot;: &quot;Date&quot;,
+          &quot;name&quot;: &quot;OrderStartDate&quot;,
+          &quot;label&quot;: &quot;Order Start Date&quot;,
+          &quot;response&quot;: &quot;%Quote.StartDate__c%&quot;
+        },
+        {
+          &quot;type&quot;: &quot;Date&quot;,
+          &quot;name&quot;: &quot;OrderEndDate&quot;,
+          &quot;label&quot;: &quot;Order End Date&quot;,
+          &quot;response&quot;: &quot;%Quote.EndDate__c%&quot;
+        },
+        {
+          &quot;type&quot;: &quot;Checkbox&quot;,
+          &quot;name&quot;: &quot;ReplaceContract&quot;,
+          &quot;label&quot;: &quot;Replace Previous Contract&quot;,
+          &quot;response&quot;: &quot;%Quote.Replace_Previous_Contract__c%&quot;
+        },
+        {
+          &quot;type&quot;: &quot;Radio&quot;,
+          &quot;name&quot;: &quot;ManagedByCampaign&quot;,
+          &quot;label&quot;: &quot;Who Manages the Campaign&quot;,
+          &quot;propSetMap&quot;: {
+            &quot;options&quot;: [
+              {
+                &quot;label&quot;: &quot;Client&quot;,
+                &quot;value&quot;: &quot;Client&quot;
+              },
+              {
+                &quot;label&quot;: &quot;Agency&quot;,
+                &quot;value&quot;: &quot;Agency&quot;
+              }
+            ]
+          },
+          &quot;response&quot;: &quot;%Quote.Managed_By__c%&quot;
+        },
+        {
+          &quot;type&quot;: &quot;MultiSelect&quot;,
+          &quot;name&quot;: &quot;Politics&quot;,
+          &quot;label&quot;: &quot;Politics&quot;,
+          &quot;propSetMap&quot;: {
+            &quot;dataSource&quot;: &quot;Quote&quot;,
+            &quot;fieldAPIName&quot;: &quot;Politics__c&quot;
+          },
+          &quot;response&quot;: &quot;%Quote.Politics__c%&quot;
+        }
+      ]
+    },
+    {
+      &quot;type&quot;: &quot;Step&quot;,
+      &quot;name&quot;: &quot;LocationAndContact&quot;,
+      &quot;label&quot;: &quot;Location &amp; Contact&quot;,
+      &quot;elements&quot;: [
+        {
+          &quot;type&quot;: &quot;Picklist&quot;,
+          &quot;name&quot;: &quot;Country&quot;,
+          &quot;label&quot;: &quot;Platform Country&quot;,
+          &quot;propSetMap&quot;: {
+            &quot;dataSource&quot;: &quot;Account&quot;,
+            &quot;fieldAPIName&quot;: &quot;Country__c&quot;
+          },
+          &quot;response&quot;: &quot;%Account.Country__c%&quot;
+        },
+        {
+          &quot;type&quot;: &quot;Picklist&quot;,
+          &quot;name&quot;: &quot;Currency&quot;,
+          &quot;label&quot;: &quot;Platform Currency&quot;,
+          &quot;propSetMap&quot;: {
+            &quot;dataSource&quot;: &quot;Account&quot;,
+            &quot;fieldAPIName&quot;: &quot;CurrencyIsoCode&quot;
+          },
+          &quot;response&quot;: &quot;%Account.CurrencyIsoCode%&quot;
+        },
+        {
+          &quot;type&quot;: &quot;Picklist&quot;,
+          &quot;name&quot;: &quot;TimeZone&quot;,
+          &quot;label&quot;: &quot;Platform Time Zone&quot;,
+          &quot;propSetMap&quot;: {
+            &quot;dataSource&quot;: &quot;Account&quot;,
+            &quot;fieldAPIName&quot;: &quot;TimeZone__c&quot;
+          },
+          &quot;response&quot;: &quot;%Account.TimeZone__c%&quot;
+        },
+        {
+          &quot;type&quot;: &quot;Lookup&quot;,
+          &quot;name&quot;: &quot;TechnicalContact&quot;,
+          &quot;label&quot;: &quot;Technical Contact&quot;,
+          &quot;propSetMap&quot;: {
+            &quot;dataSource&quot;: &quot;Contact&quot;,
+            &quot;filters&quot;: [
+              {
+                &quot;field&quot;: &quot;AccountId&quot;,
+                &quot;operator&quot;: &quot;=&quot;,
+                &quot;value&quot;: &quot;%Account.Id%&quot;
+              }
+            ],
+            &quot;fieldAPIName&quot;: &quot;Name&quot;,
+            &quot;labelField&quot;: &quot;Name&quot;,
+            &quot;valueField&quot;: &quot;Id&quot;
+          },
+          &quot;response&quot;: &quot;%Quote.TechnicalContactId__c%&quot;
+        }
+      ]
+    }
+  ],
+  &quot;actions&quot;: [
+    {
+      &quot;type&quot;: &quot;Navigation&quot;,
+      &quot;name&quot;: &quot;SaveForLater&quot;,
+      &quot;label&quot;: &quot;Save for Later&quot;,
+      &quot;navType&quot;: &quot;Save&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Navigation&quot;,
+      &quot;name&quot;: &quot;NextStep&quot;,
+      &quot;label&quot;: &quot;Next&quot;,
+      &quot;navType&quot;: &quot;Next&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Navigation&quot;,
+      &quot;name&quot;: &quot;PreviousStep&quot;,
+      &quot;label&quot;: &quot;Previous&quot;,
+      &quot;navType&quot;: &quot;Previous&quot;
+    },
+    {
+      &quot;type&quot;: &quot;IntegrationProcedureAction&quot;,
+      &quot;name&quot;: &quot;SaveAndClose&quot;,
+      &quot;label&quot;: &quot;Save &amp; Close&quot;,
+      &quot;integrationProcedureKey&quot;: &quot;Save_Campaign_Data&quot;
+    }
+  ]
+}</propertySetConfig>
+    <subType>NewOrder</subType>
+    <type>CRT</type>
+    <uniqueName>CRT_NewOrder_English_1</uniqueName>
+    <versionNumber>1.0</versionNumber>
+</OmniScript>

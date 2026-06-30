@@ -1,0 +1,14 @@
+<template>
+    <template lwc:if={showTableData}>
+    <div style=" width:50%">
+        <lightning-datatable
+        key-field="id"
+        data={tableData}
+        columns={columns}
+        hide-checkbox-column="true">
+    </lightning-datatable>
+    </div>
+    </template>
+    <template lwc:else><p>There are no products configured</p></template>
+   
+</template>

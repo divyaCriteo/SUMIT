@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Multipayor__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>As part of SF1-25217, Multipayor set based on the selected screen value SA account Hybrid Account. This is backend field.</description>
+    <label>Multipayor</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

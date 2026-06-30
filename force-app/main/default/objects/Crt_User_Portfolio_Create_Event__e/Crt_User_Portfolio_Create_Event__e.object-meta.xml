@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Platform Event published in order to replicate the user service account portfolio view.</description>
+    <eventType>HighVolume</eventType>
+    <label>User Portfolio Create Event</label>
+    <pluralLabel>User Portfolio Create Events</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>

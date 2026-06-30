@@ -1,0 +1,38 @@
+<template>
+    {errorMessage}
+    <template if:true={showSelection}>
+        <!--Enter the keyword-->
+        <div class="slds-form-element">
+            <label class="slds-form-element__label" for="searchInput">{label}</label>
+                <div class="slds-form-element__control">
+                    <input type="search"
+                        id="searchInput"
+                        class="slds-input"
+                        placeholder={initialValue}
+                        value={searchKey}
+                        oninput={handleSearch} />
+                </div>
+        </div>
+        <!--Display the results 'Dropdown'-->
+        <template if:true={showDropdown}>
+            <ul class="dropdown-list">
+                <template for:each={results} for:item="record"> 
+                    <li key={record.Id} onclick={selectItem} data-id={record.Id}>
+                        <span>{record.displayValue}</span>
+                    </li>
+                </template>
+
+                <!--New button-->
+                <template if:true={showNewButton}>
+                    <li class="new-item" onclick={openNew}>
+                        +  New {objectLabel}</li>
+                </template>               
+            </ul>
+        </template>
+    </template>
+
+    <!-- Modal moved to LightningModal component (recordCreateModal) -->
+    <template if:true={showSuccess}>
+        <b>Record Created Successfully</b>
+    </template>
+</template>

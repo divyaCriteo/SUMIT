@@ -1,0 +1,21 @@
+<template>
+  <ul class="slds-accordion">
+    <li class="slds-accordion__list-item">
+      <section class={blockClasses}>
+        <div if:true={showValidation}
+             class="slds-has-error">
+          <div class="slds-form-element__help">
+            <span class="slds-text-link_faux"
+                  onclick={toggleContent}>
+              {allCustomLabelsUtil.OmniBlockError}
+            </span>
+          </div>
+        </div>
+        <div id="content"
+             class={_blockContentContainer}>
+          <slot></slot>
+        </div>
+      </section>
+    </li>
+  </ul>
+</template>

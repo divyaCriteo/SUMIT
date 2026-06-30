@@ -1,0 +1,23 @@
+.custom-container{
+	color : black;
+}
+
+/* Center horizontally and vertically for all table cells */
+td, th {
+  text-align: center;      /* Horizontal centering of inline content/text */
+  vertical-align: middle;  /* Vertical centering within the row */
+  padding: 0.5rem;         /* Optional: nicer spacing */
+}
+
+/* Ensure block wrappers (like your <div>) center their children */
+td > div {
+  display: flex;                 /* Flex layout to center inputs */
+  justify-content: center;       /* Horizontal centering */
+  align-items: center;           /* Vertical centering */
+}
+
+/* If you want the inputs not to stretch, keep them to their intrinsic size */
+.fit-content {
+  width: max-content;            /* Or: width: fit-content; */
+  margin-inline: auto;           /* Centers the block horizontally in the cell */
+}

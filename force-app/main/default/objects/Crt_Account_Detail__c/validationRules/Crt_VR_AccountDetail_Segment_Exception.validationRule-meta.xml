@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_AccountDetail_Segment_Exception</fullName>
+    <active>true</active>
+    <description>Exception Reason is mandatory and valid only when Segmentation Exception is checked.</description>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c &amp;&amp; 
+( Crt_Segment_Exception__c  = TRUE &amp;&amp;   ISPICKVAL(Crt_Segment_Exception_Reason__c,&quot;&quot;)   
+||  Crt_Segment_Exception__c  = FALSE &amp;&amp;  !ISPICKVAL(Crt_Segment_Exception_Reason__c,&quot;&quot;))</errorConditionFormula>
+    <errorDisplayField>Crt_Segment_Exception_Reason__c</errorDisplayField>
+    <errorMessage>Exception Reason is mandatory and valid only for Exceptional Segmentation.</errorMessage>
+</ValidationRule>

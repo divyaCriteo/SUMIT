@@ -1,0 +1,67 @@
+<template>
+    <lightning-card>
+        <h3 slot="title">
+            <lightning-icon icon-name="standard:timesheet" alternative-text="Event" size="small"></lightning-icon>
+            &nbsp; Products
+        </h3>
+        <div class="form-container">
+            <template for:each={products} for:item="item" for:index="index">
+                <!-- Render CGrowth product item component for CGrowth opportunities -->
+                <template lwc:if={item.isCGrowth}>
+                    <c-crt-opportunity-c-growth-product-item-cmp key={item.id} product={item} opp-deal-closed-date={oppDealClosedDate}
+                        products-options={productsOptions} onfieldchange={handleFieldChange} ondelete={handleDelete}>
+                    </c-crt-opportunity-c-growth-product-item-cmp>
+                </template>
+                <!-- Render legacy product item component for other opportunities -->
+                <template lwc:else>
+                    <c-crt-opportunity-product-item-cmp key={item.id} product={item} opp-deal-closed-date={oppDealClosedDate} type={oppRecordTypeName}
+                        products-options={productsOptions} onfieldchange={handleFieldChange} ondelete={handleDelete}>
+                    </c-crt-opportunity-product-item-cmp>
+                </template>
+            </template>
+        </div>
+        <lightning-layout>
+            <div class="slds-align_absolute-center">
+                <lightning-button variant="brand-outline" onclick={addProduct} name="Add Product" label="Add Product">
+                </lightning-button>
+            </div>
+        </lightning-layout>
+    </lightning-card>
+        <lightning-card>
+        <template lwc:if={showServices}>
+            <h3 slot="title">
+                <lightning-icon icon-name="standard:timesheet" alternative-text="Event" size="small"></lightning-icon>
+                &nbsp; Services
+            </h3>
+        <div class="form-container">
+            <template for:each={services} for:item="item" for:index="index">
+                <c-crt-opportunity-service-item-cmp key={item.serviceId} service={item} type={oppRecordTypeName}
+                    service-options={serviceOptions} default-service-data={defaultServiceData} opp-deal-closed-date={oppDealClosedDate}
+                    onservicefieldchange={handleServiceFieldChange} ondelete={handleServiceDelete}
+                    is-amount={item.isAmount} is-percentage={item.isPercentage}
+                    product-scope-values={item.ProductScopeValuesPopulated} db-selected-scope={item.ProductScope}>
+                </c-crt-opportunity-service-item-cmp>
+            </template>
+        </div>
+        <lightning-layout class="slds-p-bottom_small">
+            <div class="slds-align_absolute-center">
+                <lightning-button variant="brand-outline" onclick={addService} name="Add Service" label="Add Service">
+                </lightning-button>
+            </div>
+        </lightning-layout>
+        </template>
+        <template lwc:if={showSaveAndClose}>
+            <div class="slds-p-vertical_small">
+                <c-crt-omniscript-save-and-close onsaveclose={handleSaveClose}
+                    is-child="true"></c-crt-omniscript-save-and-close>
+            </div>
+        </template>
+        <lightning-layout horizontal-align="end" class="nav-footer slds-gutters">
+            <lightning-layout-item padding="horizontal-small">
+                <lightning-button variant="brand" onclick={checkValidityData} name="Continue my sales journey"
+                    label="Next">
+                </lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+        </lightning-card>
+</template>

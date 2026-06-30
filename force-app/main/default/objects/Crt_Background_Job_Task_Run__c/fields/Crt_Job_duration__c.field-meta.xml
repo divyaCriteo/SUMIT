@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Job_duration__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISPICKVAL(Crt_Job_status__c, &quot;Running&quot;),
+  TEXT(FLOOR((NOW() - Crt_Job_start_date__c) * 24)) &amp; &quot;h &quot; &amp;
+  TEXT(FLOOR(MOD((NOW() - Crt_Job_start_date__c) * 24 * 60, 60))) &amp; &quot;m&quot;,
+  TEXT(FLOOR((Crt_Job_end_date__c - Crt_Job_start_date__c) * 24)) &amp; &quot;h &quot; &amp;
+  TEXT(FLOOR(MOD((Crt_Job_end_date__c - Crt_Job_start_date__c) * 24 * 60, 60))) &amp; &quot;m&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Job duration</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

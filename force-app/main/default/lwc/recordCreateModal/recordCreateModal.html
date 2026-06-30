@@ -1,0 +1,29 @@
+<template>
+    <lightning-modal-header label={headerLabel}></lightning-modal-header>
+    <lightning-modal-body>
+        <template if:false={selectedRecordTypeId}>
+            <div class="record-type-section">
+                <lightning-combobox
+                    name="recordType"
+                    label="Select Record Type"
+                    value={value}
+                    placeholder="--Select--"
+                    options={recordTypeOptions}
+                    onchange={handleRecordTypeChange}>
+                </lightning-combobox>
+                <lightning-button label="Next" variant="brand" onclick={handleNextClick} disabled={disableButton}></lightning-button>
+            </div>
+        </template>
+        <template if:true={selectedRecordTypeId}>
+            <lightning-record-form
+                object-api-name={objectApiName}
+                record-type-id={selectedRecordTypeId}
+                mode="edit"
+                layout-type="Full"
+                fields={fieldList}
+                onsuccess={handleSuccess}
+                oncancel={handleCancel}>
+            </lightning-record-form>
+        </template>
+    </lightning-modal-body>
+</template>

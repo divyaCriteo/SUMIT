@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Retailer_External_Target_Account_Details</fullName>
+    <fields>Crt_Account__c</fields>
+    <fields>Crt_Platform__c</fields>
+    <fields>Crt_Client_Segment__c</fields>
+    <fields>Crt_Service_Level__c</fields>
+    <fields>Crt_Status__c</fields>
+    <label>Retailer External Target Account Details</label>
+</CompactLayout>

@@ -1,0 +1,65 @@
+<template>
+    <lightning-modal-header label={headerLabel}></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="modal-body-wrapper">
+            <template if:true={isLoading}>
+                <div class="spinner-overlay">
+                    <lightning-spinner
+                        alternative-text="Loading"
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+            <template if:false={selectedRecordTypeId}>
+                <div class="record-type-section">
+                    <lightning-combobox
+                        name="recordType"
+                        label="Select Record Type"
+                        value={value}
+                        placeholder="--Select--"
+                        options={recordTypeOptions}
+                        onchange={handleRecordTypeChange}>
+                    </lightning-combobox>
+                    <br/>
+                    <div class="slds-align_absolute-center">
+                        <lightning-button label="Next" variant="brand" onclick={handleNextClick} disabled={disableButton}></lightning-button>
+                    </div>
+                </div>
+            </template>
+            <template if:true={selectedRecordTypeId}>
+                <lightning-record-edit-form
+                object-api-name={objectApiName}
+                record-type-id={selectedRecordTypeId}
+                onsuccess={handleSuccess}
+                onerror={handleError}
+                onsubmit={handleSubmit}
+                oncancel={handleCancel}
+                onload={handleLoad}>
+                    <lightning-layout multiple-rows>
+                        <template for:each={fieldList} for:item="field">
+                            <lightning-layout-item
+                                key={field.fieldName}
+                                size="6"
+                                padding="slds-p-around_xx-small">
+                                <lightning-input-field
+                                    field-name={field.fieldName}
+                                    required={field.required}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                        </template>
+                    </lightning-layout>
+                    <template if:false={isLoading}>
+                        <br/>
+                        <div class="slds-align_absolute-center slds-m-top_medium">
+                            <lightning-button
+                                type="submit"
+                                label="Save"
+                                variant="brand">
+                            </lightning-button>
+                        </div>
+                    </template> 
+                </lightning-record-edit-form>
+            </template>
+        </div>
+    </lightning-modal-body>
+</template>

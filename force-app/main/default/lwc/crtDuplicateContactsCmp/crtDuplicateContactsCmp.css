@@ -1,0 +1,18 @@
+.redParagraph{
+    color: #e03e2d;   
+}
+.greenParagraph{
+    color: #f29007;   
+}
+.redDiv{
+    border: 2px solid #e03e2d;
+    background-color: #dfe2e6;
+    width:50%;
+    display: block;
+}
+.greenDiv{
+    border: 2px solid #f29007;
+    background-color: #dfe2e6;
+    width:50%;
+    display: block;
+}

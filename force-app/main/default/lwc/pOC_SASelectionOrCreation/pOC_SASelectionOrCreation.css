@@ -1,0 +1,85 @@
+.parent-container {
+    display: flex;
+    justify-content: space-between; /* Adjusts spacing between items */
+    align-items: center; /* Aligns items vertically */
+    flex-wrap: nowrap; /* Prevents wrapping to a new line */
+    overflow-x: auto;
+}
+
+.slds-box {
+    border: 1px solid var(--lwc-colorBorderInput, #dddbda);
+    border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+    background-color: var(--lwc-colorBackground, #ffffff);
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.05); /* Light shadow */
+    overflow-x: auto;
+    flex-wrap: nowrap;
+}
+.blue-text {
+    color: #0070d2; /* blue */
+}
+
+/* Style for values */
+.detail-value {
+    color: var(--lwc-colorTextDefault, #181818); /* Default text color for values */
+    font-weight: bold;
+}
+
+/* Ensure consistent spacing */
+.slds-p-vertical_xx-small {
+    padding-top: var(--lwc-spacingXxSmall, 0.25rem);
+    padding-bottom: var(--lwc-spacingXxSmall, 0.25rem);
+}
+
+.error-message {
+    color: var(--lwc-colorTextError, #c23934); /* Red for error messages */
+}
+
+.dropdown-container {
+    position: relative;
+}
+
+.dropdown-box {
+    position: absolute;
+    top: 100%; /* positions it below the input */
+    left: 0;
+    right: 0;
+    z-index: 1000; /* ensures it floats above other fields */
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+    padding: 0.5rem;
+    background-color: #ffffff;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.contact-list li {
+    padding: 0.5rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.contact-list li:hover {
+    background-color: #f3f6f9;
+}
+
+.contact-list li.selected {
+    background-color: #d8dde6;
+    font-weight: bold;
+}
+
+
+/* Style for labels */
+.detail-label {
+    color: var(--lwc-colorTextLabel, #706e6b); /* Salesforce gray label color */
+    font-weight: normal;
+    font-size: 0.75rem; /* Smaller font for label */
+    display: block; /* Ensure it takes full width above value */
+    margin-bottom: 0.1rem;
+}

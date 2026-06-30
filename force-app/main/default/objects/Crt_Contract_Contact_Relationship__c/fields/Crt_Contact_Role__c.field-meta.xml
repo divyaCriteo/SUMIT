@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Contact_Role__c</fullName>
+    <description>The version or iteration of the contract</description>
+    <label>Contact role</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Commercial</fullName>
+                <default>false</default>
+                <label>Commercial</label>
+            </value>
+            <value>
+                <fullName>Technical</fullName>
+                <default>false</default>
+                <label>Technical</label>
+            </value>
+            <value>
+                <fullName>Receives Invoice</fullName>
+                <default>false</default>
+                <label>Receives Invoice</label>
+            </value>
+            <value>
+                <fullName>Receives Payment reminder</fullName>
+                <default>false</default>
+                <label>Receives Payment reminder</label>
+            </value>
+            <value>
+                <fullName>Collection Escalation</fullName>
+                <default>false</default>
+                <label>Collection Escalation</label>
+            </value>
+            <value>
+                <fullName>Remittance Contact</fullName>
+                <default>false</default>
+                <label>Remittance Contact</label>
+            </value>
+            <value>
+                <fullName>Billing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Billing</label>
+            </value>
+            <value>
+                <fullName>Cash Collection</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Cash Collection</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

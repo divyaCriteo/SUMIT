@@ -1,0 +1,80 @@
+<template>
+    <lightning-record-edit-form object-api-name="OpportunityLineItem">
+        <template if:true={hasErrors}>
+            <div class="row-errors slds-text-color_error">
+                {errorMessages}
+            </div>
+        </template>
+        <lightning-layout class="form-row">
+            <!-- Product Selection -->
+            <lightning-layout-item flexibility="grow">
+                <lightning-combobox label="Product" name="ProductName" value={product.ProductName}
+                    options={productsOptions} onchange={handleFieldChange} read-only={product.IsReadOnly}
+                    variant="label-stacked" class="combobox-margin" required>
+                </lightning-combobox>
+            </lightning-layout-item>
+
+            <!-- Always On Checkbox -->
+            <lightning-layout-item class="item-checkbox">
+                <lightning-input label="Always On" name="AlwaysOn" type="checkbox"
+                    checked={product.AlwaysOn} onchange={handleFieldChange}
+                    variant="label-stacked">
+                </lightning-input>
+            </lightning-layout-item>
+
+            <!-- Monthly Budget (always visible) -->
+            <lightning-layout-item class="item-small">
+                <lightning-input label="Monthly Budget" name="MonthlyBudget" type="number" 
+                    value={product.MonthlyBudget} onchange={handleFieldChange} 
+                    variant="label-stacked" class={monthlyBudgetClass} required>
+                </lightning-input>
+            </lightning-layout-item>
+
+            <!-- Expected Launch Date -->
+            <lightning-layout-item class="item-small">
+                <lightning-input-field name="ExpectedLaunchDate" field-name="ServiceDate" 
+                    onchange={handleFieldChange} value={product.ExpectedLaunchDate} 
+                    variant="label-stacked" class={expectedLaunchDateClass} required>
+                </lightning-input-field>
+            </lightning-layout-item>
+
+            <!-- Number of Months (only shown if Always On = false) -->
+            <template if:true={showMonthsAndEndDate}>
+                <lightning-layout-item class="item-small">
+                    <lightning-input label="Months" name="Months" type="number" 
+                        value={product.Months} onchange={handleFieldChange} 
+                        variant="label-stacked" class={monthsClass} required
+                        min="1">
+                    </lightning-input>
+                </lightning-layout-item>
+            </template>
+
+            <!-- Expected End Date (only shown if Always On = false) -->
+            <template if:true={showMonthsAndEndDate}>
+                <lightning-layout-item class="item-small">
+                    <lightning-input-field name="ExpectedEndDate" field-name="CRT_End_Date__c" 
+                        onchange={handleFieldChange} value={product.ExpectedEndDate} 
+                        variant="label-stacked" class={expectedEndDateClass}>
+                    </lightning-input-field>
+                </lightning-layout-item>
+            </template>
+
+            <!-- Total Budget (calculated, read-only) -->
+            <!-- #SF1-29998- Hide Total Budget when Always On = true -->
+            <template if:false={isAlwaysOnCheckboxChecked}>
+                <lightning-layout-item class="item-small">
+                    <lightning-input label="Total Budget" name="TotalBudget" type="number" value={totalBudget}
+                        variant="label-stacked" readonly>
+                    </lightning-input>
+                </lightning-layout-item>
+            </template>
+
+            <!-- Delete Icon -->
+            <lightning-layout-item size="1" padding="around-medium" class="slds-text-align_center" alignment-bump="left">
+                <lightning-icon icon-name="action:delete" access-key={product.LineId} id={index}
+                    alternative-text="Delete Row" size="small" title="Delete Row" onclick={handleDelete}>
+                </lightning-icon>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-record-edit-form>
+</template>

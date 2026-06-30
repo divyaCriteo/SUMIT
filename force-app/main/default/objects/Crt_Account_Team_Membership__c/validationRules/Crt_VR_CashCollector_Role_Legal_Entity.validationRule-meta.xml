@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_CashCollector_Role_Legal_Entity</fullName>
+    <active>true</active>
+    <description>Prevent Cash Collector role to be selected for non legal entity billing accounts</description>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c &amp;&amp; Crt_User__r.IsActive &amp;&amp;
+( 
+(NOT(ISPICKVAL(Crt_Team_Role__c, &quot;Cash Collector&quot;)) &amp;&amp;   Crt_Account__r.RecordType.DeveloperName   = &quot;Crt_RT_Account_Billing_Account_Legal_Entity&quot;) ||  
+(ISPICKVAL(Crt_Team_Role__c, &quot;Cash Collector&quot;) &amp;&amp;   Crt_Account__r.RecordType.DeveloperName  != &quot;Crt_RT_Account_Billing_Account_Legal_Entity&quot;) 
+)</errorConditionFormula>
+    <errorDisplayField>Crt_Team_Role__c</errorDisplayField>
+    <errorMessage>You can select Cash Collector only for Billing Account (Legal Entity)</errorMessage>
+</ValidationRule>

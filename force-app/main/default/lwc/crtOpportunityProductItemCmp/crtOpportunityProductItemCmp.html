@@ -1,0 +1,68 @@
+<template>
+    <lightning-record-edit-form object-api-name="OpportunityLineItem">
+        <template if:true={hasErrors}>
+            <div class="row-errors slds-text-color_error">
+                {errorMessages}
+            </div>
+        </template>
+        <lightning-layout class="form-row">
+            <lightning-layout-item flexibility="grow">
+                <lightning-combobox label="Product" name="ProductName" value={product.ProductName}
+                    options={productsOptions} onchange={handleFieldChange} read-only={product.IsReadOnly}
+                    variant="label-stacked" class={productNameClass} required>
+                </lightning-combobox>
+            </lightning-layout-item>
+            <template lwc:if={iscmax}>
+                <lightning-layout-item class="slds-size_1-of-5">
+                    <lightning-input-field name="Retailer" field-name="CRT_Retailer_OA__c" value={product.Retailer}
+                        onchange={handleFieldChange} variant="label-stacked" class={retailerClass} required>
+                    </lightning-input-field>
+                </lightning-layout-item>
+            </template>
+            <template lwc:if={showEstimatedAmount}>
+            <lightning-layout-item class="item-small">
+                    <lightning-input-field name="EstimatedAmount" field-name="UnitPrice" onfocusout={handleFieldChange}
+                        value={product.EstimatedAmount} variant="label-stacked" class={estimatedAmountClass} readonly={product.HasRevenueSchedule} required>
+                    </lightning-input-field>
+                </lightning-layout-item>
+            </template>
+            <template lwc:if={product.HasRevenueSchedule}>
+                <lightning-layout-item class="item-small">
+                        <label class="slds-form-element__label" for="customLabel"><span style="color: red;">*</span>Estimated Amount</label>
+                        <lightning-input-field id="customLabel" name="RevenueUnitPrice" field-name="Crt_Revenue_Unit_Price__c" 
+                            onchange={handleFieldChange} value={product.RevenueUnitPrice} readonly={product.IsReadOnlyRevenue} variant="label-hidden" required>
+                        </lightning-input-field>
+                </lightning-layout-item>
+            </template>
+            <lightning-layout-item class="item-small">
+                <lightning-input-field name="ExpectedLaunchDate" field-name="ServiceDate" onchange={handleFieldChange}
+                    value={product.ExpectedLaunchDate} variant="label-stacked" class={expectedLaunchDateClass} required>
+                </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item class="item-small">
+                <lightning-input-field name="ExpectedEndDate" field-name="CRT_End_Date__c" onchange={handleFieldChange}
+                    value={product.ExpectedEndDate} variant="label-stacked" class={expectedEndDateClass} required>
+                </lightning-input-field>
+            </lightning-layout-item>
+            <template lwc:if={iscmax}>
+                <lightning-layout-item class="item-small">
+                    <lightning-input-field name="BillingUnit" field-name="CRT_billing_unit__c"
+                        onchange={handleFieldChange} value={product.BillingUnit} variant="label-stacked"
+                        class={BillingUnitClass}>
+                    </lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item class="item-small">
+                    <lightning-input-field name="BudgetType" field-name="CRT_Budget_Type__c"
+                        onchange={handleFieldChange} value={product.BudgetType} variant="label-stacked"
+                        class={BudgetTypeClass} required>
+                    </lightning-input-field>
+                </lightning-layout-item>
+            </template>
+            <lightning-layout-item size="1" padding="around-medium" class="slds-text-align_center" alignment-bump="left">
+                <lightning-icon icon-name="action:delete" access-key={product.LineId} id={index}
+                    alternative-text="Delete Row" size="small" title="Delete Row" onclick={handleDelete}>
+                </lightning-icon>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-record-edit-form>
+</template>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Account__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Name of the account where the Team Member belongs to</description>
+    <label>Account Name</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>(2 AND (1 OR 3)) OR (4 AND 5) OR 6</booleanFilter>
+        <errorMessage>You can add Account Team Membership on L1, L3, L4 and L5 only. L2 is propagated from L1</errorMessage>
+        <filterItems>
+            <field>Account.Type</field>
+            <operation>equals</operation>
+            <value>Direct Operations Account, Indirect Operations Account</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.Crt_IsPropagatedFromChild__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Crt_Account_Level__c</field>
+            <operation>equals</operation>
+            <value>L3, L4, L5</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.Crt_IsPropagatedFromChild__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Crt_Account_Level__c</field>
+            <operation>equals</operation>
+            <value>L2</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Type</field>
+            <operation>equals</operation>
+            <value>Billing Account (Legal Entity)</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Account Team Memberships</relationshipLabel>
+    <relationshipName>Account_Team_Memberships</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

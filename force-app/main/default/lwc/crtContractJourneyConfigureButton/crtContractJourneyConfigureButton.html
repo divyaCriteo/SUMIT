@@ -1,0 +1,21 @@
+<template>
+  
+  <div
+    class="toolbar slds-grid slds-grid_align-spread slds-grid_vertical-align-center
+             slds-p-vertical_xx-small slds-p-horizontal_small slds-theme_shade"
+
+  >
+    <h2 class="slds-text-heading_small slds-truncate" title={sectionName}>
+      {sectionName}
+    </h2>
+    <template if:true={showButton}>
+      <lightning-button
+      label={label}
+      variant="brand-outline"
+      onclick={handleClick}
+    >
+    </lightning-button>
+    </template>   
+  </div>
+
+</template>

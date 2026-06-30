@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Redirect to deal desk request</masterLabel>
+    <description>Displays a popup that redirect to deal desk request creation</description>
+    <targets>
+       <target>lightning__RecordAction</target>
+    </targets>
+</LightningComponentBundle>

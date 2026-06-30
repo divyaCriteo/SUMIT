@@ -1,0 +1,355 @@
+<template>
+    <template if:true={isOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container bigModal">
+
+                <header class="slds-modal__header">
+                    <lightning-button-icon icon-name="utility:close" onclick={close} class="slds-modal__close">
+                    </lightning-button-icon>
+                    <h2 class="slds-text-heading_medium">New Subscription Contact Relationship</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium modalBody">
+                    <!-- HEADER SUMMARY -->
+                    <div class="slds-box slds-theme_default slds-m-bottom_medium">
+
+                        <div class="slds-grid slds-wrap">
+
+                            <!-- LEFT COLUMN -->
+                            <div class="slds-col slds-size_1-of-2">
+
+                                <div class="row">
+                                    <span class="label">Subscription</span>
+                                    <span class="colon">:</span>
+                                    <span class="value">{subscriptionLabel}</span>
+                                </div>
+
+                                <div class="row">
+                                    <span class="label">Direct OA</span>
+                                    <span class="colon">:</span>
+                                    <span class="value">{directOALabel}</span>
+                                </div>
+
+                                <div class="row">
+                                    <span class="label">Client LE</span>
+                                    <span class="colon">:</span>
+                                    <span class="value">{clientLELabel}</span>
+                                </div>
+
+                            </div>
+
+                            <!-- RIGHT COLUMN -->
+                            <div class="slds-col slds-size_1-of-2">
+
+                                <div class="row">
+                                    <span class="label">Who receives the bill ?</span>
+                                    <span class="colon">:</span>
+                                    <span class="value">{Who}</span>
+                                </div>
+
+                                <div class="row">
+                                    <span class="label">Indirect OA</span>
+                                    <span class="colon">:</span>
+                                    <span class="value">{indirectOALabel}</span>
+                                </div>
+
+                                <div class="row">
+                                    <span class="label">Agency LE</span>
+                                    <span class="colon">:</span>
+                                    <span class="value">{agencyLELabel}</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-gutters">
+
+                        <!-- LEFT SIDE -->
+                        <div class="slds-col slds-size_1-of-2">
+
+                            <!-- SEARCH VIEW -->
+                            <template if:false={isCreatingContact}>
+                                <div class="slds-form-element">
+                                    <label class="slds-form-element__label">Search Contact</label>
+
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-combobox_container">
+
+                                            <div class={comboboxClass} role="combobox" aria-expanded={isDropdownOpen}
+                                                aria-haspopup="listbox">
+
+                                                <!-- INPUT -->
+                                                <div
+                                                    class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right">
+
+                                                    <lightning-input type="search" variant="label-hidden"
+                                                        value={searchTerm} placeholder="Search by name or email..."
+                                                        onchange={handleSearchInput} onfocus={handleFocus}
+                                                        onblur={handleBlur}>
+                                                    </lightning-input>
+
+                                                </div>
+
+                                                <!-- DROPDOWN -->
+                                                <template if:true={isDropdownOpen}>
+
+                                                    <div class="slds-dropdown slds-dropdown_fluid slds-dropdown_length-5"
+                                                        role="listbox">
+
+                                                        <ul class="slds-listbox slds-listbox_vertical">
+
+                                                            <!-- NEW CONTACT -->
+                                                            <li role="presentation" class="slds-listbox__item">
+
+                                                                <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small slds-media_center"
+                                                                    role="option" data-id="NEW_CONTACT"
+                                                                    onmousedown={handleSelect}>
+
+                                                                    <span class="slds-media__figure slds-listbox__option-icon">
+                                                                <lightning-icon
+                                                                    icon-name="utility:add"
+                                                                    size="x-small">
+                                                                </lightning-icon>
+                                                            </span>
+
+                                                                    <span class="slds-media__body">
+                                                                <span class="slds-listbox__option-text">
+                                                                    New contact
+                                                                </span>
+                                                                    </span>
+
+                                                                </div>
+
+                                                            </li>
+
+                                                            <!-- RESULTS -->
+                                                            <template if:true={hasResults}>
+
+                                                                <template for:each={results} for:item="r">
+
+                                                                    <li key={r.id} role="presentation"
+                                                                        class="slds-listbox__item">
+
+                                                                        <div class="slds-media slds-listbox__option slds-listbox__option_entity slds-media_small slds-media_center"
+                                                                            role="option" data-id={r.id}
+                                                                            onmousedown={handleSelect}>
+
+                                                                            <span class="slds-media__figure slds-listbox__option-icon">
+
+                                                                        <lightning-icon
+                                                                            icon-name="standard:contact"
+                                                                            size="small">
+                                                                        </lightning-icon>
+
+                                                                    </span>
+
+                                                                            <span class="slds-media__body">
+
+                                                                        <span class="slds-listbox__option-text">
+                                                                            {r.name}
+                                                                        </span>
+
+                                                                            <span class="slds-listbox__option-meta">
+                                                                            {r.email}
+                                                                        </span>
+
+                                                                            </span>
+
+                                                                        </div>
+
+                                                                    </li>
+
+                                                                </template>
+
+                                                            </template>
+
+                                                            <!-- NO RESULTS -->
+                                                            <template if:false={hasResults}>
+
+                                                                <li role="presentation" class="slds-listbox__item">
+
+                                                                    <div
+                                                                        class="slds-p-around_small slds-text-color_weak">
+                                                                        No active contacts found.
+                                                                    </div>
+
+                                                                </li>
+
+                                                            </template>
+
+                                                        </ul>
+
+                                                    </div>
+
+                                                </template>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </template>
+
+                            <!-- NEW CONTACT FORM -->
+                            <template if:true={isCreatingContact}>
+
+                                <div class="slds-box slds-m-top_medium">
+
+                                    <div class="slds-text-title_bold slds-m-bottom_small">
+                                        New contact
+                                    </div>
+
+                                    <lightning-input label="First Name" value={newContact.firstName}
+                                        onchange={handleFirstNameChange}>
+                                    </lightning-input>
+
+                                    <lightning-input label="Last Name" value={newContact.lastName}
+                                        onchange={handleLastNameChange} required>
+                                    </lightning-input>
+
+                                    <lightning-input type="email" label="Email" value={newContact.email}
+                                        onchange={handleEmailChange} required>
+                                    </lightning-input>
+
+                                    <lightning-combobox class="contact-type-combobox" label="Contact Type" value={newContact.type}
+                                        options={contactTypeOptions} onchange={handleContactTypeChange} required>
+                                    </lightning-combobox>
+
+                                    <div class="slds-m-top_medium slds-grid slds-grid_align-spread">
+
+                                        <lightning-button variant="neutral" label="Back" onclick={handleBackToSearch}>
+                                        </lightning-button>
+
+                                        <!--lightning-button variant="brand" label="Save Contact" onclick={handleCreateContact} disabled={isCreatingLoading}>
+                                        </lightning-button-->
+                                        <button class="slds-button slds-button_brand" onclick={handleCreateContact} disabled={isCreatingLoading}>
+
+                                            <!-- Spinner (left side) -->
+                                            <template if:true={isCreatingLoading}>
+                                                <span class="slds-spinner slds-spinner_x-small slds-spinner_inline slds-m-right_x-small" role="status">
+                                                    <span class="slds-assistive-text">Saving</span>
+                                                    <span class="slds-spinner__dot-a"></span>
+                                                    <span class="slds-spinner__dot-b"></span>
+                                                </span>
+                                            </template>
+
+                                            <!-- Label -->
+                                            <span>Save</span>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </template>
+
+                            <!-- CONTACT DETAILS -->
+                            <template if:true={contactId}>
+                                <div class="slds-box slds-theme_default slds-m-top_medium">
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_3-of-12">Email</div>
+                                        <div class="slds-col slds-size_9-of-12">
+                                            <template if:true={contactEmail}>
+                                                <a href={contactEmailLink} class="email-link"
+                                                    onclick={handleEmailClick}>
+                                                    {contactEmail}
+                                                </a>
+                                            </template>
+                                        </div>
+
+                                        <div class="slds-col slds-size_3-of-12">Type</div>
+                                        <div class="slds-col slds-size_9-of-12">{contactType}</div>
+
+                                        <div class="slds-col slds-size_3-of-12">Status</div>
+                                        <div class="slds-col slds-size_9-of-12">{contactStatus}</div>
+
+                                    </div>
+                                </div>
+
+                            </template>
+                        </div>
+
+                        <!-- RIGHT SIDE -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <!-- BILL CONTACT ROLE -->
+                            <template if:true={showBillContactRoleSection}>
+                                <div class="slds-m-top_medium">
+                                    <div class="slds-text-title_bold slds-m-bottom_small custom-ash-bg">Bill contact
+                                        role</div>
+
+                                    <lightning-radio-group name="billContactRole" type="radio"
+                                        options={billContactRoleOptions} value={selectedBillContactRole}
+                                        onchange={handleBillContactRoleChange}>
+                                    </lightning-radio-group>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="impacted-section">
+                        <!-- IMPACTED SUBSCRIPTIONS -->
+                        <template if:true={showImpactedSubscriptions}>
+                            <div class="slds-m-top_large">
+                                <div class="custom-ash-bg impacted-header">Impacted
+                                    Subscriptions</div>
+
+                                <template if:true={impactedError}>
+                                    <div class="slds-text-color_error">Error loading impacted subscriptions</div>
+                                </template>
+
+                                <template if:true={hasImpactedSubs}>
+                                    <div class="datatable-container">
+                                        <lightning-datatable key-field="id" data={impactedSubs} columns={columns}
+                                            hide-checkbox-column enable-infinite-loading={hasMoreData}
+                                            onloadmore={handleLoadMore} is-loading={isLoading} load-more-offset="20">
+                                        </lightning-datatable>
+
+                                    </div>
+                                </template>
+
+                                <template if:false={hasImpactedSubs}>
+                                    <div class="no-data-center">No impacted subscriptions found.</div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+
+                        <!-- Cancel (left) -->
+                        <lightning-button label="Cancel" variant="neutral" onclick={close}></lightning-button>
+
+                        <!-- Save (right) -->
+                        <template if:true={canShowSave}>
+                            <button class="slds-button slds-button_brand" onclick={handleSave} disabled={isSaving}>
+
+                                <!-- Spinner (left side) -->
+                                <template if:true={isSaving}>
+                                    <span class="slds-spinner slds-spinner_x-small slds-spinner_inline slds-m-right_x-small" role="status">
+                                        <span class="slds-assistive-text">Saving</span>
+                                        <span class="slds-spinner__dot-a"></span>
+                                        <span class="slds-spinner__dot-b"></span>
+                                    </span>
+                                </template>
+
+                                <!-- Label -->
+                                <span>Save</span>
+
+                            </button>
+                        </template>
+                    </div>
+                </footer>
+
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

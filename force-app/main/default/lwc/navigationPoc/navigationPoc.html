@@ -1,0 +1,21 @@
+<template>
+        <lightning-card title="CV Validations Listener" icon-name="utility:warning">
+                <div class="slds-m-around_medium">
+                        <template if:true={cv.data}>
+                            <p>{status}</p>
+                            <template if:true={docSourceBlank}>
+                                <p>docSource blank</p>
+                            </template>
+                            <template if:false={docSourceBlank}>
+                              <p>docsource: {docSource}</p>
+                            </template>
+                        </template>
+                        <template if:true={cv.error}>
+                                <p>Error: {cv.error}</p>
+                        </template>
+                        <template if:true={cp.data}>
+                            <p>cp duration: {cpDuration}</p>
+                        </template>
+                </div>
+        </lightning-card>
+</template>

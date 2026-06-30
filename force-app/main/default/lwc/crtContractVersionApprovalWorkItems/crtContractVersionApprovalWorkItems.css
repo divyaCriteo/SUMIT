@@ -1,0 +1,40 @@
+.related-list-container {
+  border: 1px solid #dddbda;
+  border-radius: 0.25rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.related-list-header {
+  background: #f3f3f3;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  color: #181818;
+}
+
+.header-left lightning-icon {
+  margin-right: 0.5rem;
+}
+
+.header-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-left: 3px;
+}
+
+.header-actions lightning-button {
+  margin-left: 0.25rem;
+}
+
+.related-list-body {
+  padding: 0;
+  background: #ffffff;
+}

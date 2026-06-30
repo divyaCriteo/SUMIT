@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_Require_User_Create</fullName>
+    <active>true</active>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c &amp;&amp; ISBLANK(Crt_User__c)</errorConditionFormula>
+    <errorDisplayField>Crt_User__c</errorDisplayField>
+    <errorMessage>Please select the Member Name.</errorMessage>
+</ValidationRule>

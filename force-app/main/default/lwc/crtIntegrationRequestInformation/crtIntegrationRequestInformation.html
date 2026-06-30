@@ -1,0 +1,105 @@
+<template>
+        <div class="container">
+            <template if:true={showError}>
+                <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                    <lightning-icon icon-name="utility:error" alternative-text="Error" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    <span>{errorMessage}</span>
+                </div>
+        </template>
+            <!-- Header -->
+            <lightning-button
+                label="Link towards the Handover Wizard"
+                variant="brand-outline"
+                icon-name="utility:new_window"
+                icon-position="right"
+                onclick={openHandoverWizard}>
+            </lightning-button>
+
+            <!-- Checkbox -->
+            <div class="checkbox-section spacing">
+                <lightning-input
+                    type="checkbox"
+                    label="I dont have the Integration Request information yet"
+                    checked={dontHaveIntegrationInfo}
+                    disabled>
+                </lightning-input>
+            </div>
+
+            <!-- Rich Text -->
+            <div class="field-spacing">
+            <div class="rich-text-label">
+                Provide
+                <span class="highlight-text">&nbsp;TS teams&nbsp;</span>
+                with the Campaign integration information if you have it
+            </div>
+
+                <lightning-input-rich-text
+                    class="integrationInformation"
+                    value={integrationRequestInformation}
+                    onchange={handleRichTextChange}
+                    formats={formats}>
+                </lightning-input-rich-text>
+            </div>
+
+            <!-- Conditional User Lookup -->
+            <template if:true={showTechnicalOperationField}>
+                <div class="spacing">
+
+                    <lightning-record-picker
+                        class="operationTeamUser"
+                        label="Technical operation team"
+                        placeholder="Search User..."
+                        object-api-name="User"
+                        filter={userFilter}
+                        onchange={handleUserSelection}
+                        value={technicalOperationTeamId}>
+                    </lightning-record-picker>
+
+                </div>
+            </template>
+        <template if:true={isPageLoading}>
+            <div class="slds-is-relative">
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="medium">
+                </lightning-spinner>
+            </div>
+        </template>  
+
+            <!-- Save and Close button -->
+        <template if:false={isLaunchedFromCVPage}>
+        <div class="slds-p-bottom_small">
+            <c-crt-omniscript-save-and-close onsaveclose={handleSaveClose} is-child="true"></c-crt-omniscript-save-and-close>
+        </div>
+        <div class="slds-grid slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_medium nav-footerSaveClose">
+                <lightning-button class="slds-m-left_small" variant="brand-outline"  label="Cancel"  title="Cancel" disable-animation onclick={handleCancel}>
+                </lightning-button>
+
+                <lightning-layout horizontal-align="end" class="nav-footerSaveClose slds-gutters">
+                    <lightning-layout-item padding="horizontal-small">
+                        <lightning-button stretch onclick={onPreviousClick} name="Previous" label="Previous">
+                        </lightning-button>
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="horizontal-small">
+                        <lightning-button variant="brand" stretch onclick={onNextClick} name="Finish" label="Next">
+                        </lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+        </div>
+        </template>
+        <template if:true={isLaunchedFromCVPage}>
+        <div class="slds-grid slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_medium nav-footerSaveClose">
+                <lightning-button class="slds-m-left_small" variant="brand-outline"  label="Cancel"  title="Cancel" disable-animation onclick={handleCancel}>
+                </lightning-button>
+
+                <lightning-layout horizontal-align="end" class="nav-footerSaveClose slds-gutters">
+                    <lightning-layout-item padding="horizontal-small">
+                        <lightning-button variant="brand" stretch onclick={handleSaveClose} name="Finish" label="Save & Close">
+                        </lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+        </div>
+        </template>
+
+        </div>
+    </template>

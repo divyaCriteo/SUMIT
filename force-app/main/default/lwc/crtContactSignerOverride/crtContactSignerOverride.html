@@ -1,0 +1,147 @@
+<template>
+    <!-- Contact Search Input -->
+        <lightning-input 
+        label="Contact Signer" 
+        value={searchKey} 
+        onchange={handleSearch}
+            onfocus={handleFocus}
+            onblur={handleBlur}
+        field-level-help="Client/Agency signing the Contract pdf. Only Active contacts already related to the Account Level 1 or the Legal Entity can be selected."></lightning-input>
+    
+
+    <!-- Matching Contacts List -->
+    <div class="dropdown-container">
+        <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+    </template>
+        <template if:true={contacts.length}>
+            <div class="dropdown-box">
+                <ul class="contact-list">
+                    <template for:each={contacts} for:item="contact">
+                        <li
+                            key={contact.Id}
+                            data-id={contact.Id}
+                            onclick={handleSelectContact}
+                            class={contact.cssClass}
+                        >
+                            {contact.Name} • {contact.Email}
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+    </div>
+    <template if:true={showCreateNew}>
+            No results found for "{searchKey}"
+    </template>
+
+    <!-- Create New Contact Option -->
+    <template if:true={showCreateNew}>
+        <div class="slds-p-top_small slds-text-body_regular">
+            <lightning-button label="+Create New" onclick={openModal} variant="brand" class="slds-m-top_x-small"></lightning-button>
+        </div>
+    </template>
+
+    <!-- Prefilled Email and Phone -->
+    <div class="slds-grid slds-gutters">
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-input label="Email" value={selectedEmail} disabled></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-input label="Phone" value={selectedPhone} disabled></lightning-input>
+        </div>
+    </div>
+
+    <!-- Modal for Creating New Contact -->
+    <template if:true={isModalOpen}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Create New Contact</h2>
+                </header>
+                <template if:true={errorMessage}>
+                    <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_warning" role="alert">
+                        <span class="slds-assistive-text">Warning</span>
+                        <span>{errorMessage}</span>
+                    </div>
+                </template>
+
+                <!-- Spinner shown during save -->
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Saving..." size="medium"></lightning-spinner>
+                </template>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-grid slds-gutters">
+                        <!-- Left Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox name="salutation" label="Salutation" options={salutationOptions} onchange={handleInputChange} required message-when-value-missing="Error: Salutation is required." field-level-help="Input Contact's Salutation"> </lightning-combobox>
+                            <lightning-input label="Last Name" onchange={handleInputChange} data-field="LastName" required message-when-value-missing="Error: Last Name is required." field-level-help="Input Contact's Last Name"></lightning-input>
+                            <lightning-input label="First Name" onchange={handleInputChange} data-field="FirstName" required message-when-value-missing="Error: First Name is required." field-level-help="Input Contact's First Name"></lightning-input>
+                            <lightning-input label="Email" onchange={handleInputChange} data-field="Email" required message-when-value-missing="Error: Email is required." pattern="^(?!.*\b(@criteo.com|@CRITEO.COM)\b).*$"></lightning-input>
+                            <lightning-input label="Job Title" onchange={handleInputChange} data-field="Title" required message-when-value-missing="Error: Job Title is required." field-level-help="Contact's title as written on his/her business card"></lightning-input>
+                            <lightning-textarea label="Notes" onchange={handleInputChange} data-field="Crt_Notes__c" field-level-help="Inputs notes related to the contact"></lightning-textarea>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Account Name" value={accsearchKey} onchange={handleAccountSearch} data-id="AccountName" required message-when-value-missing="Error: Account Name is required." ></lightning-input>
+                                <!-- Matching Accounts List -->
+                            <div class="dropdown-container">
+                                <template if:true={accounts.length}>
+                                    <div class="dropdown-box">
+                                        <ul class="contact-list">
+                                            <template for:each={accounts} for:item="account">
+                                                <li
+                                                    key={account.Id}
+                                                    data-id={account.Id}
+                                                    onclick={handleSelectAccount}
+                                                    class={account.cssClass}
+                                                >
+                                                    {account.Name}
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </template>
+                            </div>
+                            <template if:true={noResultsFound}>
+                                    No results found for "{accsearchKey}"
+                            </template>
+                            <lightning-combobox  name="mainlanguage" label="Main Language" onchange={handleInputChange} options={mainLanguageOptions} field-level-help="Available in the 11 Criteo official communication languages for automated emails. You can still send 1 to 1 email in the language you want."></lightning-combobox>
+                            <lightning-input label="Business Phone Number" type="text" data-field="Phone" onchange={handleInputChange} maxlength="14" field-level-help="Input Phone number"></lightning-input>
+                            <lightning-combobox name='senioritylevel' label="Seniority Level" onchange={handleInputChange} options={seniorityLevelOptions} required message-when-value-missing="Error: Seniority Level is required." field-level-help="Input the level of responsibility and rank an employee holds in the workplace"></lightning-combobox>
+                        </div>
+                    </div>
+
+                    <lightning-accordion allow-multiple-sections-open>
+                        <lightning-accordion-section name="addressSection" label="Address">
+                            <div class="slds-grid slds-gutters">
+                                <!-- Left Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-textarea label="Mailing Street" onchange={handleInputChange} data-field="MailingStreet" field-level-help="Input mailing street"></lightning-textarea>
+                                    <lightning-input label="City" onchange={handleInputChange} data-field="City" field-level-help="Input mailing city"></lightning-input>
+                                    <lightning-input label="Country" onchange={handleInputChange} data-field="Country" field-level-help="Input mailing country"></lightning-input>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input label="Postal Code" onchange={handleInputChange} data-field="PostalCode" field-level-help="Input mailing postal code"></lightning-input>
+                                    <lightning-input label="State" onchange={handleInputChange} data-field="State" field-level-help="Input mailing state"></lightning-input>
+                                </div>
+                            </div>
+                        </lightning-accordion-section>
+                    </lightning-accordion>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                    <lightning-button variant="brand" label="Save" onclick={createContact}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

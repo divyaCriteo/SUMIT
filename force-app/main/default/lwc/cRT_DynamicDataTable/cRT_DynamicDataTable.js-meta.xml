@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+
+            <property
+                name="title"
+                type="String"
+                label="Title" />
+
+            <propertyType 
+                name="TT" 
+                extends="SObject" 
+                label="Parent sObject Type" 
+                description="Generic sObject data type used for input sObject properties" />  
+
+            <propertyType 
+                name="T" 
+                extends="SObject" 
+                label="Records sObject Type" 
+                description="Generic sObject data type used for input sObject properties" />        
+
+            <property
+                name="records"
+                type="{T[]}"
+                label="Records" />
+
+            <property
+                name="parent"
+                type="{TT}"
+                label="Parent" />
+
+            <property
+                name="columnsJson"
+                type="String"
+                label="Columns JSON" />
+
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,3 @@
+<apex:page showHeader="true">
+<apex:iframe src="https://app.klue.com/account/auth/saml/https://app.klue.com/account/auth/saml/d3c89f26-5cd8-49e6-9e1b-88d543b4964e?origin=%2Fdashboard%3Fsrc%3Dsfdc utm_source=salesforce&utm_medium=iframe" height="2000px" scrolling="true" id="KlueDashboard"/>
+</apex:page>

@@ -1,0 +1,709 @@
+<template>
+  <lightning-card>
+    <template if:true={isSaving}>
+      <div class="spinner-overlay">
+        <lightning-spinner
+          alternative-text={label.LABEL_CRT_CONFIGURETERMS_SAVING}
+          size="large"
+        ></lightning-spinner>
+      </div>
+    </template>
+    <div class="spinner-overlay" if:true={isLoading}>
+      <lightning-spinner
+        alternative-text={label.LABEL_CRT_CONFIGURETERMS_LOADING}
+        size="large"
+      ></lightning-spinner>
+    </div>
+    <template if:false={isLoading}>
+      <template if:true={lockEditDueToConfigError}>
+        <div class="slds-grid slds-gutters slds-m-bottom_large">
+          <div class="slds-col slds-size_1-of-1">
+            <div class="warning-panel">
+              <span class="warning-icon">⚠️</span>
+              <span
+                >{label.LABEL_CRT_CONFIGURETERMS_CONTRACTTERMSNOTAVAILABLE}</span
+              >
+            </div>
+          </div>
+        </div>
+      </template>
+      <template if:false={showReadOnly}>
+      <template if:true={groupedTerms}>
+        <template for:each={groupedTerms} for:item="group">
+          <div
+            key={group.family}
+            class="slds-m-bottom_x-large slds-theme_default" style="background-color: #c9c9c91a; border-radius: 8px; padding: 15px;"
+          >
+            <h2 class="slds-m-bottom_medium custom-header">{group.family}</h2>
+            <template if:true={group.isPaymentAndBilling}>
+              <template if:true={contractVersion.showBillOptionField}>
+                <div class="slds-grid slds-gutters slds-m-bottom_large">
+                  <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                    <span class="slds-form-element__label custom-label" style="font-weight: 600;">{label.LABEL_CRT_CONFIGURETERMS_WHORECEIVESTHEBILL}</span>
+                  </div>
+
+                  <div class="slds-col slds-size_1-of-3">
+                    <lightning-combobox
+                      variant="label-hidden"
+                      value={contractVersion.Crt_Send_Bill_Option__c}
+                      options={billOptionOptions}
+                      onchange={handleBillOptionChange}
+                      data-id="Crt_Send_Bill_Option__c"
+                      disabled={contractVersion.readOnlyBillOptionField}
+                    >
+                    </lightning-combobox>
+                  </div>
+
+                  <div class="slds-col slds-size_1-of-3">
+                  </div>
+                </div>
+                <template if:true={contractVersion.readOnlyBillOptionField}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="info-panel">
+                        <span class="info-icon">ℹ️</span>
+                        <span>{label.LABEL_CRT_CONFIGURETERMS_WHORECEIVESTHEBILLFRMXINFO}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+              </template>
+              
+              <div class="slds-grid slds-gutters slds-m-bottom_large">
+                <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                  <span class="slds-form-element__label custom-label" style="font-weight: 600;">{label.LABEL_CRT_CONFIGURETERMS_PURCHASEORDERREQUIRED}</span>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3">
+                  <lightning-combobox
+                    variant="label-hidden"
+                    value={contractVersion.Crt_Purchase_Order_Required__c}
+                    options={purchaseOrderRequiredOptions}
+                    onchange={handlePurchaseOrderRequiredChange}
+                    data-id="Crt_Purchase_Order_Required__c"
+                  >
+                  </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3">
+                </div>
+              </div>
+
+              <template if:true={contractVersion.showPoNumberField}>
+                <div class="slds-grid slds-gutters slds-m-bottom_large">
+                  <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                    <span class="slds-form-element__label custom-label" style="font-weight: 600;">{label.LABEL_CRT_CONFIGURETERMS_PONUMBER}</span>
+                  </div>
+
+                  <div class="slds-col slds-size_1-of-3">
+                    <lightning-input
+                        type="text"
+                        variant="label-hidden"
+                        value={contractVersion.Crt_PO_Number__c}
+                        onchange={handlePONumberChange}
+                        data-id="Crt_PO_Number__c"
+                      >
+                      </lightning-input>
+                  </div>
+
+                  <div class="slds-col slds-size_1-of-3">
+                  </div>
+                </div>
+              </template>
+            </template>
+
+            <template for:each={group.terms} for:item="term">
+              <div key={term.Id}>
+                <div
+                  class="slds-grid slds-gutters slds-m-bottom_large"
+                >
+                  <!-- Label -->
+                  <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                    <span class="slds-form-element__label custom-label" style="font-weight: 600;">{term.Name}<span style="color: #ea001e">&nbsp;*</span></span>
+                    <template if:true={term.ShowHelpText}>
+                      <lightning-helptext
+                        content={term.HelpText}
+                      ></lightning-helptext>
+                    </template>
+                  </div>
+
+                  <!-- Input -->
+                  <div class="slds-col slds-size_1-of-3">
+                    <template if:true={term.isPicklist}>
+                      <lightning-combobox
+                        variant="label-hidden"
+                        value={term.Crt_Contract_Term_Value__c}
+                        options={term.options}
+                        onchange={handleTermChange}
+                        data-id={term.Id}
+                        disabled={term.isDisabled}
+                      >
+                      </lightning-combobox>
+                    </template>
+
+                    <template if:true={term.isRadio}>
+                      <lightning-radio-group
+                        type="button"
+                        variant="label-hidden"
+                        options={term.options}
+                        value={term.Crt_Contract_Term_Value__c}
+                        onchange={handleTermChange}
+                        data-id={term.Id}
+                        disabled={term.isDisabled}
+                      >
+                      </lightning-radio-group>
+                    </template>
+
+                    <template if:true={term.isNumeric}>
+                      <lightning-input
+                        type="number"
+                        variant="label-hidden"
+                        value={term.Crt_Contract_Term_Value__c}
+                        onchange={handleTermChange}
+                        data-id={term.Id}
+                        disabled={term.isDisabled}
+                      >
+                      </lightning-input>
+                    </template>
+                  </div>
+                  <div class="slds-col slds-size_1-of-3">
+                    <template if:true={term.decisionMatrixResponseRequested}>
+                      <template if:false={term.NoConfigFound}>
+                    <div class="sticker-wrapper">
+                      <template if:true={term.isPicklist}>
+                        <c-crt-term-sticker
+                          termid={term.Id}
+                          mode="text"
+                          val={term.Crt_Contract_Term_Value__c}
+                          settings={term.decisionMatrixResponse}
+                          inheritedfrommsa={term.Crt_InheritedFromMSA__c}
+                          onstatuschange={handleStatusChange}
+                        >
+                        </c-crt-term-sticker>
+                      </template>
+                          <template if:true={term.isRadio}>
+                            <c-crt-term-sticker
+                              termid={term.Id}
+                              mode="text"
+                              val={term.Crt_Contract_Term_Value__c}
+                              settings={term.decisionMatrixResponse}
+                              inheritedfrommsa={term.Crt_InheritedFromMSA__c}
+                              onstatuschange={handleStatusChange}
+                            >
+                            </c-crt-term-sticker>
+                          </template>
+                      <template if:true={term.isNumeric}>
+                        <c-crt-term-sticker
+                          termid={term.Id}
+                          mode="numeric"
+                          val={term.Crt_Contract_Term_Value__c}
+                          settings={term.decisionMatrixResponse}
+                          inheritedfrommsa={term.Crt_InheritedFromMSA__c}
+                          onstatuschange={handleStatusChange}
+                        >
+                        </c-crt-term-sticker>
+                      </template>
+                    </div>
+                      </template>
+                    </template>
+                  </div>
+                </div>
+
+                <template if:true={term.ShowDataReloadMessage}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="warning-panel">
+                        <span class="warning-icon">⚠️</span>
+                        <span>{term.DataReloadMessage}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+
+                <template if:true={term.ShowErrorMessage}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="error-panel">
+                        <span class="warning-icon">⛔</span>
+                        <span>{term.ErrorMessage}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+
+                <template if:true={term.ShowWarningMessage}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="warning-panel">
+                        <span class="warning-icon">⚠️</span>
+                        <span>{term.ErrorMessage}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+
+                <template if:true={term.NoConfigFound}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="error-panel">
+                        <span class="warning-icon">⛔</span>
+                        <span>{label.LABEL_CRT_CONFIGURETERMS_TERMNOCONFIGURATIONFOUND}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+
+                <template if:true={term.ShowPleaseProvideDetails}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large" style="margin-bottom: 50px;"
+                  >
+                    <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                      <span class="slds-form-element__label custom-label"
+                        ><span style="font-weight: 600;">{label.LABEL_CRT_CONFIGURETERMS_PLEASEPROVIDEDETAILS}</span>&nbsp;<span style="font-weight: 600;">{term.Name}</span><span style="color: #ea001e; font-weight: 600;">&nbsp;*</span
+                        ></span
+                      >
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <lightning-textarea
+                        variant="label-hidden"
+                        value={term.Crt_Reason_for_deviation__c}
+                        required="true"
+                        onchange={handleTermDetailsChange}
+                        data-id={term.Id}
+                      >
+                      </lightning-textarea>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </template>
+        <template if:true={showSavingErrors}>
+          <div class="error-panel-big" style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <template if:true={showSavingError}>
+              <div style="display: flex; align-items: center; gap: 5px;">
+                <span class="warning-icon">⛔</span>
+                <span>{label.LABEL_CRT_CONFIGURETERMS_ALLTERMSREQUIRED}</span>
+              </div>
+            </template>
+            <template if:true={showAdminSavingError}>
+              <div style="display: flex; align-items: center; gap: 5px;">
+                <span class="warning-icon">⛔</span>
+                <span>{label.LABEL_CRT_CONFIGURETERMS_SOMETERMSERRORED}</span>
+              </div>
+            </template>
+            <template if:true={showApexError}>
+              <div style="display: flex; align-items: center; gap: 5px;">
+                <span class="warning-icon">⛔</span>
+                <span>{apexErrorMessage}</span>
+              </div>
+            </template>
+          </div>
+        </template>
+        <template if:false={lockEditDueToConfigError}>
+          <template if:false={isLaunchedInContainer}>
+            <lightning-layout horizontal-align="center" vertical-align="center">
+              <lightning-layout-item padding="around-medium">
+                  <lightning-button variant="brand" onclick={handleSaveClose} name="SaveClose" label={label.LABEL_CRT_CONFIGURETERMS_SAVE}>
+                  </lightning-button>
+              </lightning-layout-item>
+            </lightning-layout>
+          </template>
+
+          <template if:true={isLaunchedInContainer}>
+            <lightning-layout class="save-close" horizontal-align="center" vertical-align="center">
+              <lightning-layout-item padding="around-small">{label.LABEL_CRT_CONFIGURETERMS_SAVEANDCLOSEQUESTION}</lightning-layout-item>
+              <lightning-layout-item padding="around-medium">
+                  <lightning-button variant="brand" onclick={handleSaveClose} name="SaveClose" label={label.LABEL_CRT_CONFIGURETERMS_SAVE}>
+                  </lightning-button>
+              </lightning-layout-item>
+            </lightning-layout>
+            <br/>
+            <lightning-layout horizontal-align="end" class="slds-gutters">
+              <lightning-layout-item padding="horizontal-small">
+                  <lightning-button
+                      onclick={handlePrevious}
+                      name="Previous"
+                      label={label.LABEL_CRT_CONFIGURETERMS_PREVIOUS}>
+                  </lightning-button>
+              </lightning-layout-item>
+
+              <lightning-layout-item padding="horizontal-small">
+                  <lightning-button
+                      variant="brand"
+                      onclick={handleNext}
+                      name="Next"
+                      label={label.LABEL_CRT_CONFIGURETERMS_NEXT}>
+                  </lightning-button>
+              </lightning-layout-item>
+            </lightning-layout>
+          </template>
+
+        </template>
+      </template>
+      </template>
+      <template if:true={showReadOnly}><!--here-->
+        <template if:true={groupedTerms}>
+        <template for:each={groupedTerms} for:item="group">
+          <div
+            key={group.family}
+            class="slds-m-bottom_x-large slds-theme_default" style="background-color: #c9c9c91a; border-radius: 8px; padding: 15px;"
+          >
+            <h2 class="slds-m-bottom_medium custom-header">{group.family}</h2>
+            <template if:true={group.isPaymentAndBilling}>
+              <template if:true={contractVersion.showBillOptionField}>
+                <div class="slds-grid slds-gutters slds-m-bottom_large">
+                  <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                    <span class="slds-form-element__label custom-label" style="font-weight: 600;">{label.LABEL_CRT_CONFIGURETERMS_WHORECEIVESTHEBILL}</span>
+                  </div>
+
+                  <div class="slds-col slds-size_1-of-3">
+                    <lightning-combobox
+                      variant="label-hidden"
+                      value={contractVersion.Crt_Send_Bill_Option__c}
+                      options={billOptionOptions}
+                      onchange={handleBillOptionChange}
+                      data-id="Crt_Send_Bill_Option__c"
+                      disabled={contractVersion.readOnlyBillOptionField}
+                    >
+                    </lightning-combobox>
+                  </div>
+
+                  <div class="slds-col slds-size_1-of-3">
+                  </div>
+                </div>
+                <template if:true={contractVersion.readOnlyBillOptionField}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="info-panel">
+                        <span class="info-icon">ℹ️</span>
+                        <span>{label.LABEL_CRT_CONFIGURETERMS_WHORECEIVESTHEBILLFRMXINFO}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+        </template>
+      </template>
+
+              <div class="slds-grid slds-gutters slds-m-bottom_large">
+                <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                  <span class="slds-form-element__label custom-label" style="font-weight: 600;">{label.LABEL_CRT_CONFIGURETERMS_PURCHASEORDERREQUIRED}</span>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3">
+                  <lightning-combobox
+                    variant="label-hidden"
+                    value={contractVersion.Crt_Purchase_Order_Required__c}
+                    options={purchaseOrderRequiredOptions}
+                    onchange={handlePurchaseOrderRequiredChange}
+                    data-id="Crt_Purchase_Order_Required__c"
+                  >
+                  </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3">
+                </div>
+              </div>
+
+              <template if:true={contractVersion.showPoNumberField}>
+                <div class="slds-grid slds-gutters slds-m-bottom_large">
+                  <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                    <span class="slds-form-element__label custom-label" style="font-weight: 600;">{label.LABEL_CRT_CONFIGURETERMS_PONUMBER}</span>
+                  </div>
+
+                  <div class="slds-col slds-size_1-of-3">
+                    <lightning-input
+                        type="text"
+                        variant="label-hidden"
+                        value={contractVersion.Crt_PO_Number__c}
+                        onchange={handlePONumberChange}
+                        data-id="Crt_PO_Number__c"
+                      >
+                      </lightning-input>
+                  </div>
+
+                  <div class="slds-col slds-size_1-of-3">
+                  </div>
+                </div>
+              </template>
+            </template>
+
+            <template for:each={group.terms} for:item="term">
+              <div key={term.Id}>
+                <div
+                  class="slds-grid slds-gutters slds-m-bottom_large"
+                >
+                  <!-- Label -->
+                  <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                    <span class="slds-form-element__label custom-label" style="font-weight: 600;">{term.Name}<span style="color: #ea001e">&nbsp;*</span></span>
+                    <template if:true={term.ShowHelpText}>
+                      <lightning-helptext
+                        content={term.HelpText}
+                      ></lightning-helptext>
+                    </template>
+                  </div>
+
+                  <!-- Input -->
+                  <div class="slds-col slds-size_1-of-3">
+                    <template if:true={term.isPicklist}>
+                      <lightning-combobox
+                        variant="label-hidden"
+                        value={term.Crt_Contract_Term_Value__c}
+                        options={term.options}
+                        onchange={handleTermChange}
+                        data-id={term.Id}
+                        disabled=true
+                      >
+                      </lightning-combobox>
+                    </template>
+
+                    <template if:true={term.isRadio}>
+                      <lightning-radio-group
+                        type="button"
+                        variant="label-hidden"
+                        options={term.options}
+                        value={term.Crt_Contract_Term_Value__c}
+                        onchange={handleTermChange}
+                        data-id={term.Id}
+                        disabled=true
+                      >
+                      </lightning-radio-group>
+                    </template>
+
+                    <template if:true={term.isNumeric}>
+                      <lightning-input
+                        type="number"
+                        variant="label-hidden"
+                        value={term.Crt_Contract_Term_Value__c}
+                        onchange={handleTermChange}
+                        data-id={term.Id}
+                        disabled=true
+                      >
+                      </lightning-input>
+                    </template>
+                  </div>
+                  <div class="slds-col slds-size_1-of-3">
+                    <template if:true={term.decisionMatrixResponseRequested}>
+                      <template if:false={term.NoConfigFound}>
+                    <div class="sticker-wrapper">
+                      <template if:true={term.isPicklist}>
+                        <c-crt-term-sticker
+                          termid={term.Id}
+                          mode="text"
+                          val={term.Crt_Contract_Term_Value__c}
+                          settings={term.decisionMatrixResponse}
+                          inheritedfrommsa={term.Crt_InheritedFromMSA__c}
+                          onstatuschange={handleStatusChange}
+                        >
+                        </c-crt-term-sticker>
+                      </template>
+                          <template if:true={term.isRadio}>
+                            <c-crt-term-sticker
+                              termid={term.Id}
+                              mode="text"
+                              val={term.Crt_Contract_Term_Value__c}
+                              settings={term.decisionMatrixResponse}
+                              inheritedfrommsa={term.Crt_InheritedFromMSA__c}
+                              onstatuschange={handleStatusChange}
+                            >
+                            </c-crt-term-sticker>
+                          </template>
+                      <template if:true={term.isNumeric}>
+                        <c-crt-term-sticker
+                          termid={term.Id}
+                          mode="numeric"
+                          val={term.Crt_Contract_Term_Value__c}
+                          settings={term.decisionMatrixResponse}
+                          inheritedfrommsa={term.Crt_InheritedFromMSA__c}
+                          onstatuschange={handleStatusChange}
+                        >
+                        </c-crt-term-sticker>
+                      </template>
+                    </div>
+                      </template>
+                    </template>
+                  </div>
+                </div>
+
+                <template if:true={term.ShowDataReloadMessage}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="warning-panel">
+                        <span class="warning-icon">⚠️</span>
+                        <span>{term.DataReloadMessage}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+
+                <template if:true={term.ShowErrorMessage}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="error-panel">
+                        <span class="warning-icon">⛔</span>
+                        <span>{term.ErrorMessage}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+
+                <template if:true={term.ShowWarningMessage}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="warning-panel">
+                        <span class="warning-icon">⚠️</span>
+                        <span>{term.ErrorMessage}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+
+                <template if:true={term.NoConfigFound}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large"
+                  >
+                    <div class="slds-col slds-size_1-of-3"></div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <div class="error-panel">
+                        <span class="warning-icon">⛔</span>
+                        <span>{label.LABEL_CRT_CONFIGURETERMS_TERMNOCONFIGURATIONFOUND}</span>
+                      </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+
+                <template if:true={term.ShowPleaseProvideDetails}>
+                  <div
+                    class="slds-grid slds-gutters slds-m-bottom_large" style="margin-bottom: 50px;"
+                  >
+                    <div class="slds-col slds-size_1-of-3 slds-align-middle">
+                      <span class="slds-form-element__label custom-label"
+                        ><span style="font-weight: 600;"></span>{label.LABEL_CRT_CONFIGURETERMS_PLEASEPROVIDEDETAILS}</span>&nbsp;<span style="font-weight: 600;">{term.Name}</span><span style="color: #ea001e; font-weight: 600;">&nbsp;*</span
+                        ></span
+                      >
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                      <lightning-textarea
+                        variant="label-hidden"
+                        value={term.Crt_Reason_for_deviation__c}
+                        required="true"
+                        onchange={handleTermDetailsChange}
+                        data-id={term.Id}
+                        disabled=true
+                      >
+                      </lightning-textarea>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3"></div>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </template>
+        <template if:true={showSavingErrors}>
+          <div class="error-panel-big" style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <template if:true={showSavingError}>
+              <div style="display: flex; align-items: center; gap: 5px;">
+                <span class="warning-icon">⛔</span>
+                <span>{label.LABEL_CRT_CONFIGURETERMS_ALLTERMSREQUIRED}</span>
+              </div>
+            </template>
+            <template if:true={showAdminSavingError}>
+              <div style="display: flex; align-items: center; gap: 5px;">
+                <span class="warning-icon">⛔</span>
+                <span>{label.LABEL_CRT_CONFIGURETERMS_SOMETERMSERRORED}</span>
+              </div>
+            </template>
+            <template if:true={showApexError}>
+              <div style="display: flex; align-items: center; gap: 5px;">
+                <span class="warning-icon">⛔</span>
+                <span>{apexErrorMessage}</span>
+              </div>
+            </template>
+          </div>
+        </template>
+
+        <template if:false={lockEditDueToConfigError}>
+          <template if:false={isLaunchedInContainer}>
+            <lightning-layout horizontal-align="center" vertical-align="center">
+              <lightning-layout-item padding="around-medium">
+                  <lightning-button variant="brand" onclick={handleSaveClose} name="SaveClose" label={label.LABEL_CRT_CONFIGURETERMS_SAVE}>
+                  </lightning-button>
+              </lightning-layout-item>
+            </lightning-layout>
+          </template>
+
+          <template if:true={isLaunchedInContainer}>
+            <lightning-layout class="save-close" horizontal-align="center" vertical-align="center">
+              <lightning-layout-item padding="around-small">{label.LABEL_CRT_CONFIGURETERMS_SAVEANDCLOSEQUESTION}</lightning-layout-item>
+              <lightning-layout-item padding="around-medium">
+                  <lightning-button variant="brand" onclick={handleSaveClose} name="SaveClose" label={label.LABEL_CRT_CONFIGURETERMS_SAVE}>
+                  </lightning-button>
+              </lightning-layout-item>
+            </lightning-layout>
+            <br/>
+            
+            <lightning-layout horizontal-align="end" class="slds-gutters">
+              <lightning-layout-item padding="horizontal-small">
+                  <lightning-button
+                      onclick={handlePrevious}
+                      name="Previous"
+                      label={label.LABEL_CRT_CONFIGURETERMS_PREVIOUS}>
+                  </lightning-button>
+              </lightning-layout-item>
+
+              <lightning-layout-item padding="horizontal-small">
+                  <lightning-button
+                      variant="brand"
+                      onclick={handleNext}
+                      name="Next"
+                      label={label.LABEL_CRT_CONFIGURETERMS_NEXT}>
+                  </lightning-button>
+              </lightning-layout-item>
+            </lightning-layout>
+          </template>
+        </template>
+
+      </template>
+      </template>
+    </template>
+  </lightning-card>
+</template>

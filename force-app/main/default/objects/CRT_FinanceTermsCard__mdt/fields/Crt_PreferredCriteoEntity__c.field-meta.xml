@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_PreferredCriteoEntity__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>PreferredCriteoEntity</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CRITEO LTD</fullName>
+                <default>false</default>
+                <label>CRITEO LTD</label>
+            </value>
+            <value>
+                <fullName>Criteo Corp</fullName>
+                <default>false</default>
+                <label>Criteo Corp</label>
+            </value>
+            <value>
+                <fullName>Criteo France SAS</fullName>
+                <default>false</default>
+                <label>Criteo France SAS</label>
+            </value>
+            <value>
+                <fullName>Criteo GmbH</fullName>
+                <default>false</default>
+                <label>Criteo GmbH</label>
+            </value>
+            <value>
+                <fullName>Criteo Korea LTD</fullName>
+                <default>false</default>
+                <label>Criteo Korea LTD</label>
+            </value>
+            <value>
+                <fullName>Criteo Nordics AB</fullName>
+                <default>false</default>
+                <label>Criteo Nordics AB</label>
+            </value>
+            <value>
+                <fullName>Criteo BV</fullName>
+                <default>false</default>
+                <label>Criteo BV</label>
+            </value>
+            <value>
+                <fullName>Criteo K.K.</fullName>
+                <default>false</default>
+                <label>Criteo K.K.</label>
+            </value>
+            <value>
+                <fullName>Criteo do Brasil</fullName>
+                <default>false</default>
+                <label>Criteo do Brasil</label>
+            </value>
+            <value>
+                <fullName>Criteo Australia Pty Ltd</fullName>
+                <default>false</default>
+                <label>Criteo Australia Pty Ltd</label>
+            </value>
+            <value>
+                <fullName>CRITEO SRL</fullName>
+                <default>false</default>
+                <label>CRITEO SRL</label>
+            </value>
+            <value>
+                <fullName>Criteo Singapore PTE LTD</fullName>
+                <default>false</default>
+                <label>Criteo Singapore PTE LTD</label>
+            </value>
+            <value>
+                <fullName>Criteo España, S.L</fullName>
+                <default>false</default>
+                <label>Criteo España, S.L</label>
+            </value>
+            <value>
+                <fullName>Criteo MEA FZ LLC</fullName>
+                <default>false</default>
+                <label>Criteo MEA FZ LLC</label>
+            </value>
+            <value>
+                <fullName>Criteo Canada Corp</fullName>
+                <default>false</default>
+                <label>Criteo Canada Corp</label>
+            </value>
+            <value>
+                <fullName>Criteo India Private Limited</fullName>
+                <default>false</default>
+                <label>Criteo India Private Limited</label>
+            </value>
+            <value>
+                <fullName>Criteo Technology SAS</fullName>
+                <default>false</default>
+                <label>Criteo Technology SAS</label>
+            </value>
+            <value>
+                <fullName>BidSwitch Inc</fullName>
+                <default>false</default>
+                <label>BidSwitch Inc</label>
+            </value>
+            <value>
+                <fullName>Iponweb Labs Ltd</fullName>
+                <default>false</default>
+                <label>Iponweb Labs Ltd</label>
+            </value>
+            <value>
+                <fullName>The Mediagrid Inc</fullName>
+                <default>false</default>
+                <label>The Mediagrid Inc</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

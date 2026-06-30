@@ -1,0 +1,36 @@
+<!--
+* @Description : LWC to call from generate pdf button on order
+* @Author : Kalyani [LTIM]
+* @Last Modified By :
+* @Last Modified On : October 30, 2025
+* @Modification Log :
+*==============================================================================
+* Ver | Date | Author | Modification
+*==============================================================================
+* 1.0 | October 30, 2025 |   | Initial Version
+-->
+
+<template>
+    <lightning-modal-header label="Order Generation"></lightning-modal-header>
+
+    <div lwc:if={isLoading} class="slds-var-p-around_x-large">
+        <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+        </lightning-spinner>
+    </div>
+
+    <lightning-modal-body lwc:if={showButtons}>
+        <div lwc:if={errorMessage} class="slds-var-p-around_x-large slds-text-color_error">
+            <p>{errorMessage}</p>
+        </div>
+        <div lwc:else class="slds-grid slds-grid_align-center slds-var-p-vertical_medium">
+           {generatePDFMsg}
+            <lightning-button class="slds-button" variant="neutral" label="Generate PDF" onclick={generatePDF}
+                icon-name="utility:share_file"></lightning-button>
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button class="slds-button" variant="neutral" label="Cancel"
+            onclick={handleCancel}></lightning-button>
+    </lightning-modal-footer>
+</template>

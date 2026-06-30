@@ -1,0 +1,101 @@
+<template>
+    <template if:true={contracts}>
+        <div class="slds-p-bottom_medium">
+            <div class="heading-title slds-p-vertical_small">Select a contract to retrieve its fees and
+                information</div>
+            <div class="heading-info slds-p-around_x-small">
+                <lightning-layout vertical-align="end">
+                    <lightning-layout-item>
+                        <lightning-icon icon-name="utility:info" size="x-small" alternative-text="Info"
+                            title="Info"></lightning-icon>
+                    </lightning-layout-item>
+                    <lightning-layout-item class="slds-p-left_small slds-p-right_x-small">
+                        Skip this step if not applicable.
+                    </lightning-layout-item>
+                    <lightning-layout-item>
+                        <a onclick={clearSelection}>Skip</a>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+        </div>
+        <div class="form-container">
+            <p> {contractSize} Contract(s) detected relevant for your account</p>
+            <template for:each={contracts} for:item="contract" for:index="index">
+                <div key={contract.Id} class="form-row-parent slds-m-top_medium">
+                    <lightning-layout lwc:if={contract.Id} class="slds-p-horizontal_x-small">
+                        <lightning-layout-item size="1" padding="around-medium" class="row-cell-limit-1" >
+                            <template lwc:if={contract.selectable}>
+                                <template lwc:if={contract.isSelected}>
+                                    <input type="radio" name="contractSelection" value={contract.Id}
+                                        onchange={handleContractSelection} checked 
+                                        disabled={contract.disabled} />
+                                </template>
+                                <template lwc:else>
+                                    <input type="radio" name="contractSelection" value={contract.Id}
+                                        onchange={handleContractSelection} 
+                                        disabled={contract.disabled} />
+                                </template>
+                            </template>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Contract ID</p>
+                            <p class="row-cell-value"><a target="_blank" href={contract.recordUrl}>{contract.ContractNumber}</a>
+                            </p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Contract Name</p>
+                            <p class="row-cell-value">{contract.Name}</p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Client</p>
+                            <p class="row-cell-value"><a target="_blank" href={contract.ClientURL}>{contract.Client}</a>
+                            </p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Payor</p>
+                            <p class="row-cell-value"><a target="_blank" href={contract.PayorURL}>{contract.Payor}</a>
+                            </p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Main Status</p>
+                            <p>{contract.MainStatus}</p>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="row-cell slds-size_1-of-7"> <!--SF1-23993 Start-->
+                            <p class="row-cell-title">Private Market</p>
+                            <template lwc:if={contract.PrivateMarket}>
+                                <p>Yes</p>
+                            </template>
+                            <template lwc:else>
+                                <p>No</p>
+                            </template>
+                        </lightning-layout-item> <!--SF1-23993 End-->
+                        <lightning-layout-item class="row-cell slds-size_1-of-7">
+                            <p class="row-cell-title">Billing Address</p>
+                            <p>{contract.BillingAddress}</p>
+                        </lightning-layout-item>
+                        <!-- <lightning-layout-item alignment-bump="left" class="row-cell-right slds-text-align_right">
+                            <p class="row-cell-title">Status</p>
+                            <p class="row-cell-value" data-status={contract.Status}>{contract.Status}</p>
+                        </lightning-layout-item> -->
+                        <!--<lightning-layout-item>
+                            <p class="row-cell-title">Platform</p>
+                            <p class="row-cell-value">{contract.Platform}</p>
+                        </lightning-layout-item>-->
+                    </lightning-layout>
+                    <lightning-layout lwc:if={contract.CPLI} class="slds-col_bump-top form-row-child" multiple-rows>
+                        <lightning-layout-item size="1" class="row-cell-limit-1"></lightning-layout-item>
+                        <template for:each={contract.CPLI} for:item="cpli" for:index="index">
+                            <lightning-layout-item key={cpli.Id} padding="around-small">
+                                <p class="row-cell-detail">{cpli.ProductName}</p>
+                                <p class="row-cell-value">{cpli.Percentage}%</p>
+                            </lightning-layout-item>
+                        </template>
+                    </lightning-layout>
+                </div>
+            </template>
+        </div>
+    </template>
+    <template if:false={contracts}>
+        <p class="heading-no-contract">No existing contract retrieved for this deal configuration</p>
+    </template>
+</template>

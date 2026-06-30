@@ -1,0 +1,33 @@
+<template>
+    <template if:false={showModal}>
+        <lightning-input type="search" value={contactName} onchange={handleSearch}></lightning-input>
+        <template if:true={showDropdown}>
+            <ul class="slds-dropdown slds-dropdown_fluid">
+                <template for:each={results} for:item="item">
+                    <li key={item.Id} onclick={selectItem} data-id={item.Id} data-name={item.Name} data-email={item.Email}>
+                        {item.Name}
+                    </li>
+                </template>
+
+                <!--ALWAYS LAST OPTION -->
+                <li class="slds-border_top" onclick={openNew}>
+                    + New
+                </li>
+            </ul>
+        </template>
+        <lightning-input name="Email" value={contactEmail} read-only="true"></lightning-input>
+    </template> 
+    <!-- NEW CONTACT MODAL -->
+    <template if:true={showModal}>
+        <lightning-modal-header label="New Contact record"></lightning-modal-header>
+        <lightning-modal-body>
+            <lightning-record-form
+                object-api-name="Contact"
+                mode="edit"
+                layout-type="Full"
+                onsuccess={handleSuccess}
+                onerror={handleError}>
+                </lightning-record-form>
+        </lightning-modal-body>
+    </template>
+</template>

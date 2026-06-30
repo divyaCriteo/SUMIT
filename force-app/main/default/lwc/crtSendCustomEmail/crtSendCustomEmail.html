@@ -1,0 +1,183 @@
+<!-- SF1-22286 Component to create custom email template -->
+<template>
+    <!-- HEADER -->
+    <header class="slds-modal__header">
+        <h2 class="slds-text-heading_large">Email</h2>
+        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+            title="Close"
+            onclick={handleCancel}>
+            <lightning-icon icon-name="utility:close"
+            alternative-text="Close"
+            size="small"></lightning-icon>
+         </button>
+    </header>
+
+    <!-- BODY -->
+    <div class="slds-modal__content slds-p-around_medium">
+        <template if:true={isLoading}>
+            <div>
+                <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+                </lightning-spinner>
+            </div>
+        </template>
+        
+        <template if:true={isError}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <span class="slds-assistive-text">error</span>
+                <span
+                class="slds-icon_container slds-icon-utility-error slds-m-right_x-small"
+                title="Description of icon when needed"
+                >
+                <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                    <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#error"></use>
+                </svg>
+            </span>
+            <h2>
+                Review the errors on this page.
+            </h2>
+        </div>
+        <div>
+            <ul class="slds-text-color_error slds-m-top_xx-small">
+                <template for:each={errorMessages} for:item="err">
+                    <li key={err}>{err}</li>
+                </template>
+            </ul>
+        </div>
+        <br/>
+    </template>
+
+    <!-- From Address (read-only) -->
+    <lightning-combobox
+    name="fromaddress"
+    label="From"
+    value={fromAddress}
+    options={fromAddressOptions}
+    disabled>
+    </lightning-combobox>
+
+    <!-- To address with CC/BCC links -->
+    <div class="slds-form-element slds-m-bottom_small">
+        <div class="slds-input-has-icon slds-input-has-icon_right">
+            <!-- Your lookup (includes its own label "To") -->
+            <c-crt-record-lookup 
+            label="To"
+            placeholder="Search" 
+            onrecordselection={handleToSelection}>
+            </c-crt-record-lookup>
+        
+            <div class="slds-input__icon-group slds-input__icon-group_right">
+                <template if:false={displayCc}>
+                    <a href="javascript:void(0);" onclick={showCcField} class="slds-p-right_x-small">CC</a>
+                </template>
+                <template if:false={displayBcc}>
+                    <a href="javascript:void(0);" onclick={showBccField}>BCC</a>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <!-- CC Field -->
+    <template if:true={displayCc}>
+        <c-crt-record-lookup 
+        label="CC" 
+        placeholder="Search" 
+        onrecordselection={handleCcSelection}>
+        </c-crt-record-lookup>
+    </template>
+
+    <!-- BCC Field -->
+    <template if:true={displayBcc}>
+        <c-crt-record-lookup 
+        label="BCC" 
+        placeholder="Search" 
+        onrecordselection={handleBccSelection}>
+        </c-crt-record-lookup>
+    </template>
+
+    <!-- Subject -->
+    <lightning-input 
+    label="Subject" 
+    value={subject} 
+    onchange={handleSubjectChange}>
+    </lightning-input>
+
+    <!-- Body -->
+    <lightning-input-rich-text 
+    label="Body" 
+    value={emailBody} 
+    placeholder="Type your email" 
+    onchange={handleBodyChange}>
+    </lightning-input-rich-text>
+
+    <!-- Attachments -->
+    <div class="slds-m-top_medium">
+        <!-- Display uploaded files as pills -->
+        <div class="slds-var-p-around_medium">
+            <template for:each={files} for:item="file" for:index="index">
+                <lightning-pill
+                key={file.contentVersionId}
+                label={file.name}
+                onremove={handleRemove}
+                data-id={file.contentVersionId}
+                data-index={index}
+                >
+                <lightning-icon
+                icon-name="doctype:attachment"
+                size="xx-small"
+                alternative-text="attach"
+                ></lightning-icon>
+            </lightning-pill>
+        </template>
+    </div>
+
+    <!-- File Upload Modal -->
+    <template if:true={showFileModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header slds-modal__header_empty">
+                    <h2 class="slds-text-heading_medium">Upload Files</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={toggleFileModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </header>
+                
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-file-upload
+                    name="fileUploader"
+                    record-id={recordId}
+                    multiple
+                    onuploadfinished={handleUploadFinished}>
+                </lightning-file-upload>
+            </div>
+            
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer">
+                <lightning-button variant="neutral" label="Cancel" onclick={toggleFileModal}></lightning-button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Modal Backdrop -->
+    <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Paperclip Icon Trigger -->
+    <lightning-button-icon
+    icon-name="utility:attach"
+    alternative-text="Attach File"
+    title="Attach File"
+    onclick={toggleFileModal}>
+    </lightning-button-icon>
+
+    </div>
+</div>
+<!-- FOOTER -->
+<footer class="slds-modal__footer">
+    <lightning-button variant="neutral" label="Cancel" onclick={closeAction}></lightning-button>
+    <lightning-button variant="brand" label="Send" onclick={handleSendEmail} class="slds-m-left_small"></lightning-button>
+</footer>
+
+</template>

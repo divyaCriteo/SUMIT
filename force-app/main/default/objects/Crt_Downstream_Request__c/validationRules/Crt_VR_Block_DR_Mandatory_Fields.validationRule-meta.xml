@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_Block_DR_Mandatory_Fields</fullName>
+    <active>true</active>
+    <description>Block User to create Downstream Request when Mandatory fields are missing.</description>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c &amp;&amp; (ISBLANK(TEXT(Crt_Type__c)) || ISBLANK(TEXT(Crt_Status__c)) || ISBLANK( Crt_SF1_GUID__c ))</errorConditionFormula>
+    <errorMessage>Please provide Guid, Type and Status information.</errorMessage>
+</ValidationRule>

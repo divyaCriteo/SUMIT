@@ -1,0 +1,32 @@
+.container {
+    padding: 0.5rem 0;
+    background: #ffffff;
+}
+
+.button-section {
+    margin-bottom: 1.5rem;
+}
+
+.checkbox-section {
+    margin-bottom: 1.5rem;
+}
+
+.field-spacing {
+    margin-top: 1.75rem;
+}
+
+.rich-text-label {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: #181818;
+}
+
+.highlight-text {
+    color: #0176d3;
+    font-weight: 700;
+}
+
+.spacing{
+    margin-top: 2rem;
+}

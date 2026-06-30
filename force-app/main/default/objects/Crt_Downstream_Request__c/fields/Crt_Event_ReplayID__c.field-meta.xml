@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Event_ReplayID__c</fullName>
+    <description>Platform Event replayID related to the downstream request record. 
+
+(The ReplayId field value, which is populated by the system when the event is delivered to subscribers, refers to the position of the event in the event stream. Replay ID values aren’t guaranteed to be contiguous for consecutive events. 
+To uniquely identify a platform event message, use the EventUuid system field and not the ReplayId field.)</description>
+    <externalId>false</externalId>
+    <label>Event ReplayID</label>
+    <length>80</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

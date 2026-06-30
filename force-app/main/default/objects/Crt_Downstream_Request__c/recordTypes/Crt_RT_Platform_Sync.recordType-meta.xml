@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_RT_Platform_Sync</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>CRT_Downstream_Request_Compact_Layout</compactLayoutAssignment>
+    <description>Used when the target tool is Platforms (R&amp;D)</description>
+    <label>Platform Sync</label>
+    <picklistValues>
+        <picklist>Crt_Operation__c</picklist>
+        <values>
+            <fullName>Create</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Update</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Crt_Platform__c</picklist>
+        <values>
+            <fullName>CGrid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CGrowth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMax</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CYield</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multiplatform</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Crt_Status__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Crt_Type__c</picklist>
+        <values>
+            <fullName>Indirect Service Account Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indirect Service Account Updated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase Order Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase Order Removal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase Order Update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SA%2FISA Relationship Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SA%2FISA Relationship Removal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SA%2FISA Relationship Update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Account Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Account Updated</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

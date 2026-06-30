@@ -1,0 +1,38 @@
+<!--
+  @description       : 
+  @author            : Niladri Chakraborty(Salesforce)
+  @group             : 
+  @last modified on  : 10-15-2024
+  @last modified by  : Niladri Chakraborty(Salesforce)
+  Modifications Log
+  Ver   Date         Author                            Modification
+  1.0   10-09-2024   Niladri Chakraborty(Salesforce)   Initial Version
+-->
+<template>
+  <p class={cssParagraph} ><strong>{errorMessage}</strong></p>
+  
+    <template for:each= {contacts} for:item="contact">
+        <lightning-card key={contact.Id} variant="narrow" icon-name="standard:contact" class={cssDiv}>
+            <h3 slot="title">
+                <a href ={contact.url}>{contact.Name}</a>
+            </h3>
+            <div class="slds-tile__detail">
+                <dl class="slds-list_horizontal slds-wrap">
+                  <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Name">Name</dt>
+                  <dd class="slds-item_detail slds-truncate" title="Description for first label">{contact.Name}</dd>
+                  <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Second Label">Email</dt>
+                  <dd class="slds-item_detail slds-truncate" title="Description for second label">{contact.Email}</dd>
+                </dl>
+              </div>
+            
+            
+        </lightning-card>
+    </template>
+    <div class="slds-box slds-size_1-of-2 {cssDiv}" lwc:if={isSoftDuplicate} style>
+      <h2 class="header">Please tick the below box if you want to continue with record creation:</h2>
+      <lightning-input   lwc:if={proceedWithDuplicateCheck} type="checkbox" label="Create New Record" name="input_checkbox" onchange={createDuplicate} value={proceedWithDuplicateCheck} checked></lightning-input>
+      <lightning-input   lwc:else type="checkbox" label="Create New Record" name="input_checkbox" onchange={createDuplicate} value={proceedWithDuplicateCheck}></lightning-input>
+    </div>
+      
+    
+</template>

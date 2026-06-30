@@ -1,0 +1,111 @@
+<template>
+    <lightning-card title="Files">
+        <div class="upload-section">
+            <template if:true={hasRecordId}>
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-gutters">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                        <lightning-file-upload
+                            label="Upload Files"
+                            record-id={recordId}
+                            onuploadfinished={handleUploadFinished}
+                            multiple>
+                        </lightning-file-upload>
+                    </div>
+
+                    <div class="slds-col slds-grow"></div>
+
+                    <div class="slds-col slds-no-flex slds-text-align_right">
+                        <lightning-button 
+                            variant="neutral"
+                            label="Refresh" 
+                            onclick={handleRefresh}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <template if:false={hasRecordId}>
+                <div class="slds-text-color_weak">
+                    Missing Contract Version context (recordId).
+                </div>
+            </template>
+        </div>
+
+        <div class="table-wrapper">
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_small error-text">
+                    {error}
+                </div>
+            </template>
+
+            <lightning-datatable
+                key-field="contentVersionId"
+                data={rows}
+                columns={columns}
+                hide-checkbox-column
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+
+    <template if:true={isEditOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Edit Document Status</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={modalError}>
+                        <div class="slds-text-color_error slds-m-bottom_small error-text">
+                            {modalError}
+                        </div>
+                    </template>
+
+                    <lightning-combobox
+                        name="status"
+                        label="Document Status"
+                        value={editStatus}
+                        options={statusOptions}
+                        required
+                        onchange={handleStatusChange}>
+                    </lightning-combobox>
+
+                     <template if:true={showSignatureDate}>
+                        <div class="slds-m-top_medium">
+                            <lightning-input
+                                type="date"
+                                label="Signature Date"
+                                value={signatureDate}
+                                onchange={handleSignatureDateChange}
+                                required>
+                            </lightning-input>
+                        </div>
+                    </template>
+
+                    <template if:true={isMandatoryModal}>
+                        <div class="slds-m-top_small mandatory-info">
+                            Status is required for uploaded files. Complete this step to continue.
+                        </div>
+                    </template>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        variant="neutral"
+                        label="Cancel"
+                        onclick={closeModal}
+                        class="slds-m-right_small">
+                    </lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Save"
+                        onclick={saveStatus}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

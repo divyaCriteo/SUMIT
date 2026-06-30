@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Created for SF1-24896</description>
+    <label>Approver Amount Range Org</label>
+    <pluralLabel>Approver Amount Range Orgs</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

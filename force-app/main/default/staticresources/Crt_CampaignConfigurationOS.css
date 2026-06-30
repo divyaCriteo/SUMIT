@@ -1,0 +1,20 @@
+/* Global CSS for Omniscript CRT_CampaignConfiguration */
+.omniscript-body [data-omni-key='SV_UpdatePreviousAmounts'] slot div runtime_omnistudio_common-button button{
+background-color: #ffffff;
+    color: #080707;
+    
+}
+.omniscript-body [data-omni-key='SV_UpdatePreviousAmounts'] slot div runtime_omnistudio_common-button button:focus{
+    background-color : rgba(53, 93, 150, 1) !important;
+    color:white !important;
+}
+
+.omniscript-body [data-omni-key='SV_ReplacePreviousOrderNo'] slot div runtime_omnistudio_common-button button{
+background-color: #ffffff;
+    color: #080707;
+    
+}
+.omniscript-body [data-omni-key='SV_ReplacePreviousOrderNo'] slot div runtime_omnistudio_common-button button:focus{
+    background-color : rgba(53, 93, 150, 1) !important;
+    color:white !important;
+}

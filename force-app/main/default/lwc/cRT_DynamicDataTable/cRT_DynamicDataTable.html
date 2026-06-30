@@ -1,0 +1,31 @@
+<template>
+    <article class="slds-card slds-card_boundary">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body" style="margin-left: -8px !important">
+                    <h2 class="slds-card__header-title" style="margin-bottom: 5px !important">
+                        <span>{title}</span>
+                    </h2>
+                    <p class="slds-text-body_small">
+                        {data.length} of {data.length} item{data.length > 1 ? 's' : ''}
+                    </p>
+                </div>
+            </header>
+        </div>
+
+        <div class="slds-card__body">
+			<lightning-datatable
+				key-field="Id"
+				data={data}
+				columns={columns}
+				hide-checkbox-column>
+			</lightning-datatable>
+
+			<template if:false={data.length}>
+				<div class="slds-text-align_center slds-p-around_medium">
+					No items to display.
+				</div>
+			</template>
+        </div>
+    </article>
+</template>

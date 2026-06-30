@@ -1,0 +1,76 @@
+<!-- SF1-22999 Component for contract termination-->
+<template>
+        <!-- HEADER -->
+        <header class="slds-modal__header">
+            <h2 class="slds-text-heading_large">Terminate Contract</h2>
+        </header>
+        
+        <!-- BODY -->
+        <div class="slds-modal__content slds-p-around_medium">
+            <template if:true={isLoading}>
+                <div>
+                    <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+                    </lightning-spinner>
+                </div>
+            </template>
+            <!-- Guidance message --> 
+            <lightning-formatted-rich-text value={terminationGuidanceMessage}></lightning-formatted-rich-text>
+            <br/>
+            <!--errors to display if any-->
+            <template if:true={isError}>
+                <div>
+                    <ul class="slds-text-color_error slds-m-top_xx-small">
+                        <template for:each={errorMessages} for:item="errors">
+                            <li key={errors}>Please review Error on the page: {errors}</li>
+                        </template>
+                    </ul>
+                </div>
+                <br/>
+            </template>
+            <!-- Fields to display-->
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="6" padding="around-small">
+                    <lightning-combobox
+                    class="required-field"
+                    name="terminationReason"
+                    label="Termination Reason"
+                    value={objContract.terminationReason}
+                    options={terminationReasonOptions}
+                    required ={isRequired}
+                    onchange={handleFieldChange}>
+                </lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" padding="around-small">
+                    <lightning-input
+                    class="required-field"
+                    type="date"
+                    label="Effective End Date"
+                    name="endDate"
+                    date-style="short"
+                    value={objContract.endDate}
+                    required ={isRequired}
+                    disabled ={isEndDateDisabled}
+                    onchange={handleFieldChange}>
+                </lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" padding="around-small">
+                    <lightning-combobox
+                    class="required-field"
+                    name="whoInitiatedTermination"
+                    label="Who Initiated Termination?"
+                    value={objContract.whoInitiatedTermination}
+                    options={whoInitiatedTerminationOptions}
+                    required ={isRequired}
+                    onchange={handleFieldChange}
+                    >
+                </lightning-combobox>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+    <!-- FOOTER -->
+    <footer class="slds-modal__footer">
+        <lightning-button variant="neutral" label="Cancel" onclick={closeAction}></lightning-button>
+        <lightning-button variant="brand" label="Terminate" onclick={handleTerminateClick} class="slds-m-left_small" disabled ={disableTerminateBtn}></lightning-button>
+    </footer>
+
+</template>

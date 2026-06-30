@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_StartDate_Rule_Core_Live</fullName>
+    <active>true</active>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c &amp;&amp;
+NOT( $Permission.Crt_Account_Teams_Account_Status_By_Pass) &amp;&amp;
+RecordType.DeveloperName = &apos;Crt_RT_Account_Team_Core&apos; &amp;&amp;
+ISNEW() &amp;&amp;
+NOT(ISPICKVAL( Crt_Account__r.Crt_Account_Level__c , &apos;L2&apos;)) &amp;&amp;
+ISPICKVAL( Crt_Account__r.Crt_Client_Status__c ,&apos;Live&apos;) &amp;&amp; 
+!( ((YEAR(Crt_Start_Date__c) = YEAR(TODAY()) + 1) &amp;&amp; CEILING(MONTH(TODAY()) / 3) = 4 &amp;&amp; CEILING(MONTH(Crt_Start_Date__c) / 3) = 1)
+   || ((YEAR(Crt_Start_Date__c) = YEAR(TODAY())) &amp;&amp; CEILING(MONTH(TODAY()) / 3) = 1 &amp;&amp; CEILING(MONTH(Crt_Start_Date__c) / 3) = 2)
+   || ((YEAR(Crt_Start_Date__c) = YEAR(TODAY())) &amp;&amp; CEILING(MONTH(TODAY()) / 3) = 2 &amp;&amp; CEILING(MONTH(Crt_Start_Date__c) / 3) = 3)
+   || ((YEAR(Crt_Start_Date__c) = YEAR(TODAY())) &amp;&amp; CEILING(MONTH(TODAY()) / 3) = 3 &amp;&amp; CEILING(MONTH(Crt_Start_Date__c) / 3) = 4)
+)</errorConditionFormula>
+    <errorDisplayField>Crt_Start_Date__c</errorDisplayField>
+    <errorMessage>For Core Team Membership, with Account Client Status as Live, Start Date Should be in Next Quarter.</errorMessage>
+</ValidationRule>

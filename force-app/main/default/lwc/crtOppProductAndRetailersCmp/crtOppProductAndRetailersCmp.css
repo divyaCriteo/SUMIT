@@ -1,0 +1,28 @@
+.form-row {
+    
+    
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: table;
+    table-layout: fixed;
+    
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.row-cell{
+    flex: 1;
+    max-width: 60px;
+    min-width: 60px;
+    max-height: 50px;
+    min-height: 50px;
+   
+}
+
+.horizontal-align {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; 
+}

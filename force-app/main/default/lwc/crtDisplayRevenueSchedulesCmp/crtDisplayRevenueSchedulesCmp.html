@@ -1,0 +1,198 @@
+<!--
+  @description       : Display and manage revenue schedules for Opportunity Line Items
+  @author            : Niladri Chakraborty(Salesforce)
+  @group             : Revenue Management
+  @last modified on  : 2025-01-29
+  @last modified by  : Lucas Courcier(Salesforce)
+  Modifications Log
+  Ver   Date         Author                            Modification
+  1.0   11-27-2024   Niladri Chakraborty(Salesforce)   Initial Version
+  2.0   2025-01-29   Lucas Courcier(Salesforce)        UI Improvement
+  3.0   2025-01-XX   Auto                              Code quality improvements, error handling, null safety
+-->
+<template>
+    <!-- Loading Spinner -->
+    <template if:true={showSpinner}>
+        <div class="slds-align_absolute-center slds-p-around_large">
+            <lightning-spinner 
+                alternative-text="Loading revenue schedules" 
+                variant="brand" 
+                size="large">
+            </lightning-spinner>
+            <p class="slds-text-align_center slds-m-top_medium slds-text-color_weak">
+                Loading revenue schedule details...
+            </p>
+        </div>
+    </template>
+
+    <!-- Error Message -->
+    <template if:true={showErrorMessage}>
+        <div class="slds-box slds-theme_error slds-m-around_medium" 
+             class:custom-info-message={isInfoMessage}
+             data-is-info-message={isInfoMessage}>
+            <div class="slds-media">
+                <div class="slds-media__figure">
+                    <lightning-icon 
+                        icon-name={iconName} 
+                        alternative-text="Error" 
+                        size="small"
+                        variant={iconVariant}>
+                    </lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <!-- Show header only for informational case -->
+                    <template if:true={showHeader}>
+                        <h2 class="slds-text-heading_small slds-m-bottom_x-small">Schedules Not Found</h2>
+                    </template>
+                    <!-- Hide the static title only for the informational case -->
+                    <template if:false={isInfoMessage}>
+                        <h2 class="slds-text-heading_small slds-m-bottom_x-small">Error Loading Revenue Schedules</h2>
+                    </template>
+                    <p class="slds-text-body_regular" class:slds-text-title_bold={isInfoMessage}>{errorMessage}</p>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Revenue Schedule Table -->
+    <template if:true={opportunityLineDetails}>
+        <div class="slds-theme_default slds-scrollable">
+            <!-- Table Header -->
+            <div class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <div class="slds-table__header-wrapper">
+                    <table class="slds-table" role="grid">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col" class="slds-p-around_medium">
+                                    <div class="slds-truncate" title="Products">Products</div>
+                                </th>
+                                <th scope="col" class="slds-p-around_medium">
+                                    <div class="slds-truncate" title="Retailer">Retailer</div>
+                                </th>
+                                <th scope="col" class="slds-p-around_medium">
+                                    <div class="slds-truncate" title="Total Budget">Total Budget</div>
+                                </th>
+                                <th scope="col" class="slds-p-around_medium">
+                                    <div class="slds-truncate" title="Quarters">Quarters</div>
+                                </th>
+                                <th scope="col" class="slds-p-around_medium">
+                                    <div class="slds-truncate" title="Revenue">
+                                        <abbr class="slds-required" title="required">*</abbr>
+                                        <span>Revenue</span>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Table Body -->
+            <template for:each={opportunityLineDetails} for:item="opptyLineItem" for:index="oppLineIndex">
+                <div key={opptyLineItem.Id} class="slds-box slds-m-vertical_x-small">
+                    <lightning-layout 
+                        class="table-body line-item" 
+                        vertical-align="center">
+                        
+                        <!-- Product Name -->
+                        <lightning-layout-item size="3" padding="around-small">
+                            <a 
+                                href="javascript:void(0);" 
+                                data-id={opptyLineItem.Id} 
+                                onclick={navigateToLineItem}
+                                class="slds-text-link"
+                                title={opptyLineItem.ProductName}>
+                                {opptyLineItem.ProductName}
+                            </a>
+                        </lightning-layout-item>
+
+                        <!-- Retailer Name -->
+                        <lightning-layout-item size="3" padding="around-small">
+                            <a 
+                                href="javascript:void(0);" 
+                                data-id={opptyLineItem.Retailer}
+                                onclick={navigateToRetailer}
+                                class="slds-text-link"
+                                title={opptyLineItem.RetailerName}>
+                                {opptyLineItem.RetailerName}
+                            </a>
+                        </lightning-layout-item>
+
+                        <!-- Total Budget -->
+                        <lightning-layout-item size="2" padding="around-small" class="slds-text-title_bold">
+                            <lightning-formatted-number 
+                                value={opptyLineItem.TotalPrice} 
+                                format-style="currency"
+                                currency-code={opptyLineItem.CurrencyIsoCode}>
+                            </lightning-formatted-number>
+                        </lightning-layout-item>
+
+                        <!-- Revenue Schedules -->
+                        <lightning-layout-item padding="around-small" class="slds-size_4-of-12">
+                            <template if:true={opptyLineItem.LineItemSchedule}>
+                                <template for:each={opptyLineItem.LineItemSchedule} 
+                                    for:item="oppLineRevenueSchedule"
+                                    for:index="oppLineRevenueIndex">
+                                    <div key={oppLineRevenueSchedule.Id} class="slds-m-bottom_x-small">
+                                        <lightning-layout vertical-align="center">
+                                            <!-- Quarter Display -->
+                                            <lightning-layout-item size="5" class="quarter-col slds-p-right_small">
+                                                <span class="slds-text-body_regular">
+                                                    {oppLineRevenueSchedule.year} - {oppLineRevenueSchedule.quarter}
+                                                </span>
+                                            </lightning-layout-item>
+
+                                            <!-- Read-only Mode (when recordId exists) -->
+                                            <template if:true={recordId}>
+                                                <lightning-layout-item padding="horizontal-small">
+                                                    <lightning-formatted-number 
+                                                        value={oppLineRevenueSchedule.Revenue}
+                                                        format-style="currency"
+                                                        currency-code={opptyLineItem.CurrencyIsoCode}>
+                                                    </lightning-formatted-number>
+                                                </lightning-layout-item>
+                                            </template>
+
+                                            <!-- Editable Mode (when no recordId) -->
+                                            <template if:false={recordId}>
+                                                <lightning-layout-item padding="horizontal-small" class="slds-text-color_weak">
+                                                    <span class="slds-text-body_small">
+                                                        {oppLineRevenueSchedule.CurrencyIsoCode}
+                                                    </span>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item class="empty-input">
+                                                    <lightning-input 
+                                                        type="number" 
+                                                        step="0.01" 
+                                                        min="0"
+                                                        data-oppline-index={oppLineIndex}
+                                                        data-schedule-index={oppLineRevenueIndex} 
+                                                        data-name="Revenue"
+                                                        value={oppLineRevenueSchedule.Revenue}
+                                                        onchange={handleChange}
+                                                        label="Revenue"
+                                                        hide-label>
+                                                    </lightning-input>
+                                                </lightning-layout-item>
+                                            </template>
+                                        </lightning-layout>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={opptyLineItem.LineItemSchedule}>
+                                <span class="slds-text-color_weak slds-text-body_small">No schedules available</span>
+                            </template>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template if:false={opportunityLineDetails}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <p class="slds-text-color_weak">No revenue schedules found for this opportunity.</p>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

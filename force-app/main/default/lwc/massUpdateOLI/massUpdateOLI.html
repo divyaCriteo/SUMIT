@@ -1,0 +1,32 @@
+<template>
+    <div style="padding: 1rem; border: 2px solid red;">
+        <p style="color: red; font-weight: bold;">✓ Component Loaded</p>
+        
+        <!-- Loading state -->
+        <template if:false={hasOpportunities}>
+            <p style="color: #0070d2; font-weight: bold;">Loading opportunities...</p>
+        </template>
+
+        <!-- Data ready state -->
+        <template if:true={hasOpportunities}>
+            <lightning-accordion allow-multiple-sections-open>
+                <template for:each={opportunities} for:item="opp">
+                    <lightning-accordion-section
+                        key={opp.Id}
+                        name={opp.Id}
+                        label={opp.OpportunityName}>
+                        
+                        <lightning-datatable
+                            key-field="ProdName"
+                            data={opp.OpportunityLineItem}
+                            columns={columns}
+                            draft-values={draftValues}
+                            onsave={handleSave}>
+                        </lightning-datatable>
+
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_Type__c</fullName>
+    <description>Type of action expected in term of synchronisation with downstream systems.</description>
+    <label>Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Contract Init</fullName>
+                <default>false</default>
+                <label>Contract Init</label>
+            </value>
+            <value>
+                <fullName>Contract Update</fullName>
+                <default>false</default>
+                <label>Contract Update</label>
+            </value>
+            <value>
+                <fullName>Order Product</fullName>
+                <default>false</default>
+                <label>Order Product</label>
+            </value>
+            <value>
+                <fullName>Service Account Creation</fullName>
+                <default>false</default>
+                <label>Service Account Creation</label>
+            </value>
+            <value>
+                <fullName>Service Account Updated</fullName>
+                <default>false</default>
+                <label>Service Account Updated</label>
+            </value>
+            <value>
+                <fullName>Subscription Billing Contact</fullName>
+                <default>false</default>
+                <label>Subscription Billing Contact</label>
+            </value>
+            <value>
+                <fullName>Subscription Init</fullName>
+                <default>false</default>
+                <label>Subscription Init</label>
+            </value>
+            <value>
+                <fullName>Subscription Update</fullName>
+                <default>false</default>
+                <label>Subscription Update</label>
+            </value>
+            <value>
+                <fullName>Order Init</fullName>
+                <default>false</default>
+                <label>Order Init</label>
+            </value>
+            <value>
+                <fullName>Lead Status Update</fullName>
+                <default>false</default>
+                <label>Lead Status Update</label>
+            </value>
+            <value>
+                <fullName>Lead Re-engagement Update</fullName>
+                <default>false</default>
+                <label>Lead Re-engagement Update</label>
+            </value>
+            <value>
+                <fullName>Lead Product Interest Update</fullName>
+                <default>false</default>
+                <label>Lead Product Interest Update</label>
+            </value>
+            <value>
+                <fullName>Indirect Service Account Creation</fullName>
+                <default>false</default>
+                <label>Indirect Service Account Creation</label>
+            </value>
+            <value>
+                <fullName>Indirect Service Account Updated</fullName>
+                <default>false</default>
+                <label>Indirect Service Account Updated</label>
+            </value>
+            <value>
+                <fullName>Purchase Order Creation</fullName>
+                <default>false</default>
+                <label>Purchase Order Creation</label>
+            </value>
+            <value>
+                <fullName>Purchase Order Update</fullName>
+                <default>false</default>
+                <label>Purchase Order Update</label>
+            </value>
+            <value>
+                <fullName>Purchase Order Removal</fullName>
+                <default>false</default>
+                <label>Purchase Order Removal</label>
+            </value>
+            <value>
+                <fullName>SA/ISA Relationship Creation</fullName>
+                <default>false</default>
+                <label>SA/ISA Relationship Creation</label>
+            </value>
+            <value>
+                <fullName>SA/ISA Relationship Update</fullName>
+                <default>false</default>
+                <label>SA/ISA Relationship Update</label>
+            </value>
+            <value>
+                <fullName>SA/ISA Relationship Removal</fullName>
+                <default>false</default>
+                <label>SA/ISA Relationship Removal</label>
+            </value>
+            <value>
+                <fullName>KYC Verification</fullName>
+                <default>false</default>
+                <label>KYC Verification</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

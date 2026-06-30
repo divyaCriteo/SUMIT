@@ -1,0 +1,49 @@
+:host {
+    --badge-success-color: #2e844a;
+    --badge-error-color: #DE5C4E;
+    --badge-warning-color: #f5a623;
+}
+
+.badge-container {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 16px;
+    border: 1px solid;
+    font-weight: 800;
+    background-color: #ffffff;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    border-radius: 50%; /* Makes the span a circle */
+    margin-right: 0.5rem; 
+}
+
+.badge-container.success {
+    border-color: var(--badge-success-color);
+    color: var(--badge-success-color);
+}
+
+.badge-container.success .dot {
+    background-color: var(--badge-success-color);
+}
+
+.badge-container.error {
+    border-color: var(--badge-error-color);
+    color: var(--badge-error-color);
+}
+
+.badge-container.error .dot {
+    background-color: var(--badge-error-color);
+}
+
+.badge-container.warning {
+    border-color: var(--badge-warning-color);
+    color: var(--badge-warning-color);
+}
+
+.badge-container.warning .dot {
+    background-color: var(--badge-warning-color);
+}

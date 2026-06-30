@@ -1,0 +1,94 @@
+<template>
+    <!--title above the table -->
+    <template lwc:if={tableLabel}>
+        <h2 class="slds-text-heading_medium slds-m-bottom_small">{tableLabel}</h2>
+    </template>
+
+    <!-- Record count: when table has data. -->
+    <template lwc:if={hasRecords}>
+        <p class="slds-text-body_small slds-m-bottom_small slds-text-color_weak record-count">{displayRowCount} of {totalRowCount} items</p>
+    </template>
+
+    <!-- Single search input: shown when enableSearch is true. Filters rows in memory, case-insensitive. -->
+    <template lwc:if={enableSearch}>
+        <div class="slds-m-bottom_small">
+            <lightning-input
+                type="search"
+                label="Search"
+                placeholder="Search..."
+                value={_searchTerm}
+                onchange={handleSearchChange}
+                variant="label-hidden"
+                class="search-input">
+            </lightning-input>
+        </div>
+    </template>
+
+    <!--
+        Scroll container: overflow-x, overflow-y, max-height via inline styles.
+    -->
+    <div class={containerClass} style={containerStyle}>
+        <!-- Empty state: show "No records found" when no data. -->
+        <template lwc:if={hasRecords}>
+            <!--
+                lightning-datatable: one table, no nested custom components.
+                - key-field: Required for row identity. Used for selection, sorting, DOM diffing.
+                - columns: Generated dynamically from displayColumns.
+            -->
+            <lightning-datatable
+                key-field={keyField}
+                data={displayRows}
+                columns={displayColumns}
+                hide-checkbox-column={hideCheckboxColumn}
+                max-row-selection={maxRowSelectionValue}
+                onrowselection={handleRowSelection}>
+            </lightning-datatable>
+        </template>
+        <template lwc:else>
+            <p class="slds-text-color_weak slds-p-around_medium slds-text-align_center empty-state-message">
+                No records found.
+            </p>
+        </template>
+    </div>
+
+    <!-- Pagination: Buttons disabled at page boundaries. -->
+    <template lwc:if={showPaginationBar}>
+        <div class="slds-grid slds-grid_vertical-align-center slds-m-top_small pagination-bar">
+            <button
+                type="button"
+                class="slds-button slds-button_icon slds-button_icon-border-filled"
+                title="First page"
+                onclick={handleFirst}
+                disabled={isFirstPage}>
+                <lightning-icon icon-name="utility:chevronleft" size="x-small"></lightning-icon>
+            </button>
+            <button
+                type="button"
+                class="slds-button slds-button_icon slds-button_icon-border-filled"
+                title="Previous page"
+                onclick={handlePrevious}
+                disabled={isFirstPage}>
+                <lightning-icon icon-name="utility:chevronleft" size="small"></lightning-icon>
+            </button>
+            <span class="slds-m-horizontal_small slds-text-body_small">
+                Page {currentPage} of {totalPages}
+            </span>
+            <button
+                type="button"
+                class="slds-button slds-button_icon slds-button_icon-border-filled"
+                title="Next page"
+                onclick={handleNext}
+                disabled={isLastPage}>
+                <lightning-icon icon-name="utility:chevronright" size="small"></lightning-icon>
+            </button>
+            <button
+                type="button"
+                class="slds-button slds-button_icon slds-button_icon-border-filled"
+                title="Last page"
+                onclick={handleLast}
+                disabled={isLastPage}>
+                <lightning-icon icon-name="utility:chevronright" size="x-small"></lightning-icon>
+            </button>
+        </div>
+    </template>
+</template>

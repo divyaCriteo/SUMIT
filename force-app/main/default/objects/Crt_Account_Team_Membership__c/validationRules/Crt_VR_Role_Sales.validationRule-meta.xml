@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_Role_Sales</fullName>
+    <active>true</active>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c &amp;&amp; Crt_User__r.IsActive &amp;&amp;
+!Crt_User__r.Hybrid_Role__c &amp;&amp;
+RecordType.DeveloperName = &quot;Crt_RT_Account_Team_Core&quot; &amp;&amp; 
+ISPICKVAL(Crt_Team_Role__c, &quot;Sales&quot;) &amp;&amp;
+NOT(ISPICKVAL( Crt_User__r.Crt_Job_Function__c ,&quot;Sales&quot;) || ISPICKVAL( Crt_User__r.Crt_Job_Function__c ,&quot;Sales&apos; Manager&quot;))</errorConditionFormula>
+    <errorDisplayField>Crt_Team_Role__c</errorDisplayField>
+    <errorMessage>You can select Sales Role only when the selected member is a Sales user.</errorMessage>
+</ValidationRule>

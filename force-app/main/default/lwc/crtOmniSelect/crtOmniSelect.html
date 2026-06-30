@@ -1,0 +1,9 @@
+<template >
+  <div if:true={showCombo} class="nolabel-combobox">
+    <lightning-combobox
+            name="progress"
+            value={elementValue}
+            options={_realtimeOptions}
+            onchange={handleChange} ></lightning-combobox>
+  </div>
+</template>

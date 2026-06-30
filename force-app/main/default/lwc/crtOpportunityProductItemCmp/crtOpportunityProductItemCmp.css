@@ -1,0 +1,29 @@
+.form-row {    
+    background-color: #e1dbdb66;
+    border-radius: 7px;
+    padding-top: 5px;
+    padding-left: 12px;
+    margin-bottom: 10px;
+}
+
+.combobox-margin{
+    margin-top: -6px;
+}
+
+.row-errors {
+    margin-top: 0.5rem;
+    font-size: 0.875rem; /* Slightly smaller font for error messages */
+    text-align: left; /* Align errors with the fields */
+    padding-left: 0.5rem; /* Optional: add padding for alignment */
+}
+.slds-dropdown {
+    --lwc-sizeXSmall: 10rem;
+    --lwc-sizeXxSmall: 10rem;
+}
+.slds-form-element {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+.item-small {
+    width: 10%;
+}

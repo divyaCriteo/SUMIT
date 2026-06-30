@@ -1,0 +1,65 @@
+:host {
+    position: relative;
+}
+
+.slds-modal {
+    display: block;
+}
+
+.crtModalLarge {
+    width: 85% !important;
+    max-width: 1200px !important;
+    min-width: 800px;
+}
+
+lightning-datatable {
+    height: auto !important;
+    display: block;
+}
+
+.slds-modal__content {
+    background: white !important;
+    overflow-y: auto; 
+    max-height: 70vh; 
+    transition: all 0.2s ease-in-out; 
+}
+
+
+.content-wrapper {
+    min-height: 250px; 
+}
+
+.loading-state {
+    height: 200px;
+    position: relative;
+    width: 100%;
+}
+
+.slds-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.row {
+  margin-bottom: 6px;
+}
+
+.label {
+  display: inline-block;
+  width: 130px;
+  color: #706e6b;
+  font-size: 12px;
+}
+
+.colon {
+  display: inline-block;
+  width: 10px;
+  text-align: center;
+}
+
+.value {
+  font-weight: 600;
+  color: #181818;
+}

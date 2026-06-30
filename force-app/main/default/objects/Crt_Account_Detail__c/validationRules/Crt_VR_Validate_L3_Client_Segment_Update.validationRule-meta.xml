@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_Validate_L3_Client_Segment_Update</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+	NOT($User.Crt_Bypass_Validation_Rules__c),
+	TEXT(Crt_Account__r.Crt_Account_Level__c) = &quot;L3&quot;, 
+	ISCHANGED(Crt_Client_Segment__c),
+	NOT(AND(ISBLANK(Crt_First_Launch_Date__c), ISBLANK(Crt_Last_Relaunched_Date__c))),
+	(TODAY() - IF(
+	BLANKVALUE(Crt_First_Launch_Date__c, DATE(1900,1,1)) &gt; BLANKVALUE(Crt_Last_Relaunched_Date__c, DATE(1900,1,1)),
+		BLANKVALUE(Crt_First_Launch_Date__c, DATE(1900,1,1)),
+		BLANKVALUE(Crt_Last_Relaunched_Date__c, DATE(1900,1,1))
+		)) &gt;= 90
+)</errorConditionFormula>
+    <errorMessage>To change the Client Segment, please open a Salesforce Support Request.</errorMessage>
+</ValidationRule>

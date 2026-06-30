@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>To configure the business hours of a user based on its office city</description>
+    <label>City BusinessHours Mapping</label>
+    <pluralLabel>City BusinessHours Mappings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

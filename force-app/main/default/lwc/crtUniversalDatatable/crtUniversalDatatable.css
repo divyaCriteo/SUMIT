@@ -1,0 +1,8 @@
+.datatable-scroll-container {
+    
+}
+/* Overflow controlled by inline styles; */
+/* Pagination bar layout */
+.pagination-bar {
+    justify-content: flex-end;
+}

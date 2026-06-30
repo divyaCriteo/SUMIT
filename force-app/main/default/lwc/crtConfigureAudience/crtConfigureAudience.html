@@ -1,0 +1,67 @@
+<template>
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="Close"
+                            variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Add Audience Type</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-form-element">
+                        <div class="slds-form-element__control">
+                            <lightning-input
+                                type="search"
+                                label="Search this list..."
+                                onchange={handleSearch}
+                                value={searchTerm}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                    <div class="slds-scrollable_y" style="max-height: 300px;">
+                        <template for:each={paginatedAudienceTypes} for:item="type">
+                            <div key={type.value} class="slds-var-m-vertical_small">
+                                <lightning-input
+                                    type="checkbox"
+                                    label={type.label}
+                                    data-value={type.value}
+                                    onchange={handleAudienceTypeChange}
+                                    checked={type.selected}>
+                                </lightning-input>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="slds-grid slds-grid_align-spread slds-var-m-top_medium">
+                        <div>
+                            Page {currentPage} of {pages}
+                        </div>
+                        <div>
+                            <lightning-button-group>
+                                <lightning-button
+                                    label="Previous"
+                                    onclick={handlePrevious}
+                                    disabled={isFirstPage}>
+                                </lightning-button>
+                                <lightning-button
+                                    label="Next"
+                                    onclick={handleNext}
+                                    disabled={isLastPage}>
+                                </lightning-button>
+                            </lightning-button-group>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={saveAudienceTypes}>Save</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

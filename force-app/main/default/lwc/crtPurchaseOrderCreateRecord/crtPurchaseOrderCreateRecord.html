@@ -1,0 +1,389 @@
+<template>
+    <section role="dialog" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container custom-modal">
+
+            <div class="slds-modal__header">
+                <h2 class="slds-text-heading_medium modal-title">
+                    CREATE A NEW PURCHASE ORDER
+                </h2>
+            </div>
+
+            <template if:true={isSelectionStep}>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">SELECT PO LEVEL</div>
+
+                    <lightning-radio-group
+                        options={poLevelOptions}
+                        value={selectedPoLevel}
+                        type="radio"
+                        onchange={handleLevelChange}>
+                    </lightning-radio-group>
+                </div>
+
+                <div class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Next"
+                        onclick={handleNext}
+                        disabled={isNextDisabled}
+                        class="slds-m-left_small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={isClientStep}>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">SELECT PO DETAILS</div>
+
+                    <lightning-input label="PO Number" required value={poNumber} onchange={handlePoNumberChange}></lightning-input>
+                    <lightning-input label="Payor" value={legalEntityName} disabled></lightning-input>
+                    <lightning-input label="Client" value={legalEntityName} disabled></lightning-input>
+                    <lightning-input type="date" label="Start Date" required value={startDate} onchange={handleStartDateChange}></lightning-input>
+                    <lightning-input type="date" label="End Date" value={endDate} onchange={handleEndDateChange}></lightning-input>
+                    <lightning-input type="number" label="Total PO Amount" value={totalPoAmount} onchange={handleTotalAmountChange}></lightning-input>
+                </div>
+
+                <div class="slds-modal__footer">
+                    <lightning-button label="Previous" onclick={handlePrevious}></lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Create"
+                        onclick={handleCreate}
+                        disabled={isCreateDisabled}
+                        class="slds-m-left_small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={isAgencyClientStep}>
+            <div class="slds-modal__content slds-p-around_medium">
+                <div class="section-title">SELECT PO DETAILS</div>
+
+                <lightning-input
+                    label="PO Number"
+                    required
+                    value={poNumber}
+                    onchange={handlePoNumberChange}>
+                </lightning-input>
+
+                <lightning-input
+                    label="Payor"
+                    value={legalEntityName}
+                    disabled>
+                </lightning-input>
+
+                <lightning-combobox
+                    label="Client"
+                    required
+                    value={selectedClientId}
+                    options={clientOptions}
+                    onchange={handleClientChange}>
+                </lightning-combobox>
+
+                <lightning-input
+                    type="date"
+                    label="Start Date"
+                    required
+                    value={startDate}
+                    onchange={handleStartDateChange}>
+                </lightning-input>
+
+                <lightning-input
+                    type="date"
+                    label="End Date"
+                    value={endDate}
+                    onchange={handleEndDateChange}>
+                </lightning-input>
+
+                <lightning-input
+                    type="number"
+                    label="Total PO Amount"
+                    value={totalPoAmount}
+                    onchange={handleTotalAmountChange}>
+                </lightning-input>
+            </div>
+
+            <div class="slds-modal__footer">
+                <lightning-button
+                    label="Previous"
+                    onclick={handlePrevious}>
+                </lightning-button>
+
+                <lightning-button
+                    variant="brand"
+                    label="Create"
+                    onclick={handleCreate}
+                    disabled={isCreateDisabled}
+                    class="slds-m-left_small">
+                </lightning-button>
+            </div>
+        </template>
+
+
+            <template if:true={isServiceAccountStep}>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">SERVICE ACCOUNT NAME</div>
+
+                    <lightning-datatable
+                        key-field="id"
+                        data={serviceAccountRows}
+                        columns={serviceAccountColumns}
+                        onrowselection={handleServiceAccountSelection}>
+                    </lightning-datatable>
+                </div>
+
+                <div class="slds-modal__footer">
+                    <lightning-button label="Previous" onclick={handlePrevious}></lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Create"
+                        onclick={handleCreate}
+                        disabled={isCreateDisabled}
+                        class="slds-m-left_small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={isCountryStep}>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">SA COUNTRY</div>
+
+                    <lightning-datatable
+                        key-field="id"
+                        data={countryRows}
+                        columns={countryColumns}
+                        onrowselection={handleCountrySelection}>
+                    </lightning-datatable>
+                </div>
+
+                <div class="slds-modal__footer">
+                    <lightning-button label="Previous" onclick={handlePrevious}></lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Create"
+                        onclick={handleCreate}
+                        disabled={isCreateDisabled}
+                        class="slds-m-left_small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={isCampaignStep}>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">SELECT PO DETAILS</div>
+
+                    <lightning-input label="PO Number" required value={poNumber} onchange={handlePoNumberChange}></lightning-input>
+                    <lightning-input label="Payor" value={legalEntityName} disabled></lightning-input>
+                    <lightning-input label="Client" value={legalEntityName} disabled></lightning-input>
+                    <lightning-input type="date" label="Start Date" required value={startDate} onchange={handleStartDateChange}></lightning-input>
+                    <lightning-input type="date" label="End Date" value={endDate} onchange={handleEndDateChange}></lightning-input>
+
+                    <lightning-input
+                        label="Campaign List"
+                        required
+                        value={campaignList}
+                        onchange={handleCampaignListChange}>
+                    </lightning-input>
+
+                    <lightning-input type="number" label="Total PO Amount" value={totalPoAmount} onchange={handleTotalAmountChange}></lightning-input>
+                </div>
+
+                <div class="slds-modal__footer">
+                    <lightning-button label="Previous" onclick={handlePrevious}></lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Create"
+                        onclick={handleCreate}
+                        disabled={isCreateDisabled}
+                        class="slds-m-left_small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={isAgencyCampaignStep}>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">SELECT PO DETAILS</div>
+
+                    <lightning-input
+                        label="PO Number"
+                        required
+                        value={poNumber}
+                        onchange={handlePoNumberChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        label="Payor"
+                        value={legalEntityName}
+                        disabled>
+                    </lightning-input>
+
+                    <lightning-combobox
+                        label="Client"
+                        required
+                        value={selectedClientId}
+                        options={clientOptions}
+                        onchange={handleClientChange}>
+                    </lightning-combobox>
+
+                    <lightning-input
+                        type="date"
+                        label="Start Date"
+                        required
+                        value={startDate}
+                        onchange={handleStartDateChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        type="date"
+                        label="End Date"
+                        value={endDate}
+                        onchange={handleEndDateChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        label="Campaign List"
+                        required
+                        value={campaignList}
+                        onchange={handleCampaignListChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        type="number"
+                        label="Total PO Amount"
+                        value={totalPoAmount}
+                        onchange={handleTotalAmountChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-modal__footer">
+                    <lightning-button
+                        label="Previous"
+                        onclick={handlePrevious}>
+                    </lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Create"
+                        onclick={handleCreate}
+                        disabled={isCreateDisabled}
+                        class="slds-m-left_small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={isPartnerStep}>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">SELECT PO DETAILS</div>
+
+                    <lightning-input label="PO Number" required value={poNumber} onchange={handlePoNumberChange}></lightning-input>
+                    <lightning-input label="Payor" value={legalEntityName} disabled></lightning-input>
+                    <lightning-input label="Client" value={legalEntityName} disabled></lightning-input>
+                    <lightning-input type="date" label="Start Date" required value={startDate} onchange={handleStartDateChange}></lightning-input>
+                    <lightning-input type="date" label="End Date" value={endDate} onchange={handleEndDateChange}></lightning-input>
+
+                    <lightning-input
+                        label="ID Partner"
+                        required
+                        value={partnerId}
+                        onchange={handlePartnerIdChange}>
+                    </lightning-input>
+
+                    <lightning-input type="number" label="Total PO Amount" value={totalPoAmount} onchange={handleTotalAmountChange}></lightning-input>
+                </div>
+
+                <div class="slds-modal__footer">
+                    <lightning-button label="Previous" onclick={handlePrevious}></lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Create"
+                        onclick={handleCreate}
+                        disabled={isCreateDisabled}
+                        class="slds-m-left_small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={isAgencyPartnerStep}>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">SELECT PO DETAILS</div>
+
+                    <lightning-input
+                        label="PO Number"
+                        required
+                        value={poNumber}
+                        onchange={handlePoNumberChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        label="Payor"
+                        value={legalEntityName}
+                        disabled>
+                    </lightning-input>
+
+                    <lightning-combobox
+                        label="Client"
+                        required
+                        value={selectedClientId}
+                        options={clientOptions}
+                        onchange={handleClientChange}>
+                    </lightning-combobox>
+
+                    <lightning-input
+                        type="date"
+                        label="Start Date"
+                        required
+                        value={startDate}
+                        onchange={handleStartDateChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        type="date"
+                        label="End Date"
+                        value={endDate}
+                        onchange={handleEndDateChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        label="ID Partner"
+                        required
+                        value={partnerId}
+                        onchange={handlePartnerIdChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        type="number"
+                        label="Total PO Amount"
+                        value={totalPoAmount}
+                        onchange={handleTotalAmountChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-modal__footer">
+                    <lightning-button
+                        label="Previous"
+                        onclick={handlePrevious}>
+                    </lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Create"
+                        onclick={handleCreate}
+                        disabled={isCreateDisabled}
+                        class="slds-m-left_small">
+                    </lightning-button>
+                </div>
+            </template>
+
+
+        </div>
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

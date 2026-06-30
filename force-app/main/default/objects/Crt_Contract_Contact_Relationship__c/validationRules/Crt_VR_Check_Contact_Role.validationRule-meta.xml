@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_Check_Contact_Role</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        $Profile.Name = &quot;Criteo Sales&quot;,
+        $Profile.Name = &quot;Criteo Business Development Representative&quot;
+    ),
+    OR(
+        INCLUDES(Crt_Contact_Role__c, &quot;Collection Escalation&quot;),
+        INCLUDES(Crt_Contact_Role__c, &quot;Remittance Contact&quot;)
+    )
+)</errorConditionFormula>
+    <errorMessage>Your profile doesn’t allow you to create or update a Contact with this role</errorMessage>
+</ValidationRule>

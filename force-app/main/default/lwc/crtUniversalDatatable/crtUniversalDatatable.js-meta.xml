@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+	<isExposed>true</isExposed>
+	<apiVersion>66.0</apiVersion>
+	<masterLabel>crtUniversalDatatable</masterLabel>
+	<targets>
+		<target>lightning__FlowScreen</target>
+		<target>lightning__AppPage</target>
+	</targets>
+	<targetConfigs>
+		<targetConfig targets="lightning__FlowScreen">
+			<property name="tableRows" type="@salesforce/schema/Order[]" label="Table Rows" description="Order records from Get Records element."/>
+			<property name="tableColumns" type="String" label="Table Columns (JSON)" description="JSON string array of column definitions (apiName, label, type)."/>
+			<property name="tableLabel" type="String" label="Table Title" description="Title displayed above the table (e.g. Initial Order, Change Orders)."/>
+			<property name="enableHorizontalScroll" type="Boolean" label="Enable Horizontal Scroll" default="true"/>
+			<property name="enableScrolling" type="Boolean" label="Enable Vertical Scroll" description="Limit table height and show vertical scrollbar." default="false"/>
+			<property name="maxHeight" type="String" label="Max Height (e.g. 400px, 60vh)" description="Max height when vertical scroll is enabled." default="400px"/>
+			<property name="defaultColumnWidth" type="Integer" label="Default Column Width (px)" default="150"/>
+			<property name="keyField" type="String" label="Key Field" default="Id"/>
+			<property name="enableTextWrap" type="Boolean" label="Enable Text Wrap" default="true"/>
+		</targetConfig>
+	</targetConfigs>
+</LightningComponentBundle>

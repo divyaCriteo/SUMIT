@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crt_VR_Check_Contact_Role_For_Agency</fullName>
+    <active>true</active>
+    <errorConditionFormula>!$User.Crt_Bypass_Validation_Rules__c 
+&amp;&amp;
+Crt_Contract_Version__r.RecordType.DeveloperName =&apos;CRT_RT_ContractVersion_Operational_CMax&apos; 
+&amp;&amp; 
+ISPICKVAL(Crt_Contract_OA_Type__c, &apos;Client&apos;)
+&amp;&amp;
+ISPICKVAL(Crt_Contract_Version__r.Crt_Send_Bill_Option__c , &apos;Agency Only&apos;)</errorConditionFormula>
+    <errorDisplayField>Crt_Contract_OA_Type__c</errorDisplayField>
+    <errorMessage>You cannot include an client contact for a Agency Only Contract</errorMessage>
+</ValidationRule>

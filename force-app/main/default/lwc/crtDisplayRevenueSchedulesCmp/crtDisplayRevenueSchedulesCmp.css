@@ -1,0 +1,56 @@
+:host {
+    --slds-g-color-neutral-base-30: #aaa;
+}
+.table-header {
+    background-color: #ddd;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: medium;
+    padding-left: 2%;
+}
+.line-item {
+    font-size: .9rem;
+    background-color: #eee;
+    border-radius: 7px;
+    padding-left: 2%;
+}
+.custom-blue-background {
+    background-color: #76a2e8;
+}
+.empty-input {
+    margin-top: -10px;
+}
+.quarter-col {
+    max-width: 10em;
+}
+/* Robust CSS for error message styling */
+.slds-box.slds-theme_error.custom-info-message,
+.slds-box.slds-theme_error[data-is-info-message="true"] {
+    background-color: #d0f0d0 !important;
+    border-color: #4caf50 !important;
+    color: #2e7d32 !important;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.2) !important;
+}
+
+.slds-box.slds-theme_error.custom-info-message .slds-icon,
+.slds-box.slds-theme_error[data-is-info-message="true"] .slds-icon {
+    color: #4caf50 !important;
+}
+
+.slds-box.slds-theme_error.custom-info-message .slds-text-heading_small,
+.slds-box.slds-theme_error[data-is-info-message="true"] .slds-text-heading_small {
+    color: #2e7d32 !important;
+}
+
+/* Increase font size for the message text only */
+.slds-box.slds-theme_error.custom-info-message .slds-text-body_regular,
+.slds-box.slds-theme_error[data-is-info-message="true"] .slds-text-body_regular {
+    font-size: 1.1em !important;
+}
+
+/* Additional fallback for better compatibility */
+.slds-box.slds-theme_error[data-is-info-message="true"] {
+    background-color: #d0f0d0 !important;
+    border-color: #4caf50 !important;
+    color: #2e7d32 !important;
+}
